@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "parent_version": "B2-v2.1",
+  "baseline_source_files": 100,
+  "byte_identical_files": 95,
+  "changed_files": [
+    "be_ro_search.cpp",
+    "CMakeLists.txt",
+    "main.cpp",
+    "search.cpp",
+    "search.hpp"
+  ],
+  "new_files": [
+    "a0_init.hpp",
+    "tests/a0_init_test.cpp"
+  ],
+  "whole_LB_source_byte_identical": true,
+  "whole_LB_source_sha256": "76ca6158c2695eee3a4aa498c6daf2d6a078d7ad6079ab2cd217d74e42c08722",
+  "private_FFT_core_byte_identical": true,
+  "original_LSS_source_byte_identical": true,
+  "stage1_RO_symbols_absent": true,
+  "prior_A0_algorithm_reused_with_only_output_metadata_changes": true,
+  "no_100percent_feasibility_or_subsecond_claim": true,
+  "design_sha256": "0edd322373fbe754869e81b5f2aaadcd468d7bb116d7bf8c9b82061dcdb42dd9"
+}
