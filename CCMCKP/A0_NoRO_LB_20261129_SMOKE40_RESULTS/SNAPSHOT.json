@@ -1,0 +1,133 @@
+{
+  "status": "SOURCE_COMPILED_AND_TESTED",
+  "snapshot_utc": "20261129T044952Z",
+  "actors": [],
+  "workflow": {
+    "phase": "smoke40_gate_failed_no_full",
+    "utc": "2026-11-29T04:48:22.490836+00:00",
+    "pid": 4065881,
+    "valid": 40,
+    "failed_cases": [],
+    "improved_cases": 4,
+    "global_errors": []
+  },
+  "smoke_state": {
+    "utc": "2026-11-29T04:46:19.043305+00:00",
+    "phase": "completed",
+    "terminal": 40,
+    "pending": 0,
+    "rc0": 40,
+    "resource_events": 0,
+    "max_active_observed": 22,
+    "elapsed_seconds": 54.80555672501214,
+    "all_source_and_input_pins_unchanged": true,
+    "automatic_full40_expansion": false,
+    "controller_pid": 4065882,
+    "active": 0
+  },
+  "binary_sha256": "6d3ba95a3106354da57b0cbd02081b2d107d25f11023245e4592ae0380387bb0",
+  "source_pins_unchanged": true,
+  "algorithm_effectiveness_not_inferred": true,
+  "files": {
+    "BUILD.json": {
+      "sha256": "af74e2419e0cf101cd6cea4d726d2752b20d3307fbbf121702e5a5fda1e254f2",
+      "bytes": 113
+    },
+    "VALIDATION.json": {
+      "sha256": "05410018749168d1e425ff8d27aeba7df02b369382ef69d68eb6952cabbab850",
+      "bytes": 3419
+    },
+    "READER_VALIDATION.json": {
+      "sha256": "9732940302733b92222b42898602a75592d270c27f0c95ad50fcf23fa5711b18",
+      "bytes": 387
+    },
+    "A0_INIT_TEST.json": {
+      "sha256": "b8f188555989743d96cdda5d30bc4889d9e1b8659b2c0ef50916315389cc824a",
+      "bytes": 240
+    },
+    "STATIC_REVIEW.json": {
+      "sha256": "cfd6dc2a750b95ba64299a3dcefafe7cefc54e8f4b82588019bc90600e6f5f17",
+      "bytes": 796
+    },
+    "SOURCE_MANIFEST_SHA256.json": {
+      "sha256": "37c0769fe574aa948cb4c5627d6c2a2b79faf5ac088abe4dda39da5363f441fc",
+      "bytes": 9642
+    },
+    "EXECUTION_NOTES.md": {
+      "sha256": "3efa520d6bc853b0de7d06d714ed5bbc6bdee98ba64da2f8b961d7861efe0fb0",
+      "bytes": 3005
+    },
+    "USER_DESIGN.md": {
+      "sha256": "e989acb1b83c9b95dcc12e072723c710b0421f1f3502520a86f50f16d5ed3a04",
+      "bytes": 18112
+    },
+    "WORKFLOW_LAUNCH.json": {
+      "sha256": "258b30b14749ca8c34e558eb15ea0fbc5e1b3c2e4578f1d23e8930a8bb227d21",
+      "bytes": 115
+    },
+    "WORKFLOW_REQUEST.json": {
+      "sha256": "a2e2749a800fdd7e6a4b5cba59280123ada9a13439e934fda216de5f97dbbd6e",
+      "bytes": 88
+    },
+    "WORKFLOW_STATUS.json": {
+      "sha256": "522c8f58ecb0a920804107ca7f15d007f0ba602ec401fe1f43bb42a15985c8f5",
+      "bytes": 190
+    },
+    "FULL_PROTOCOL_TEMPLATE.json": {
+      "sha256": "cf3a1bec85b5959e7277a11e6d5f75876f0a92760b0225e4f50bbb7753f9e5b3",
+      "bytes": 7530
+    },
+    "SMOKE_PROTOCOL_TEMPLATE.json": {
+      "sha256": "bf4d634b11e3fb47931c07b66c921e4885cf03621cf6891e697b400f04ac2cc5",
+      "bytes": 4921
+    },
+    "smoke/FROZEN.json": {
+      "sha256": "ba891ab029e5f4f873264dfe9c60dc40a12efbcf74a95b55112abf19ec9fe8fb",
+      "bytes": 398
+    },
+    "smoke/PROTOCOL.json": {
+      "sha256": "b06fe159065291365ffc7d69fd85c8427680397d4e6fc2f5effd49d854d84300",
+      "bytes": 404601
+    },
+    "smoke/LAUNCH.json": {
+      "sha256": "52eccff0fce30f1adf01687378e4cdabd4e9743aa76eaf1e4bfc087044932c43",
+      "bytes": 224
+    },
+    "smoke/LAUNCH_REQUEST.json": {
+      "sha256": "d0190f8853f69f33fed4b424fabbca8e7e96eb372afac9598be54e8bdaf935ca",
+      "bytes": 88
+    },
+    "smoke/STATE.json": {
+      "sha256": "a5b3562b5c4e35c8c46cdabf527b458221882600b7fe7aa400e11457dd6f37cf",
+      "bytes": 341
+    },
+    "WORKFLOW_COMPLETED.json": {
+      "sha256": "522c8f58ecb0a920804107ca7f15d007f0ba602ec401fe1f43bb42a15985c8f5",
+      "bytes": 190
+    },
+    "smoke/COMPLETED.json": {
+      "sha256": "097407ee8fca206e155e2b8a8ac123d133370063ced8af157e65f6b5f11214c5",
+      "bytes": 297
+    },
+    "smoke/FINAL_AUDIT_PROCESS.json": {
+      "sha256": "c60625e80c57c9f58be11ae982af685f03495f3c1c73fd9675a57bfe28bc9e18",
+      "bytes": 58
+    },
+    "smoke/FINAL_INDEPENDENT_AUDIT.json": {
+      "sha256": "2eea944635963447d257f1ed3b31af99dd1688eeb3a6b060749a7459a0ab8eaa",
+      "bytes": 86290
+    },
+    "smoke/SMOKE_EXPANSION_DECISION.json": {
+      "sha256": "92c120699ac0005289496adcb82d4ba3994ee9465b1e5e4d918d087af5d75561",
+      "bytes": 5682
+    },
+    "ENGINEERING_DIAGNOSTICS.json": {
+      "sha256": "b33ec6e9850ae83a505a827d29f560440312883417e8691089642299bf29d55e",
+      "bytes": 132744
+    },
+    "BASELINE_B2_V21_SMOKE_AUDIT.json": {
+      "sha256": "8670843204f6c8d9a4aa6bad4721a140bb013dbf1f9f25f9c7a7ac2efddb11b4",
+      "bytes": 130833
+    }
+  }
+}
