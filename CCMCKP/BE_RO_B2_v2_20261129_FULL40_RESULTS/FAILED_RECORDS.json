@@ -1,0 +1,239 @@
+[
+  {
+    "outcome": {
+      "identity": "BE_RO_B2_V2_i37_r06",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "arm": "BE_RO_B2_V2",
+      "rep": 6,
+      "seed": 1288206,
+      "pid": 3886822,
+      "started_utc": "2026-11-28T16:24:34.862629+00:00",
+      "peak_rss_bytes": 554287104,
+      "rc": 1,
+      "ended_utc": "2026-11-28T16:32:53.633430+00:00",
+      "process_wall_seconds": 498.6351327939192,
+      "termination_reason": null,
+      "wall_clock_source": "dedicated_wait_thread_from_before_Popen",
+      "output_files": {
+        "BE_RO_STAGE1_MILESTONE.json": {
+          "sha256": "7b476a673b1bf455459f62c6e7ca828962a55d2f12dcbdd3a6dda2dc885f6a35",
+          "bytes": 2564
+        },
+        "BE_RO_STAGE1.json": {
+          "sha256": "8bf16cb301fd040858a71affbc93f7ffd41717d4de6a0f74cdbc3956a7a9f3e7",
+          "bytes": 3264785
+        },
+        "S10_search.json": {
+          "sha256": "84dd8cb320da03962cb5c371bc4839037e14ba3500b923c591db52c857074aeb",
+          "bytes": 3270878
+        },
+        "ORIGINAL_LSS_DECISION_TRACE.json": {
+          "sha256": "a62fdb71a2409a6b8803f964790d4a96b5293af2302f64055f09ef73c72fefff",
+          "bytes": 2690
+        },
+        "FAILED.json": {
+          "sha256": "b71d3b7159ec1415ee1a19948cf9709fb05fee39ce70119d9837f54d2fca473c",
+          "bytes": 83
+        },
+        "S10_search.run.json": {
+          "sha256": "6da320bafcf4c911dfdd49ef1f05a5e735eca31af8df2d22528df2aee690f237",
+          "bytes": 35352
+        }
+      }
+    },
+    "audit_row": {
+      "identity": "BE_RO_B2_V2_i37_r06",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "rep": 6,
+      "seed": 1288206,
+      "arm": "BE_RO_B2_V2",
+      "rc": 1,
+      "process_wall_seconds": 498.6351327939192,
+      "termination_reason": null,
+      "valid": false,
+      "errors": [
+        "AssertionError:process_failure:no_final_LSS_output"
+      ],
+      "BE_statistics": {
+        "archive": 245,
+        "native_calls": 29,
+        "certified": 2,
+        "scope": "BE rows/archive/clock/provenance; full native/LSS audit additionally required",
+        "witnesses": 275,
+        "LB_queries": 0,
+        "LB_native_calls": 0,
+        "LB_certified": 0
+      },
+      "failure_class": "no_final_LSS_output"
+    },
+    "files": {
+      "FAILED.json": {
+        "status": "failed",
+        "error": "No candidate passes final LSS acceptance (P >= 0.99)"
+      }
+    },
+    "log_tail": "S10: No candidate passes final LSS acceptance (P >= 0.99)\n"
+  },
+  {
+    "outcome": {
+      "identity": "BE_RO_B2_V2_i37_r25",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "arm": "BE_RO_B2_V2",
+      "rep": 25,
+      "seed": 1288225,
+      "pid": 3904440,
+      "started_utc": "2026-11-28T16:37:14.606404+00:00",
+      "peak_rss_bytes": 856440832,
+      "rc": 1,
+      "ended_utc": "2026-11-28T16:46:24.818630+00:00",
+      "process_wall_seconds": 550.2005995799555,
+      "termination_reason": null,
+      "wall_clock_source": "dedicated_wait_thread_from_before_Popen",
+      "output_files": {
+        "BE_RO_STAGE1_MILESTONE.json": {
+          "sha256": "d4eb1d27eb3241a11a03745d7cc708a03df7c873b1d6199855f2a2a784f5a8fc",
+          "bytes": 1473
+        },
+        "BE_RO_STAGE1.json": {
+          "sha256": "c4a5d5490caa937ce4cf31cdfd456cb10a638f048d04170b3b815fc28c8be31e",
+          "bytes": 3261782
+        },
+        "S10_search.json": {
+          "sha256": "61d28bc8c44219fd1c6f3792c76cac90a6d78023ac45993ee8d8151168ff508e",
+          "bytes": 3265691
+        },
+        "ORIGINAL_LSS_DECISION_TRACE.json": {
+          "sha256": "319fc3c31e460a0321a20faa3a21cdccf5659d918a97b37d27a745304b520970",
+          "bytes": 2347
+        },
+        "FAILED.json": {
+          "sha256": "b71d3b7159ec1415ee1a19948cf9709fb05fee39ce70119d9837f54d2fca473c",
+          "bytes": 83
+        },
+        "S10_search.run.json": {
+          "sha256": "9b73e8247a12ebfbe42ab2665a98b51975deca0acea160340ebeaf428ece946e",
+          "bytes": 35355
+        }
+      }
+    },
+    "audit_row": {
+      "identity": "BE_RO_B2_V2_i37_r25",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "rep": 25,
+      "seed": 1288225,
+      "arm": "BE_RO_B2_V2",
+      "rc": 1,
+      "process_wall_seconds": 550.2005995799555,
+      "termination_reason": null,
+      "valid": false,
+      "errors": [
+        "AssertionError:process_failure:no_final_LSS_output"
+      ],
+      "BE_statistics": {
+        "archive": 245,
+        "native_calls": 29,
+        "certified": 1,
+        "scope": "BE rows/archive/clock/provenance; full native/LSS audit additionally required",
+        "witnesses": 275,
+        "LB_queries": 0,
+        "LB_native_calls": 0,
+        "LB_certified": 0
+      },
+      "failure_class": "no_final_LSS_output"
+    },
+    "files": {
+      "FAILED.json": {
+        "status": "failed",
+        "error": "No candidate passes final LSS acceptance (P >= 0.99)"
+      }
+    },
+    "log_tail": "S10: No candidate passes final LSS acceptance (P >= 0.99)\n"
+  },
+  {
+    "outcome": {
+      "identity": "BE_RO_B2_V2_i37_r29",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "arm": "BE_RO_B2_V2",
+      "rep": 29,
+      "seed": 1288229,
+      "pid": 3908093,
+      "started_utc": "2026-11-28T16:40:31.228460+00:00",
+      "peak_rss_bytes": 703520768,
+      "rc": 1,
+      "ended_utc": "2026-11-28T16:49:00.651230+00:00",
+      "process_wall_seconds": 509.28372936102096,
+      "termination_reason": null,
+      "wall_clock_source": "dedicated_wait_thread_from_before_Popen",
+      "output_files": {
+        "BE_RO_STAGE1_MILESTONE.json": {
+          "sha256": "7c2edddec7b82725810e276c65315d3311319eebba32ca5600a8aa0d31f5f68c",
+          "bytes": 2567
+        },
+        "BE_RO_STAGE1.json": {
+          "sha256": "72a5ef26d0eeb745073c4b1bcc19e3136d6fa3b629333f4f8edf0e28249c38ab",
+          "bytes": 3264821
+        },
+        "S10_search.json": {
+          "sha256": "d6e0f6ffa4ab0d0689faeea3885243683026b2a5785ac14bdb24b96bae7fb645",
+          "bytes": 3270919
+        },
+        "ORIGINAL_LSS_DECISION_TRACE.json": {
+          "sha256": "36075328a50c5590b4e5979782474f850471a548139a4f46c9e375ca3c50a5d4",
+          "bytes": 767
+        },
+        "FAILED.json": {
+          "sha256": "7404c601c4746859bda0114f63b863d216d3e996f643393578740417092c0241",
+          "bytes": 91
+        },
+        "S10_search.run.json": {
+          "sha256": "3df01722d1724a8e2ba42536aac5feb232d7e399c5b08491c0b5517fb20c786d",
+          "bytes": 35351
+        }
+      }
+    },
+    "audit_row": {
+      "identity": "BE_RO_B2_V2_i37_r29",
+      "case_index": 37,
+      "instance": "APP_40_10_500_",
+      "capacity": 85.0,
+      "rep": 29,
+      "seed": 1288229,
+      "arm": "BE_RO_B2_V2",
+      "rc": 1,
+      "process_wall_seconds": 509.28372936102096,
+      "termination_reason": null,
+      "valid": false,
+      "errors": [
+        "AssertionError:process_failure:no_final_LSS_output"
+      ],
+      "BE_statistics": {
+        "archive": 245,
+        "native_calls": 29,
+        "certified": 2,
+        "scope": "BE rows/archive/clock/provenance; full native/LSS audit additionally required",
+        "witnesses": 275,
+        "LB_queries": 0,
+        "LB_native_calls": 0,
+        "LB_certified": 0
+      },
+      "failure_class": "no_final_LSS_output"
+    },
+    "files": {
+      "FAILED.json": {
+        "status": "failed",
+        "error": "No completed LSS-accepted candidate before the wall deadline"
+      }
+    },
+    "log_tail": "S10: No completed LSS-accepted candidate before the wall deadline\n"
+  }
+]
