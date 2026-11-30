@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "stage": "FINAL_B1_COMPILED_TINY_PASS_SMOKE65_RUNNING_CONDITIONAL_FULL1200",
+  "utc": "2026-11-30T08:08:39.848035+00:00",
+  "actors_after_SSH_disconnect": [
+    {
+      "pid": 67679,
+      "ppid": 1,
+      "session": 67679,
+      "tty_nr": 0,
+      "stdin": "/dev/null",
+      "stdout": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v23_final_20261130/workflow.log"
+    },
+    {
+      "pid": 67680,
+      "ppid": 67679,
+      "session": 67680,
+      "tty_nr": 0,
+      "stdin": "/dev/null",
+      "stdout": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v23_final_20261130/smoke/controller.log"
+    }
+  ],
+  "state_snapshot": {
+    "utc": "2026-11-30T08:08:32.055870+00:00",
+    "controller_pid": 67680,
+    "phase": "running",
+    "completed": 36,
+    "total": 65,
+    "pending": 0,
+    "active": 29,
+    "available_bytes": 69804228608,
+    "max_active_observed": 55,
+    "active_identities": [
+      "BE_RO_B1_V23_FINAL_i37_r01",
+      "BE_RO_B1_V23_FINAL_i37_r03",
+      "BE_RO_B1_V23_FINAL_i37_r04",
+      "BE_RO_B1_V23_FINAL_i37_r05",
+      "BE_RO_B1_V23_FINAL_i37_r06",
+      "BE_RO_B1_V23_FINAL_i37_r07",
+      "BE_RO_B1_V23_FINAL_i37_r08",
+      "BE_RO_B1_V23_FINAL_i37_r09",
+      "BE_RO_B1_V23_FINAL_i37_r10",
+      "BE_RO_B1_V23_FINAL_i37_r11",
+      "BE_RO_B1_V23_FINAL_i37_r12",
+      "BE_RO_B1_V23_FINAL_i37_r13",
+      "BE_RO_B1_V23_FINAL_i37_r14",
+      "BE_RO_B1_V23_FINAL_i37_r15",
+      "BE_RO_B1_V23_FINAL_i37_r16",
+      "BE_RO_B1_V23_FINAL_i37_r17",
+      "BE_RO_B1_V23_FINAL_i37_r18",
+      "BE_RO_B1_V23_FINAL_i37_r19",
+      "BE_RO_B1_V23_FINAL_i37_r20",
+      "BE_RO_B1_V23_FINAL_i37_r21",
+      "BE_RO_B1_V23_FINAL_i37_r22",
+      "BE_RO_B1_V23_FINAL_i37_r23",
+      "BE_RO_B1_V23_FINAL_i37_r24",
+      "BE_RO_B1_V23_FINAL_i37_r25",
+      "BE_RO_B1_V23_FINAL_i37_r26",
+      "BE_RO_B1_V23_FINAL_i37_r27",
+      "BE_RO_B1_V23_FINAL_i37_r28",
+      "BE_RO_B1_V23_FINAL_i37_r29",
+      "BE_RO_B1_V23_FINAL_i37_r30"
+    ],
+    "elapsed_seconds": 234.4820305679459
+  },
+  "workflow_snapshot": {
+    "phase": "smoke65_running_or_independent_audit",
+    "utc": "2026-11-30T08:04:37.463201+00:00",
+    "pid": 67679
+  },
+  "smoke_registered": 65,
+  "full1200_authorized_after_strict_gate": true,
+  "binary_sha256": "b502adb1e7896d3821d7a14aade2c3ce48e01660714d2340f4aa13dc63b83b8e",
+  "smoke_protocol_sha256": "39b50dd9fc38ba1cf289262e093f493b7e4785d7f44fa620369599f5d553f1e5",
+  "source_pins_verified": 120,
+  "input_pins": 3412,
+  "old_archives_unchanged": true,
+  "files": {
+    "BUILD.json": {
+      "sha256": "5d5058c9f37d1cc9652e7cf63999b7f96da97c76b0f6e3e17585ecee5a759326",
+      "bytes": 113
+    },
+    "VALIDATION.json": {
+      "sha256": "503e12bc34b99aa46a64f0f80313b26c8d4b8faf73f663a0f777bd5bc2dfa0e0",
+      "bytes": 2427
+    },
+    "READER_VALIDATION.json": {
+      "sha256": "1e8d4573f5ad30b27113fd0a98e50db2945ad9785320bb07c8082bb67a8826ea",
+      "bytes": 1085
+    },
+    "STORAGE_VALIDATION.json": {
+      "sha256": "e4ea10afd5dd27f5fa21fd9bba00706489c61c8a99f0a4091213977ea3f19858",
+      "bytes": 226
+    },
+    "FINAL_POLICY_UNIT_RECEIPT.json": {
+      "sha256": "0ac69c9603ac36534b5ba63aafa4412575810dd5d18889eb9242f8eff11bd495",
+      "bytes": 281
+    },
+    "PREPARATION_NOTES.json": {
+      "sha256": "bdb88efdb53c99815bac07b3770a91dda8354554254e47d376de87e0f8798fed",
+      "bytes": 348
+    },
+    "STATIC_REVIEW.json": {
+      "sha256": "05d7ed05142f72a55146a887528bf71b051807dce74180a11992decc6fbff2e5",
+      "bytes": 701
+    },
+    "SOURCE_MANIFEST_SHA256.json": {
+      "sha256": "421a9ab080d423844c7df7a41f0b20e6a338bc2481b0529f409bab91483a9551",
+      "bytes": 9293
+    },
+    "EXECUTION_NOTES.md": {
+      "sha256": "462ab8372ac88d737e745b38f2b3fd099983c5f344ad37ac623bd8dd2a5c7fc5",
+      "bytes": 4132
+    },
+    "WORKFLOW_LAUNCH.json": {
+      "sha256": "ac880f46970cb67e697ae3d2f91f275946fe5b5164134e25b2004af908db1117",
+      "bytes": 111
+    },
+    "WORKFLOW_STATUS.json": {
+      "sha256": "51f2372147bf24cb06829a3095cd435b7b75c7d5953a3b8b06d7d87d8d69ec57",
+      "bytes": 114
+    },
+    "smoke/PROTOCOL.json": {
+      "sha256": "39b50dd9fc38ba1cf289262e093f493b7e4785d7f44fa620369599f5d553f1e5",
+      "bytes": 404535
+    },
+    "smoke/FROZEN.json": {
+      "sha256": "66702e21fa351cde4635bcfaf1ac172509c94c4cefb9a3c45c271b6a07203a25",
+      "bytes": 481
+    },
+    "smoke/LAUNCH.json": {
+      "sha256": "2522f1dd68bf1b0ed614ae7d0a38e12d7da84f4530815dcfd5c5ecfe43a02884",
+      "bytes": 222
+    },
+    "smoke/STATE.json": {
+      "sha256": "05bc7331bb9ac5c295f7f0936337c65c1c3d9ab88d03fa07ffe64349ab7152ab",
+      "bytes": 1280
+    }
+  }
+}

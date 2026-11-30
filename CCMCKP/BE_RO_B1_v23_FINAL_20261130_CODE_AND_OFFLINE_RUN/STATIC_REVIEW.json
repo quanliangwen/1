@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "parent": "B1-v2.3 adaptive-only",
+  "changed_existing_source": [
+    "CMakeLists.txt",
+    "be_ro_search.cpp",
+    "main.cpp",
+    "search.cpp",
+    "search.hpp"
+  ],
+  "unchanged_source_count": 90,
+  "new_files": [
+    "be_ro_final_policy.hpp",
+    "be_ro_time_budget.hpp",
+    "tests/be_ro_final_policy_test.cpp"
+  ],
+  "unchanged_core_functions": {
+    "native_check": "1153249fe7df5a86acf51b94f28f539f7c3c90300ce7f50b75d523282584f048",
+    "shortlist": "9ccbc8411cf349aef500a474de0952bdd0dd2ddd6242e7a0e894f6e96377ce40"
+  },
+  "adaptive_lambda_math_KKT_FFT_LSS_report_unchanged": true,
+  "pure_RO_no_LB": true,
+  "dynamic_570_search_30_tail": true
+}
