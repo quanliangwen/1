@@ -1,0 +1,162 @@
+--- B1-v2.2/CMakeLists.txt
++++ B1-v2.3/CMakeLists.txt
+@@ -157,3 +157,8 @@
+     target_link_libraries(be_ro_linear_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+     target_compile_options(be_ro_linear_test PRIVATE -Wall -Wextra -ffp-contract=off)
+ endif()
++
++add_executable(be_ro_adaptive_lambda_test tests/be_ro_adaptive_lambda_test.cpp model.cpp rng.cpp evaluation.cpp)
++target_compile_features(be_ro_adaptive_lambda_test PRIVATE cxx_std_17)
++target_include_directories(be_ro_adaptive_lambda_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
++target_link_libraries(be_ro_adaptive_lambda_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+--- B1-v2.2/be_ro_search.cpp
++++ B1-v2.3/be_ro_search.cpp
+@@ -1,6 +1,7 @@
+ #include "search.hpp"
+ #include "be_ro_linear.hpp"
+ #include "be_ro_radius_grid.hpp"
++#include "be_ro_adaptive_lambda.hpp"
+ #include "isolated_native.hpp"
+ #include <tuple>
+ 
+@@ -9,11 +10,12 @@
+  BEROWitness w(instance,options.capacity_text);BELinearMath math(instance,w);BELinearSolver solver(instance,options.seed);
+  PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12);
+  const double fft_setup_seconds=fft.seconds;
++ const AdaptiveLambdaConfig lam_cfg(math.sigma_min,math.sigma_max);
+  double epsilon=.0015,mipseconds=0,resource_seconds=0,nativeseconds=0;
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1-v2.2"},{"global_coarse_retained",true},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1-v2.3"},{"algorithm_version","B1-v2.3"},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"global_coarse_retained",true},
+   {"top1_choice_only",true},{"local_bisection_monotonicity_guarantee",false},
+   {"grid_resolution_is_complete",false},{"beta","19/20"},{"K",5},{"tail_count",w.tail_count},
+   {"samples_per_item",instance.sample_count},{"items",w.items},{"radius_is_probability_guarantee",false},
+@@ -56,11 +58,16 @@
+  };
+  auto radius_query=[&](const mpq_class&omega,int count,const std::string&phase,bool exclude,double seconds=1.){
+   std::set<Selection>keys;
+-  for(const auto&lambda:math.grid(omega,10)){
++  const auto lambdas=build_adaptive_lambda_grid(math,omega,lam_cfg);
++  const auto bi=be_ro_log["lambda_batches"].size();
++  be_ro_log["lambda_batches"].push_back({{"phase",phase},{"omega",omega.get_str()},
++   {"lambda_grid",lambda_values(lambdas)},{"grid_length",lambdas.size()},{"zero_radius_singleton",omega<=0},
++   {"spacing_bound_satisfied",lambda_spacing_bound(lambdas)},{"query_begin",be_ro_log["queries"].size()},{"complete",false}});
++  for(const auto&lambda:lambdas){
+    check_budget();auto row=math.row(omega,lambda);
+    auto found=query(row,count,phase,exclude,seconds);keys.insert(found.begin(),found.end());
+   }
+-  return cost_order(keys);
++  be_ro_log["lambda_batches"][bi]["complete"]=true;return cost_order(keys);
+  };
+  // No final LSS decision is read or used to calibrate the search.
+  auto certify=[&](const Entry&a,const std::string&mode,double gate){
+@@ -122,11 +129,10 @@
+  };
+  try{
+   const double rbegin=now();const mpq_class cap=w.cap(instance.groups);mpq_class lo=0,hi=cap;
+-  be_ro_log["omega_cap"]=cap.get_str();be_ro_log["resource_grid_count"]=12;
++  be_ro_log["omega_cap"]=cap.get_str();be_ro_log["resource_grid_count"]=lam_cfg.n_lambda;
+   for(int k=0;k<12&&hi>lo;++k){
+-   check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();bool yes=math.feasible_at(mid,12);
+-   be_ro_log["resource_probes"].push_back({{"omega",mid.get_str()},{"grid_feasible",yes},
+-    {"full_model_infeasibility_claim",false}});
++   check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();Json probe;bool yes=adaptive_feasible_at(math,mid,lam_cfg,probe);
++   probe["grid_feasible"]=yes;probe["full_model_infeasibility_claim"]=false;be_ro_log["resource_probes"].push_back(probe);
+    if(yes)lo=mid;else hi=mid;
+   }
+   const mpq_class maximum=lo;resource_seconds=now()-rbegin;
+@@ -196,7 +202,9 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["config"]["LSS_reserve_seconds"]=120.;data["config"]["search_launch_deadline_seconds"]=480.;
++ data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1-v2.3";
++ const auto cfg=be_ro_log.at("adaptive_lambda_config");
++ for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["config"]["LSS_reserve_seconds"]=120.;data["config"]["search_launch_deadline_seconds"]=480.;
+  data["config"]["maximum_started_native_finish_seconds"]=570.;data["config"]["native_single_call_seconds"]=90.;
+ }
+ }
+--- B1-v2.2/be_ro_adaptive_lambda.hpp
++++ B1-v2.3/be_ro_adaptive_lambda.hpp
+@@ -0,0 +1,48 @@
++#pragma once
++#include "be_ro_linear.hpp"
++#include <limits>
++namespace s10 {
++constexpr double LAMBDA_REL_TOL=.15;
++constexpr int LAMBDA_MIN_PTS=6,LAMBDA_MAX_PTS=32;
++// Keep the parent's exact 208-bit outward scale interval. The double scalars
++// below determine a candidate count only; they do not weaken any robust row.
++struct AdaptiveLambdaConfig {
++ mpq_class sigma_min,sigma_max;double r_sigma;int raw_n_lambda,n_lambda;
++ explicit AdaptiveLambdaConfig(mpq_class low,mpq_class high){
++  if(low<0||high<0)throw std::logic_error("Negative lambda scale");
++  sigma_min=std::max(mpq_class(1,10000),low);
++  sigma_max=std::max(mpq_class(sigma_min*6/5),high);
++  r_sigma=8.*(sigma_max.get_d()/sigma_min.get_d());
++  if(!std::isfinite(r_sigma)||r_sigma<=1)throw std::logic_error("Nonfinite lambda span");
++  const double raw=1.+std::ceil(std::log(r_sigma)/(2.*std::log(1.+LAMBDA_REL_TOL)));
++  if(raw>std::numeric_limits<int>::max())throw std::logic_error("Lambda count overflow");
++  raw_n_lambda=static_cast<int>(raw);n_lambda=std::max(LAMBDA_MIN_PTS,std::min(LAMBDA_MAX_PTS,raw_n_lambda));
++ }
++ Json json()const{return {{"lambda_rel_tol",LAMBDA_REL_TOL},{"sigma_min",sigma_min.get_d()},
++  {"sigma_max",sigma_max.get_d()},{"sigma_min_exact",sigma_min.get_str()},{"sigma_max_exact",sigma_max.get_str()},
++  {"r_sigma",r_sigma},{"adaptive_n_lambda_raw",raw_n_lambda},{"adaptive_n_lambda",n_lambda},
++  {"upper_guard_clipped",raw_n_lambda>LAMBDA_MAX_PTS},{"error_bound_requires_optimizer_in_interval",true},
++  {"global_optimizer_interval_coverage_claim",false}};}
++};
++inline std::vector<mpq_class> build_adaptive_lambda_grid(const BELinearMath&math,const mpq_class&omega,const AdaptiveLambdaConfig&cfg){
++ if(math.sigma_min!=cfg.sigma_min||math.sigma_max!=cfg.sigma_max)throw std::logic_error("Lambda scale mismatch");
++ return math.grid(omega,cfg.n_lambda); // identical parent geometry and binary64 conversion
++}
++inline Json lambda_values(const std::vector<mpq_class>&grid){Json a=Json::array();for(const auto&q:grid)a.push_back(q.get_str());return a;}
++inline bool lambda_spacing_bound(const std::vector<mpq_class>&grid){
++ if(grid.size()<2)return true;
++ for(std::size_t i=1;i<grid.size();++i)if(grid[i]<=grid[i-1]||grid[i]>grid[i-1]*mpq_class(529,400))return false;
++ return true;
++}
++inline bool adaptive_feasible_at(const BELinearMath&math,const mpq_class&omega,const AdaptiveLambdaConfig&cfg,Json&log){
++ const auto grid=build_adaptive_lambda_grid(math,omega,cfg);
++ log={{"omega",omega.get_str()},{"lambda_grid",lambda_values(grid)},
++  {"grid_length",grid.size()},{"grid_rows_examined",0},{"spacing_bound_satisfied",lambda_spacing_bound(grid)},
++  {"zero_radius_singleton",omega<=0},{"box_corner_first",true}};
++ auto box=math.row(omega,0,true);
++ if(box.feasible&&math.w.evaluate(box.minimum_selection,omega)["robust_feasible"].get<bool>()){log["feasible_source"]="box_corner";return true;}
++ for(std::size_t i=0;i<grid.size();++i){auto r=math.row(omega,grid[i]);log["grid_rows_examined"]=i+1;
++  if(r.feasible&&math.w.evaluate(r.minimum_selection,omega)["robust_feasible"].get<bool>()){log["feasible_source"]="lambda_grid";return true;}}
++ log["feasible_source"]="none";return false;
++}
++}
+--- B1-v2.2/tests/be_ro_adaptive_lambda_test.cpp
++++ B1-v2.3/tests/be_ro_adaptive_lambda_test.cpp
+@@ -0,0 +1,28 @@
++#include "be_ro_adaptive_lambda.hpp"
++#include <iostream>
++using namespace s10;
++int main(){try{int checks=0;
++ auto require=[&](bool b){++checks;if(!b)throw std::logic_error("adaptive lambda regression "+std::to_string(checks));};
++ for(const auto&pair:std::vector<std::pair<mpq_class,mpq_class>>{{1,mpq_class(6,5)},{1,mpq_class(447,25)},{0,0},{mpq_class(1,10000),mpq_class(mpz_class(1)<<200)}}){
++  AdaptiveLambdaConfig c(pair.first,pair.second);
++  require(c.sigma_min>=mpq_class(1,10000)&&c.sigma_max>=c.sigma_min*mpq_class(6,5));
++  const int expected=1+int(std::ceil(std::log(c.r_sigma)/(2*std::log(1.15))));
++  require(c.raw_n_lambda==expected);require(c.n_lambda==std::max(6,std::min(32,expected)));
++  if(pair.second==mpq_class(447,25))require(c.n_lambda==19);
++  if(pair.first==0)require(c.n_lambda==10);
++  if(pair.second>1000000)require(c.raw_n_lambda>32&&c.n_lambda==32);
++ }
++ bool threw=false;try{AdaptiveLambdaConfig c(-1,1);}catch(const std::logic_error&){threw=true;}require(threw);
++ // Exact rational homogeneity inequality for both saturated and interior Huber branches.
++ for(mpq_class omega:{mpq_class(1,20),mpq_class(1),mpq_class(4)})
++ for(mpq_class var:{mpq_class(0),mpq_class(1,100),mpq_class(4)})
++ for(mpq_class dev:{mpq_class(0),mpq_class(1,4),mpq_class(20)})
++ for(mpq_class lam:{mpq_class(1,100),mpq_class(1),mpq_class(25)})
++ for(mpq_class a:{mpq_class(1,5),mpq_class(20,23),mpq_class(1),mpq_class(23,20),mpq_class(5)}){
++  auto f=[&](const mpq_class&l){mpq_class z=l*omega*omega+BELinearMath::huber(var,dev,l);z.canonicalize();return z;};
++  require(f(mpq_class(a*lam))<=std::max(a,mpq_class(1/a))*f(lam));
++ }
++ mpq_class a(23,20),err=(a+1/a)/2-1;require(err<mpq_class(1,100));
++ std::cout<<Json({{"status","PASS"},{"new_adaptive_config_and_error_bound_checks",checks},
++  {"pure_ellipsoid_error_at_1_15",err.get_d()},{"bound_is_not_global_optimizer_claim",true}}).dump()<<'\n';return 0;
++}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

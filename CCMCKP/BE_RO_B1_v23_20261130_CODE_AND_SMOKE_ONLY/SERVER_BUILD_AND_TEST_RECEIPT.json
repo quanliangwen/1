@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "stage": "MODIFIED_COMPILED_TINY_PASS_SMOKE35_RUNNING",
+  "utc": "2026-11-30T07:31:17.588565+00:00",
+  "actors": [
+    {
+      "pid": 62733,
+      "ppid": 1,
+      "session": 62733,
+      "tty_nr": 0,
+      "stdin": "/dev/null",
+      "stdout": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v23_20261130/smoke/controller.log"
+    }
+  ],
+  "smoke_state": {
+    "utc": "2026-11-30T07:31:15.670645+00:00",
+    "controller_pid": 62733,
+    "phase": "running",
+    "completed": 10,
+    "total": 35,
+    "pending": 0,
+    "active": 25,
+    "available_bytes": 78045126656,
+    "max_active_observed": 28,
+    "active_identities": [
+      "BE_RO_B1_V23_i18_r01",
+      "BE_RO_B1_V23_i35_r01",
+      "BE_RO_B1_V23_i36_r01",
+      "BE_RO_B1_V23_i38_r01",
+      "BE_RO_B1_V23_i39_r01",
+      "BE_RO_B1_V23_i18_r02",
+      "BE_RO_B1_V23_i35_r02",
+      "BE_RO_B1_V23_i36_r02",
+      "BE_RO_B1_V23_i38_r02",
+      "BE_RO_B1_V23_i39_r02",
+      "BE_RO_B1_V23_i18_r03",
+      "BE_RO_B1_V23_i35_r03",
+      "BE_RO_B1_V23_i36_r03",
+      "BE_RO_B1_V23_i38_r03",
+      "BE_RO_B1_V23_i39_r03",
+      "BE_RO_B1_V23_i18_r04",
+      "BE_RO_B1_V23_i35_r04",
+      "BE_RO_B1_V23_i36_r04",
+      "BE_RO_B1_V23_i38_r04",
+      "BE_RO_B1_V23_i39_r04",
+      "BE_RO_B1_V23_i18_r05",
+      "BE_RO_B1_V23_i35_r05",
+      "BE_RO_B1_V23_i36_r05",
+      "BE_RO_B1_V23_i38_r05",
+      "BE_RO_B1_V23_i39_r05"
+    ],
+    "elapsed_seconds": 40.62739607691765
+  },
+  "source_pins_checked": 111,
+  "input_pins": 3412,
+  "binary_sha256": "ae00a5ccc4273e70813f380f14e54fb5b1a270eab764099e60f9eae86c511d92",
+  "smoke_protocol_sha256": "9b01653df9720d503304ed10f0cab0c7b785be41977759d7fcc9b4aa0d27289e",
+  "full40_exists": false,
+  "full1200_authorized": false,
+  "old_versions_unchanged": true,
+  "files": {
+    "BUILD.json": {
+      "sha256": "e33c089be1377d805a9581eba23ea2088efdd4851822d2dcdfe9d1dc84cbbbcb",
+      "bytes": 113
+    },
+    "VALIDATION.json": {
+      "sha256": "6bc2242ec0fc564a548d0f3acde0898d74933756fd15eea1407cba8665131b6e",
+      "bytes": 1891
+    },
+    "READER_VALIDATION.json": {
+      "sha256": "91ac711bf8dc3095041753dac20b9d2db64d0235403f7f0f5be022267b21d92a",
+      "bytes": 315
+    },
+    "ADAPTIVE_UNIT_RECEIPT.json": {
+      "sha256": "4c474db3ef707807641af4a15b166d43f5153a911965ffbdd4421fb6c47fc888",
+      "bytes": 265
+    },
+    "ADAPTIVE_COUNT_SCAN.json": {
+      "sha256": "c881e5e2aa0273ea3d0233a3336a61c717de2cdec2293fd3322e98adae3ae34f",
+      "bytes": 1517
+    },
+    "PREPARATION_NOTES.json": {
+      "sha256": "b737855c2338c9b3f4ec8d31e3bfb81f52c46584e3defece0862f2485d240772",
+      "bytes": 164
+    },
+    "STATIC_REVIEW.json": {
+      "sha256": "bf3f5abdf8deaeefe5671e7a3eb4aacd120eff74faf2d18303d44d74dcade179",
+      "bytes": 763
+    },
+    "SOURCE_MANIFEST_SHA256.json": {
+      "sha256": "46196f2487e6bbaadcf9298ff9dc76e2e069e01890bebc234522d0f22986ef6d",
+      "bytes": 8986
+    },
+    "EXECUTION_NOTES.md": {
+      "sha256": "196651994c1835ebe0fd10bc42fbf0e737c1bb8c80fb46199b625f6918267016",
+      "bytes": 2819
+    },
+    "smoke/PROTOCOL.json": {
+      "sha256": "9b01653df9720d503304ed10f0cab0c7b785be41977759d7fcc9b4aa0d27289e",
+      "bytes": 402614
+    },
+    "smoke/FROZEN.json": {
+      "sha256": "be130045377c26556f8fb990bc9c942f3a82b397a77e8d1ca8a8549e4e48cf14",
+      "bytes": 1260
+    },
+    "smoke/LAUNCH.json": {
+      "sha256": "ceb6232aa77265658e59c5560bdf0aeddac7ef9ca6dec6de108dc851d0b8652b",
+      "bytes": 222
+    },
+    "smoke/STATE.json": {
+      "sha256": "7361f98e64e4d8611f5c528123582d6edd6b054d466b45fe4e4b7f40766e0fa9",
+      "bytes": 994
+    }
+  }
+}
