@@ -1,0 +1,183 @@
+--- A0_DOC1/audit_reader.py
++++ A0_600s/audit_reader.py
+@@ -6,6 +6,7 @@
+ import os,json,hashlib,pickle,csv,statistics,math
+ from be_reader import moments
+ from lb_reader import verify_lb
++from time_budget_reader import verify_policy,verify_whole_sidecar
+ from native_reader import selected_model_count,integer_polynomial_count,grid_row
+ from r05_fft_reader import _private_fft_cache
+ B=Path('/home/junhao/quan/parallel_test_solver/CCMKCP');H=Path(__file__).resolve().parent
+@@ -60,7 +61,10 @@
+    raw=read(root/'S10_search.json');result=read(root/'RESULT.json');meta=read(root/'S10_search.run.json');complete=read(root/'COMPLETION.json');trace=read(root/'ORIGINAL_LSS_DECISION_TRACE.json');timing=read(root/'BE_RO_TIMING.json')
+    assert raw['status']==result['status']=='completed' and raw['seed']==result['search_seed']==o['seed'] and raw['search_flow']==result['search_flow']=='be_ro_lb','status_seed_flow'
+    assert raw['config']['no_cross_run_solutions'] and raw['config']['sampling_population']=='all_L_samples' and not raw['config']['real_probability_reporting'],'isolation'
+-   assert result['algorithm_version']=='A0_NoRO_LB' and result['stage1_ro_enabled'] is False and result['ablation_type']=='B2_v2_1_wo_RO','A0_output_identity'
++   verify_policy(result['time_budget_policy']);assert result['time_budget_policy']==raw['time_budget_policy']
++   assert result['implementation_revision']==raw['implementation_revision']=='A0_NoRO_LB_600s_dynamic_budget'
++   assert result['stage1_noro_events']==raw['stage1_noro_events'] and result['stage2_events']==raw['stage2_events']
++   assert result['algorithm_version']=='A0_NoRO_LB'  and result['stage1_ro_enabled'] is False and result['ablation_type']=='B2_v2_1_wo_RO','A0_output_identity'
+    for k in ['stage1_noro_candidates','stage1_noro_certified_count','stage1_noro_best_cost','stage2_entered','stage2_lb_rounds','stage2_stop_reason','stage2_best_improved_over_stage1']:
+     assert result[k]==raw[k],'A0 output diagnostic projection'
+    assert result['acceptance_evaluator']=='LSS' and result['acceptance_threshold']==.99 and result['final_lss_enforced'] and not result['real_probability_reporting'],'LSS_policy'
+@@ -81,13 +85,16 @@
+    assert result['selection']==variants[0]['selection'] and result['cost']==variants[0]['cost'] and result['original_LSS_confidence']==variants[0]['probability'],'main_output'
+    candidates=[q for q in raw['BE_RO_LB_model']['certified_pool'] if q['selection']==result['selection']];assert candidates,'own_BE_pool'
+    for q in raw['candidate_shortlist']:assert tuple(q['selection']) in {tuple(c['selection']) for c in raw['BE_RO_LB_model']['certified_pool']},'shortlist_source'
+-   at=read(root/'A0_TIMING.json');tt=at['components'];assert len(tt)==8 and all(v>=-1e-6 for v in tt.values()) and abs(sum(tt.values())-at['elapsed_before_timing_save'])<1e-5,'A0 exclusive timing'
++   at=read(root/'A0_TIMING.json');verify_policy(at['time_budget_policy'])
++   assert at['timing_breakdown_sec']['total_wall_sec'] is None,'pre_exit_snapshot_must_not_claim_exit_time'
++   tt=at['components'];assert len(tt)==8 and all(v>=-1e-6 for v in tt.values()) and abs(sum(tt.values())-at['elapsed_before_timing_save'])<1e-5,'A0 exclusive timing'
+    aliases={'load_and_fft_setup_sec':'load_and_model','stage1_noro_init_sec':'stage1_noro_init','stage1_native_cdf_sec':'bero_native_cdf','stage2_lb_mip_fft_sec':'lb_mip_fft','stage2_lb_native_cdf_sec':'lb_native_cdf','final_lss_sec':'final_lss','save_and_fsync_sec':'save_and_fsync','unaccounted_overhead_sec':'unaccounted_overhead'}
+    assert all(tt[k]==timing['timing'][v] for k,v in aliases.items()),'A0 timing projection'
+    t=timing['timing'];assert all(value>=-1e-6 for value in t.values()) and abs(sum(t.values())-timing['elapsed_before_timing_save'])<1e-5,'mutually_exclusive_timing'
+    assert timing['elapsed_before_timing_save']<=complete['elapsed_before_completion_save'],'timing_clock'
+    if (root/'B2_FULL_WALL_ACCOUNTING.json').exists():
+-    wall=read(root/'B2_FULL_WALL_ACCOUNTING.json');assert wall['total_wall_sec']==o['process_wall_seconds'] and abs(sum(wall['components'].values())-wall['total_wall_sec'])<1e-5 and min(wall['components'].values())>=-1e-5,'observed_full_wall_accounting'
++    wall=read(root/'B2_FULL_WALL_ACCOUNTING.json');verify_whole_sidecar(wall,o);assert wall['total_wall_sec']==o['process_wall_seconds'] and abs(sum(wall['components'].values())-wall['total_wall_sec'])<1e-5 and min(wall['components'].values())>=-1e-5, 'observed_full_wall_accounting'
++   else:raise AssertionError('missing_post_exit_complete_wall_sidecar')
+    r.update(valid=True,cost=result['cost'],LSS=result['original_LSS_confidence'],selection=result['selection'],first_found_seconds=min(c['found_seconds'] for c in candidates),raw_best_cost=raw['selected']['cost'],BE_statistics=v,whole_seconds=o['process_wall_seconds'],timing=t,stage1_best_cost=raw['BE_RO_LB_model']['stage1_milestone']['stage1_bero_best_cost'],LB_rounds=len(raw['BE_RO_LB_model']['rounds']),stage2_entered=raw['BE_RO_LB_model']['stage2_entered'],stage2_best_improved_over_stage1=raw['BE_RO_LB_model']['stage2_best_improved_over_stage1'],stage1_noro_best_cost=raw['stage1_noro_best_cost'],stage1_noro_certified_count=raw['stage1_noro_certified_count'])
+   except Exception as e:r['errors'].append(type(e).__name__+':'+str(e))
+   rows.append(r)
+--- A0_DOC1/lb_reader.py
++++ A0_600s/lb_reader.py
+@@ -3,6 +3,7 @@
+ from linear_reader import model_cost
+ from noro_reader import verify_stage1
+ from r05_fft_reader import r05_private_tools
++from time_budget_reader import verify_policy,verify_mip,verify_native
+ import math
+ 
+ def verify_lb(raw,stage1,milestone,groups,costs,samples,capacity,parameters=None):
+@@ -15,6 +16,10 @@
+   assert raw[key]==raw['BE_RO_LB_model'][key],'A0 Stage2 diagnostic projection'
+  for key in ['stage1_noro_candidates','stage1_noro_certified_count','stage1_noro_best_cost']:
+   assert raw[key]==stage1['BE_RO_model'][key]
++ verify_policy(raw['time_budget_policy']);assert raw['time_budget_policy']==stage1['time_budget_policy']
++ assert raw['implementation_revision']=='A0_NoRO_LB_600s_dynamic_budget'
++ assert raw['stage1_noro_events']==stage1['BE_RO_model']['native_calls']
++ assert raw['stage2_events']==raw['BE_RO_LB_model']['native_calls']
+  m=raw['BE_RO_LB_model'];assert m['model']=='BE_RO_LB_B2' and m['algorithm_version']=='A0_NoRO_LB'
+  assert m['K']==5 and m['k_changed_groups']==5 and m['binary_Hamming_upper']==10
+  for flag in ['historical_solution_inputs','external_MIPstarts','stage2_retains_BE_radius_constraint','stage2_row_is_probability_certificate','stage1_no_anchor_fallback']:assert m[flag] is False,flag
+@@ -52,7 +57,8 @@
+  assert m['stage2_mip_solcount0_timelimit_count']==zeros
+  assert m['stage2_native_calls']==len(m['native_calls']) and m['stage2_native_accepted']==sum(c['state']=='accepted' for c in m['native_calls'])
+  if not m['stage2_entered']:
+-  assert m['stage2_stop_reason']==m['stop_reason']=='not_entered' and (not initial or m['stop_seconds']>=480)
++  assert m['stage2_stop_reason']==m['stop_reason']
++  assert (not initial and m['stage2_stop_reason']=='no_certified_initial') or (initial and m['stage2_stop_reason']=='time_limit' and m['stop_seconds']>=569.5)
+   assert not m['queries'] and not m['candidates'] and not m['native_calls'] and final==initial
+   assert m['epsilon_fft_final']==milestone['stage1_eps_fft']
+   return dict(v,LB_queries=0,LB_native_calls=0,LB_certified=0)
+@@ -80,7 +86,8 @@
+   best=order(accepted)[0];before=cost(best);entry=stall
+   assert q['round']==index and stall<2 and q['entry_stall']==entry and q['anchor']==list(best)
+   assert q['best_before']==accepted[best]['cost'] and q['epsilon_before']==epsilon
+-  assert 0<=q['start']<=480 and q['start']<=q['finish']<=570
++  verify_mip(q,2.)
++  assert q['start']==q['launch_t_sec'] and q['start']<=q['finish']<=570.1
+   solver=q['solver'];assert not solver.get('external_MIPstarts',False)
+   if not solver.get('model_setup_exhausted_slice',False):assert solver['PoolSearchMode']==2 and solver['PoolSolutions']==20 and solver['PoolGap']==1e100
+   assert set(map(tuple,q['excluded']))==excluded and len(q['excluded'])==len(excluded)
+@@ -123,7 +130,8 @@
+    assert c['round']==index and c['entry_stall']==entry and c['state']==r['decision'] and c['epsilon_before']==epsilon
+    assert c['best_selection_before']==list(best) and c['best_cost_before']==accepted[best]['cost'] and c['p_fft_best']==probabilities[best]
+    assert c['cand_x']==s and c['cand_cost']==r['cost'] and F(c['cand_cost_exact'])==cost(s) and c['cand_p_fft']==c['private_probability']==r['private_probability']
+-   assert 0<=c['start']<=480 and c['start']>=last_native_finish and c['start']<=c['finish']<=570.1
++   verify_native(c)
++   assert c['start']>=last_native_finish
+    assert c['slice_deadline']<=min(c['start']+90,570)+1e-5 and c['launch_t_sec']==c['start'] and abs(c['finish_t_sec']-c['finish'])<1e-3
+    last_native_finish=c['finish']
+    if c['hard_timeout']:assert c['state']=='unknown' and 'certificate' not in c
+@@ -135,17 +143,19 @@
+     epsilon=max(epsilon,.0002,.99-r['private_probability'])
+    assert c['epsilon_after']==epsilon
+   if not raw_vectors:
+-   assert index==len(m['queries']) and m['stage2_stop_reason']=='mip_infeasible_or_empty' and not initial_records and not dynamic
++   assert index==len(m['queries']) and m['stage2_stop_reason'] in ['mip_infeasible_or_empty','mip_time_limit_no_incumbent','time_limit'] and not initial_records and not dynamic
++   if m['stage2_stop_reason']=='mip_time_limit_no_incumbent':assert solver.get('solver_status')==9
++   if m['stage2_stop_reason']=='time_limit':assert m['stop_seconds']>=569.5
+   elif index in rounds:
+    closed=rounds[index];assert len(initial_records)==len(raw_vectors)
+-   assert dynamic_stopped or len(dynamic)==len(queue) or m['stage2_stop_reason']=='launch_guard_480s'
++   assert dynamic_stopped or len(dynamic)==len(queue) or m['stage2_stop_reason']=='time_limit'
+    improved=cost(order(accepted)[0])<before;stall=0 if improved else stall+1
+    assert closed['entry_stall']==entry and closed['best_before']==q['best_before'] and closed['best_after']==accepted[order(accepted)[0]]['cost']
+    assert closed['improved']==improved and closed['stall_after']==stall and closed['raw_empty'] is False
+-  else:assert index==len(m['queries']) and m['stage2_stop_reason']=='launch_guard_480s'
++  else:assert index==len(m['queries']) and m['stage2_stop_reason']=='time_limit'
+  assert count==len(calls) and set(final)==set(accepted) and m['epsilon_fft_final']==epsilon
+- if m['stage2_stop_reason']=='stall_converged_2_rounds':assert stall==2
+- assert m['stop_reason']==m['stage2_stop_reason'] and m['stage2_stop_reason'] in ['mip_infeasible_or_empty','stall_converged_2_rounds','launch_guard_480s']
++ if m['stage2_stop_reason']=='stall_converged':assert stall==2
++ assert m['stop_reason']==m['stage2_stop_reason'] and m['stage2_stop_reason'] in ['mip_infeasible_or_empty','mip_time_limit_no_incumbent','stall_converged','time_limit']
+  best=order(accepted)[0];assert raw['selected']['selection']==list(best) and raw['selected']['cost']==accepted[best]['cost']
+  assert m['stage2_best_improved_over_stage1']==(accepted[best]['cost']<milestone['stage1_bero_best_cost']-1e-8)
+  assert not raw['match_history'] and not raw['local_history'] and not raw['block_history']
+--- A0_DOC1/noro_reader.py
++++ A0_600s/noro_reader.py
+@@ -2,6 +2,7 @@
+ from fractions import Fraction as F
+ from linear_reader import outward,model_cost
+ from r05_fft_reader import r05_private_tools
++from time_budget_reader import verify_policy,verify_mip,verify_native
+ 
+ def verify_stage1(raw,groups,costs,samples,capacity):
+  m=raw['BE_RO_model'];assert raw['search_flow']=='be_ro_pure' and raw['algorithm_version']=='A0_NoRO_LB'
+@@ -9,6 +10,11 @@
+  assert m['model']=='A0_Init_NoRO' and m['algorithm_version']=='A0_NoRO_LB'
+  assert not m['historical_solution_inputs'] and not m['external_MIPstarts'] and not m['private_FFT_is_certificate']
+  assert m['private_probability_cache_isolated'] and m['K']==5
++ verify_policy(raw['time_budget_policy']);assert raw['time_budget_policy']==m['time_budget_policy']
++ assert raw['implementation_revision']=='A0_NoRO_LB_600s_dynamic_budget'
++ assert raw['stage1_noro_events']==m['stage1_noro_events']==m['native_calls']
++ assert raw['config']['LSS_reserve_seconds']==30 and raw['config']['search_launch_deadline_seconds']==570
++ assert raw['config']['maximum_started_native_finish_seconds']==570
+  selection,cost,prob,_,near=r05_private_tools(groups,costs,samples,capacity)
+  L=len(samples[0]);idx=min(L-1,max(0,(19*L+19)//20-1));assert idx==m['q95_index']
+  stats=[]
+@@ -23,7 +29,9 @@
+  if not m.get('partial'):assert len(m['queries'])==1
+  initial=[]
+  if m['queries']:
+-  q=m['queries'][0];assert q['model']=='deterministic_nominal_mean_MCKP' and q['time_limit']==1. and q['PoolSolutions']==1 and not q['external_MIPstarts']
++  q=m['queries'][0];assert q['model']=='deterministic_nominal_mean_MCKP' and q['default_mip_limit_sec']==1. and q['PoolSolutions']==1 and not q['external_MIPstarts']
++  verify_mip(q,1.)
++  assert q['launch_t_sec']<=q['finish_t_sec']<=570.1
+   cap=F(str(capacity));assert F(q['exact_capacity'])==cap and q['normalized_rhs']==1.
+   rounded=[outward(p[0]/cap,True) for p in stats]
+   assert list(map(F,q['normalized_mean_coefficients']))==rounded
+@@ -59,7 +67,9 @@
+   if i==0:assert c['mode']=='noro_anchor' and key==byprob[0]
+   elif c['mode']=='noro_cheaper':assert accepted and cost(s)<=cost(ref)-F(1,1000000) and a['private_probability']>=.99-epsilon
+   else:assert c['mode']=='noro_fallback' and not accepted
+-  assert 0<=c['start']<=480 and c['start']>=lastfinish and c['start']<=c['finish']<=570.1
++  verify_native(c)
++  assert c['passed_099']==(c['state']=='accepted')
++  assert c['start']>=lastfinish
+   assert c['slice_deadline']<=min(c['start']+90,570)+1e-5;lastfinish=c['finish']
+   if c['hard_timeout']:assert c['state']=='unknown' and 'certificate' not in c
+   if c['state']=='accepted':
+--- A0_DOC1/controller.py
++++ A0_600s/controller.py
+@@ -118,8 +118,18 @@
+                         'final_lss_sec':timing['final_lss'],'save_and_fsync_sec':timing['save_and_fsync']}
+                     account['unaccounted_overhead_sec']=elapsed-sum(account.values())
+                     assert account['unaccounted_overhead_sec']>=-1e-5,'Non-exclusive timing'
++                    mip_only=m['stage2_mip_solver_sec']
++                    breakdown={'data_and_fft_prep_sec':account['load_and_fft_setup_sec'],
++                        'stage1_noro_init_sec':account['stage1_noro_init_sec'],'stage1_native_cdf_sec':account['stage1_native_cdf_sec'],
++                        'stage2_mip_sec':mip_only,'stage2_fft_queue_overhead_sec':account['stage2_lb_mip_fft_sec']-mip_only,
++                        'stage2_native_cdf_sec':account['stage2_lb_native_cdf_sec'],'final_shortlist_lss_sec':account['final_lss_sec'],
++                        'save_and_fsync_sec':account['save_and_fsync_sec'],'unaccounted_overhead_sec':account['unaccounted_overhead_sec'],
++                        'total_wall_sec':elapsed}
++                    assert min(v for k,v in breakdown.items() if k!='total_wall_sec')>=-1e-5
++                    assert abs(sum(v for k,v in breakdown.items() if k!='total_wall_sec')-elapsed)<1e-5
+                     write(item['out']/'B2_FULL_WALL_ACCOUNTING.json',{'source':'dedicated pre-Popen through observed process exit',
+-                        'total_wall_sec':elapsed,'components':account,'load_and_fft_setup_includes_stage1_private_scoring_and_resource_arrays':True})
++                        'total_wall_sec':elapsed,'components':account,'timing_breakdown_sec':breakdown,
++                        'time_budget_policy':raw['time_budget_policy'],'load_and_fft_setup_includes_stage1_private_scoring_and_resource_arrays':True})
+                 for file in item['out'].rglob('*'):
+                     if file.is_file():record['output_files'][file.relative_to(item['out']).as_posix()]={'sha256':sha(file),'bytes':file.stat().st_size}
+                 if (item['out']/'RESULT.json').exists():

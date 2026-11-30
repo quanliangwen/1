@@ -1,0 +1,255 @@
+--- A0_DOC1/be_ro_lb_search.cpp
++++ A0_600s/be_ro_lb_search.cpp
+@@ -30,9 +30,11 @@
+   {"cost_exactness","rational sum of unchanged binary64 item costs"},{"round_entry_stall_frozen",true},
+   {"queries",Json::array()},{"candidates",Json::array()},{"native_calls",Json::array()},{"rounds",Json::array()},
+   {"stage2_events",Json::array()},{"timing",stage1.at("BE_RO_model").at("timing")},
+-  {"stage2_entered",false},{"stage2_stop_reason","not_entered"}};
++  {"stage2_entered",false},{"stage2_stop_reason","not_entered"},{"stage2_mip_solver_sec",0.}};
+  be_ro_lb_log["timing"]["lb_mip_fft"]=0.;be_ro_lb_log["timing"]["lb_native_cdf"]=0.;
+- if(initial.empty()||now()>=deadline){be_ro_lb_log["stop_reason"]="not_entered";be_ro_lb_log["epsilon_fft_final"]=epsilon;be_ro_lb_log["stop_seconds"]=now()-started;return save("completed");}
++ if(initial.empty()||B1FinalBudget::remaining(options.seconds,now()-started)<=A0TimeBudget::MIN_CDF_REM_SEC){
++  be_ro_lb_log["stage2_stop_reason"]=initial.empty()?"no_certified_initial":"time_limit";
++  be_ro_lb_log["stop_reason"]=be_ro_lb_log["stage2_stop_reason"];be_ro_lb_log["epsilon_fft_final"]=epsilon;be_ro_lb_log["stop_seconds"]=now()-started;return save("completed");}
+  be_ro_lb_log["stage2_entered"]=true;last_save=now()+1e9;
+  auto&fft=*shared_fft;std::map<Selection,double>probabilities;
+  std::set<Selection> excluded,native_attempted;
+@@ -40,13 +42,14 @@
+  for(const auto&q:pool)excluded.insert(q.first);
+  auto probability_of=[&](const Selection&s){auto p=probabilities.find(s);if(p==probabilities.end())p=probabilities.emplace(s,fft.probability(s)).first;return p->second;};
+  auto cutoff=[&](int entry){auto v=ordered_pool();return b2_compute_cutoff(instance,v);};
+- const double begin=now();double native_seconds=0;int stall=0,round=0;
++ const double begin=now();double native_seconds=0,mip_seconds=0;int stall=0,round=0;
+  auto native=[&](const Selection&s,double probability,int current_round,int entry_stall,const B2Cutoff&cut){
+-  check_budget();const double b=now();if(b>=deadline)throw BudgetExpired();native_attempted.insert(s);
++  check_budget();const double b=now(),cdf_cap=B1FinalBudget::cdf_cap(options.seconds,b-started);
++  if(cdf_cap<=0)throw BudgetExpired();native_attempted.insert(s);
+   auto before=ordered_pool();const double bp=probability_of(before.front());
+-  const double end=std::min(b+90.,started+options.seconds-30.);const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
++  const double end=b+cdf_cap;const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
+   auto child=isolated_native(end,[&](){
+-   deadline=started+options.seconds-30.;phase_deadline=end;last_save=now()+1e9;
++   deadline=started+options.seconds;phase_deadline=end;last_save=now()+1e9;
+    bool expired=false;try{native_check(s,"BE_RO_LB");}catch(const BudgetExpired&){expired=true;}
+    Json z={{"expired",expired},{"state",pool.count(s)?"accepted":infeasible_proofs.count(s)?"infeasible":"unknown"},{"calls_delta",oracle.calls-oldcalls},{"seconds_delta",oracle.seconds-oldseconds}};
+    if(pool.count(s))z["certificate"]=pool.at(s).certificate.json(s);else if(infeasible_proofs.count(s))z["certificate"]=infeasible_proofs.at(s).json(s);return z;
+@@ -55,7 +58,8 @@
+    {"cand_cost_exact",b2_exact_cost(instance,s).get_str()},{"round",current_round},{"entry_stall",entry_stall},
+    {"cutoff_decision",cut.json()},{"mode",cut.mode},{"c_ref",cut.json()["c_ref"]},{"c_cut",cut.json()["c_cut"]},
+    {"best_selection_before",before.front()},{"best_cost_before",pool.at(before.front()).cost},{"p_fft_best",bp},
+-   {"start",b-started},{"finish",now()-started},{"launch_t_sec",b-started},{"finish_t_sec",now()-started},
++   {"start",b-started},{"finish",now()-started},{"launch_t_sec",b-started},{"cdf_cap_sec",cdf_cap},
++   {"remaining_search_at_launch",B1FinalBudget::remaining(options.seconds,b-started)},{"finish_t_sec",now()-started},
+    {"slice_deadline",end-started},{"hard_timeout",child.timeout},{"elapsed",child.elapsed},{"state","unknown"},
+    {"epsilon_before",epsilon},{"private_probability",probability},{"cand_p_fft",probability}};
+   if(!child.timeout){auto&z=child.payload;call["state"]=z["state"];call["expired"]=z["expired"];oracle.calls+=z["calls_delta"].get<int>();oracle.seconds+=z["seconds_delta"].get<double>();
+@@ -69,22 +73,27 @@
+  };
+  try{
+   check_budget();PoolModel lb(instance,options.seed);
+-  while(now()<deadline&&stall<2){
++  while(stall<2){
++   if(B1FinalBudget::remaining(options.seconds,now()-started)<=A0TimeBudget::MIN_CDF_REM_SEC){be_ro_lb_log["stage2_stop_reason"]="time_limit";break;}
+    check_budget();auto ordered=ordered_pool();const Selection anchor=ordered.front();const auto before_exact=b2_exact_cost(instance,anchor);
+    best=pool.at(anchor);const double before=best->cost;const int entry_stall=stall;auto p=fft.marginals(anchor);probabilities[anchor]=p.first;
+    B2Cutoff cut=cutoff(entry_stall);BELBRows row(instance,anchor,p.first,p.second,epsilon,5,excluded,cut.cutoff);
+-   check_budget();const double b=now();if(b>=deadline)throw BudgetExpired();++round;
+-   Json q={{"round",round},{"entry_stall",entry_stall},{"start",b-started},{"anchor",anchor},{"best_before",before},
++   check_budget();const double b=now(),mip_cap=B1FinalBudget::mip_cap(options.seconds,b-started,A0TimeBudget::STAGE2_LB_MIP_SEC);
++   if(mip_cap<=0){be_ro_lb_log["stage2_stop_reason"]="time_limit";break;}++round;
++   Json q={{"round",round},{"entry_stall",entry_stall},{"start",b-started},{"launch_t_sec",b-started},
++    {"mip_cap_sec",mip_cap},{"default_mip_limit_sec",A0TimeBudget::STAGE2_LB_MIP_SEC},
++    {"remaining_search_at_launch",B1FinalBudget::remaining(options.seconds,b-started)},{"anchor",anchor},{"best_before",before},
+     {"Kth_before",ordered.size()>=5?Json(pool.at(ordered[4]).cost):Json(nullptr)},
+     {"cutoff",cut.bounded?Json(cut.cutoff):Json(nullptr)},{"cutoff_decision",cut.json()},{"cutoff_mode",cut.mode},
+     {"anchor_probability",p.first},{"epsilon_before",epsilon},{"risk",row.risk},{"rhs",row.rhs},
+     {"excluded",Json::array()},{"raw_solutions",Json::array()}};
+    for(const auto&s:excluded)q["excluded"].push_back(s);
+-   const double prior=phase_deadline;phase_deadline=started+options.seconds-30.;Json solverlog;Groups all;
+-   try{all=lb.solve(instance.costs,row.rows,2.,20,1e100,solverlog);}catch(...){phase_deadline=prior;throw;}
+-   phase_deadline=prior;++models;model_seconds+=now()-b;
++   const double prior=phase_deadline;phase_deadline=started+B1FinalBudget::search_end(options.seconds);Json solverlog;Groups all;
++   try{all=lb.solve(instance.costs,row.rows,mip_cap,20,1e100,solverlog);}catch(...){phase_deadline=prior;throw;}
++   phase_deadline=prior;++models;const double mip_elapsed=now()-b;model_seconds+=mip_elapsed;mip_seconds+=mip_elapsed;
+    q["finish"]=now()-started;q["solver"]=solverlog;q["raw_solutions"]=all;be_ro_lb_log["queries"].push_back(q);
+-   if(all.empty()){be_ro_lb_log["stage2_stop_reason"]="mip_infeasible_or_empty";break;}
++   if(all.empty()){be_ro_lb_log["stage2_stop_reason"]=B1FinalBudget::remaining(options.seconds,now()-started)<=A0TimeBudget::MIN_CDF_REM_SEC
++    ?"time_limit":solverlog.value("solver_status",0)==9?"mip_time_limit_no_incumbent":"mip_infeasible_or_empty";break;}
+    std::set<Selection> distinct(all.begin(),all.end());std::set<Selection> previous_excluded=excluded;excluded.insert(distinct.begin(),distinct.end());
+    struct Queued{Selection s;mpq_class cost;double score;};std::vector<Queued>queue;
+    for(const auto&s:distinct){
+@@ -101,7 +110,7 @@
+    }
+    std::sort(queue.begin(),queue.end(),[](const Queued&a,const Queued&b){return a.cost==b.cost?(a.score==b.score?a.s<b.s:a.score>b.score):a.cost<b.cost;});
+    for(const auto&cand:queue){
+-    if(now()>=deadline){be_ro_lb_log["stage2_stop_reason"]="launch_guard_480s";break;}
++    if(B1FinalBudget::remaining(options.seconds,now()-started)<=A0TimeBudget::MIN_CDF_REM_SEC){be_ro_lb_log["stage2_stop_reason"]="time_limit";break;}
+     B2Cutoff current=cutoff(entry_stall);
+     Json r={{"selection",cand.s},{"cost",instance.cost_of(cand.s)},{"cost_exact",cand.cost.get_str()},{"round",round},
+      {"filter_stage","dynamic"},{"entry_stall",entry_stall},{"private_probability",cand.score},{"epsilon_before",epsilon},
+@@ -110,13 +119,15 @@
+     if(!current.permits(cand.cost)){r["decision"]="dynamic_exact_cutoff_stop";r["finish"]=now()-started;be_ro_lb_log["candidates"].push_back(r);break;}
+     r["decision"]=native(cand.s,cand.score,round,entry_stall,current);r["finish"]=now()-started;be_ro_lb_log["candidates"].push_back(r);
+    }
++   if(be_ro_lb_log["stage2_stop_reason"]=="time_limit")break;
+    const bool improved=b2_exact_cost(instance,ordered_pool().front())<before_exact;stall=improved?0:stall+1;
+    be_ro_lb_log["rounds"].push_back({{"round",round},{"entry_stall",entry_stall},{"best_before",before},{"best_after",pool.at(ordered_pool().front()).cost},
+     {"improved",improved},{"stall_after",stall},{"raw_empty",false}});
+-   if(now()>=deadline){be_ro_lb_log["stage2_stop_reason"]="launch_guard_480s";break;}
++   if(B1FinalBudget::remaining(options.seconds,now()-started)<=A0TimeBudget::MIN_CDF_REM_SEC){be_ro_lb_log["stage2_stop_reason"]="time_limit";break;}
+   }
+-  if(be_ro_lb_log["stage2_stop_reason"]=="not_entered")be_ro_lb_log["stage2_stop_reason"]=stall>=2?"stall_converged_2_rounds":"launch_guard_480s";
+- }catch(const BudgetExpired&){be_ro_lb_log["stage2_stop_reason"]="launch_guard_480s";be_ro_lb_log["partial"]=true;}
++  if(be_ro_lb_log["stage2_stop_reason"]=="not_entered")be_ro_lb_log["stage2_stop_reason"]=stall>=2?"stall_converged":"time_limit";
++ }catch(const BudgetExpired&){be_ro_lb_log["stage2_stop_reason"]="time_limit";be_ro_lb_log["partial"]=true;}
++ be_ro_lb_log["stage2_mip_solver_sec"]=mip_seconds;
+  be_ro_lb_log["stop_reason"]=be_ro_lb_log["stage2_stop_reason"];be_ro_lb_log["epsilon_fft_final"]=epsilon;
+  be_ro_lb_log["stop_seconds"]=now()-started;be_ro_lb_log["timing"]["lb_mip_fft"]=now()-begin-native_seconds;be_ro_lb_log["timing"]["lb_native_cdf"]=native_seconds;
+  return save("completed");
+@@ -146,6 +157,11 @@
+  data["shortlist_input_selections"]=be_ro_lb_log.value("shortlist_input_selections",Json::array());
+  data["algorithm_version"]="B2-v2.1";data["BE_RO_model"]=be_ro_log;data["BE_RO_LB_model"]=be_ro_lb_log;
+  for(const char*n:{"stage1_bero_certified_count","stage1_bero_best_cost","stage1_bero_topK_costs","stage1_eps_fft"})data[n]=mile[n];
+- data["config"]["LSS_reserve_seconds"]=120.;data["config"]["search_launch_deadline_seconds"]=480.;data["config"]["maximum_started_native_finish_seconds"]=570.;data["config"]["native_single_call_seconds"]=90.;
++ data["time_budget_policy"]=A0TimeBudget::policy(options.seconds);data["implementation_revision"]="A0_NoRO_LB_600s_dynamic_budget";
++ data["stage1_noro_events"]=be_ro_log["native_calls"];data["stage2_events"]=be_ro_lb_log["native_calls"];
++ be_ro_lb_log["time_budget_policy"]=data["time_budget_policy"];data["BE_RO_LB_model"]=be_ro_lb_log;
++ data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);
++ data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
++ data["config"]["maximum_started_native_finish_seconds"]=B1FinalBudget::search_end(options.seconds);data["config"]["native_single_call_seconds"]=90.;
+ }
+ }
+--- A0_DOC1/be_ro_search.cpp
++++ A0_600s/be_ro_search.cpp
+@@ -20,8 +20,13 @@
+  try{
+   // Exactly one nominal mean MCKP call, no ES/variance/radius/Huber model.
+   Vector mean(instance.n());for(int j=0;j<instance.n();++j)mean[j]=A0Stats::outward(mpq_class(stats.mean[j]/capacity),true);
+-  PoolModel nominal(instance,options.seed);Json solver;auto found=nominal.solve(instance.costs,{{mean,-INFINITY,1.}},1.,1,1e100,solver);++models;
+-  Json query={{"model","deterministic_nominal_mean_MCKP"},{"time_limit",1.},{"PoolSolutions",1},{"external_MIPstarts",false},
++  const double mip_launch=now()-started;
++  const double mip_cap=B1FinalBudget::mip_cap(options.seconds,mip_launch,A0TimeBudget::STAGE1_NOMINAL_MIP_SEC);
++  if(mip_cap<=0)throw BudgetExpired();
++  PoolModel nominal(instance,options.seed);Json solver;auto found=nominal.solve(instance.costs,{{mean,-INFINITY,1.}},mip_cap,1,1e100,solver);++models;
++  Json query={{"model","deterministic_nominal_mean_MCKP"},{"time_limit",mip_cap},{"default_mip_limit_sec",A0TimeBudget::STAGE1_NOMINAL_MIP_SEC},
++   {"launch_t_sec",mip_launch},{"remaining_search_at_launch",B1FinalBudget::remaining(options.seconds,mip_launch)},
++   {"finish_t_sec",now()-started},{"PoolSolutions",1},{"external_MIPstarts",false},
+    {"normalized_mean_coefficients",mean},{"normalized_rhs",1.},{"exact_capacity",capacity.get_str()},{"solver",solver},{"returned",Json::array()}};
+   for(const auto&s:found){mpq_class rounded=0;for(int j:s)rounded+=mpq_class(mean[j]);rounded.canonicalize();bool keep=stats.mean_sum(s)<=capacity&&rounded<=1;
+    query["returned"].push_back({{"selection",s},{"mean_sum",stats.mean_sum(s).get_str()},{"rounded_sum",rounded.get_str()},{"kept",keep}});
+@@ -38,11 +43,12 @@
+   }
+   init_seconds=now()-init_begin;
+   auto native=[&](const Selection&s,const std::string&mode){
+-   check_budget();const double begin=now();if(begin>=deadline)throw BudgetExpired();tried.insert(s);
++   check_budget();const double begin=now(),cdf_cap=B1FinalBudget::cdf_cap(options.seconds,begin-started);
++   if(cdf_cap<=0)throw BudgetExpired();tried.insert(s);
+    auto before=order();Json reference=before.empty()?Json(nullptr):Json(b2_exact_cost(instance,before.front()).get_str());
+-   const double end=std::min(begin+90.,started+options.seconds-30.);const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
++   const double end=begin+cdf_cap;const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
+    auto child=isolated_native(end,[&](){
+-    deadline=started+options.seconds-30.;phase_deadline=end;last_save=now()+1e9;
++    deadline=started+options.seconds;phase_deadline=end;last_save=now()+1e9;
+     bool expired=false;try{native_check(s,"A0_NoRO_Init");}catch(const BudgetExpired&){expired=true;}
+     Json z={{"expired",expired},{"state",pool.count(s)?"accepted":infeasible_proofs.count(s)?"infeasible":"unknown"},
+      {"calls_delta",oracle.calls-oldcalls},{"seconds_delta",oracle.seconds-oldseconds}};
+@@ -50,7 +56,9 @@
+    });
+    Json call={{"selection",s},{"cost",instance.cost_of(s)},{"cost_exact",b2_exact_cost(instance,s).get_str()},
+     {"private_probability",scores.at(s)},{"mode",mode},{"epsilon_before",epsilon},{"best_cost_exact_before",reference},
+-    {"start",begin-started},{"finish",now()-started},{"slice_deadline",end-started},{"elapsed",child.elapsed},{"hard_timeout",child.timeout},{"state","unknown"}};
++    {"start",begin-started},{"launch_t_sec",begin-started},{"cdf_cap_sec",cdf_cap},
++    {"remaining_search_at_launch",B1FinalBudget::remaining(options.seconds,begin-started)},
++    {"finish",now()-started},{"finish_t_sec",now()-started},{"slice_deadline",end-started},{"elapsed",child.elapsed},{"hard_timeout",child.timeout},{"state","unknown"}};
+    if(!child.timeout){auto&z=child.payload;call["state"]=z["state"];call["expired"]=z["expired"];oracle.calls+=z["calls_delta"].get<int>();oracle.seconds+=z["seconds_delta"].get<double>();
+     if(z.contains("certificate")){auto c=z["certificate"];call["certificate"]=c;
+      Certificate cert{mpz_class(c["lower_numerator"].get<std::string>()),mpz_class(c["upper_numerator"].get<std::string>()),mpz_class(c["denominator"].get<std::string>()),c["bins"].get<int>(),c["certificate_seconds"].get<double>()};
+@@ -58,7 +66,7 @@
+      else if(z["state"]=="infeasible"){infeasible_proofs.insert_or_assign(s,cert);decisions[s]=cert.probability();}
+     }
+    }
+-   native_seconds+=now()-begin;call["epsilon_after"]=epsilon;be_ro_log["native_calls"].push_back(call);
++   native_seconds+=now()-begin;call["passed_099"]=call["state"]=="accepted";call["epsilon_after"]=epsilon;be_ro_log["native_calls"].push_back(call);
+    if(mode=="noro_anchor")be_ro_log["stage1_anchor_calls"]=1;
+   };
+   Groups by_probability;for(const auto&q:scores)by_probability.push_back(q.first);
+@@ -86,11 +94,17 @@
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+  data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="A0_NoRO_LB";data["ablation_type"]="B2_v2_1_wo_RO";data["stage1_ro_enabled"]=false;
+- data["config"]["LSS_reserve_seconds"]=120.;data["config"]["search_launch_deadline_seconds"]=480.;
+- data["config"]["maximum_started_native_finish_seconds"]=570.;data["config"]["native_single_call_seconds"]=90.;
++ be_ro_log["time_budget_policy"]=A0TimeBudget::policy(options.seconds);
++ be_ro_log["stage1_noro_events"]=be_ro_log["native_calls"];
++ data["time_budget_policy"]=be_ro_log["time_budget_policy"];data["implementation_revision"]="A0_NoRO_LB_600s_dynamic_budget";
++ data["stage1_noro_events"]=be_ro_log["stage1_noro_events"];
++ data["BE_RO_model"]=be_ro_log;
++ data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);
++ data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
++ data["config"]["maximum_started_native_finish_seconds"]=B1FinalBudget::search_end(options.seconds);data["config"]["native_single_call_seconds"]=90.;
+ }
+-// Metadata adaptation AFTER the completely unmodified B2-v2.1 LB function.
+-// No callback changes its candidates, costs, clock, shortlist, or LSS behavior.
++// Metadata projection after LB; only time allocation and timing diagnostics changed.
++// Candidate generation, strict-cost admission, batch scanning and original LSS are retained.
+ Json Search::a0_run(){
+  auto data=be_ro_lb_run();auto&m=data["BE_RO_LB_model"];auto mile=m["stage1_milestone"];
+  mile["stage1_source"]="A0_own_run_nominal_mean_and_three_greedy_candidates";
+--- A0_DOC1/main.cpp
++++ A0_600s/main.cpp
+@@ -163,7 +163,7 @@
+ 
+         const double started=process_started;
+         setenv("CCMCKP_TOTAL_WALL_POLICY","launch_to_exit_600",1);
+-        phase_deadline=started+seconds-std::min((search_flow=="be_ro_lb"||search_flow=="be_ro_pure"||search_flow=="quality_dual_gated"||search_flow=="adaptive_dual_gated")?120.:170.,seconds*.3);
++        phase_deadline=started+seconds-((search_flow=="be_ro_lb"||search_flow=="be_ro_pure")?B1FinalBudget::tail(seconds):std::min((search_flow=="quality_dual_gated"||search_flow=="adaptive_dual_gated")?120.:170.,seconds*.3));
+         const double load_started = now();
+         Instance instance(path);
+         const double load_seconds = now() - load_started;
+@@ -203,7 +203,7 @@
+             if(search_flow=="adaptive_dual_gated"||search_flow=="quality_dual_gated"||search_flow=="dual_budget_gated"||search_flow=="cvar_budget_polish"||search_flow=="entropy_cdf_calibrated"||search_flow=="cvar_budget_calibrated"||search_flow=="budget_robust"||search_flow=="block_mitm"||search_flow=="frontier_mitm_zero"||search_flow=="block_insurance"||search_flow=="block_winf_dro"||search_flow=="block_winf_transport")result["arm"]=search_flow;
+             if(search_flow=="be_ro_pure")result["arm"]="BE_RO_PURE";
+             if(search_flow=="be_ro_lb"){result["arm"]="BE_RO_LB_V2";result["algorithm_version"]="A0_NoRO_LB";result["ablation_type"]="B2_v2_1_wo_RO";result["stage1_ro_enabled"]=false;
+-                for(const char*n:{"stage1_noro_candidates","stage1_noro_certified_count","stage1_noro_best_cost","stage2_entered","stage2_lb_rounds","stage2_stop_reason","stage2_best_improved_over_stage1"})result[n]=raw[n];}
++                for(const char*n:{"stage1_noro_candidates","stage1_noro_certified_count","stage1_noro_best_cost","stage2_entered","stage2_lb_rounds","stage2_stop_reason","stage2_best_improved_over_stage1","time_budget_policy","implementation_revision","stage1_noro_events","stage2_events"})result[n]=raw[n];}
+             result["search_flow"] = search_flow;
+             result["ellipsoid_gamma"] = gamma;
+             result["ellipsoid_slice"] = slice;
+@@ -264,7 +264,16 @@
+                     {"stage2_lb_mip_fft_sec",timing["lb_mip_fft"]},{"stage2_lb_native_cdf_sec",timing["lb_native_cdf"]},
+                     {"final_lss_sec",timing["final_lss"]},{"save_and_fsync_sec",timing["save_and_fsync"]},
+                     {"unaccounted_overhead_sec",timing["unaccounted_overhead"]}};
+-                write_json(output/"A0_TIMING.json",{{"components",a0_timing},{"elapsed_before_timing_save",t},
++                const double mip_only=raw.at("BE_RO_LB_model").at("stage2_mip_solver_sec").get<double>();
++                Json breakdown={{"data_and_fft_prep_sec",timing["load_and_model"]},
++                    {"stage1_noro_init_sec",timing["stage1_noro_init"]},{"stage1_native_cdf_sec",timing["bero_native_cdf"]},
++                    {"stage2_mip_sec",mip_only},{"stage2_fft_queue_overhead_sec",timing["lb_mip_fft"].get<double>()-mip_only},
++                    {"stage2_native_cdf_sec",timing["lb_native_cdf"]},{"final_shortlist_lss_sec",timing["final_lss"]},
++                    {"save_and_fsync_sec",timing["save_and_fsync"]},{"unaccounted_overhead_sec",timing["unaccounted_overhead"]},
++                    {"total_wall_sec",nullptr},{"elapsed_before_timing_save",t},
++                    {"final_wall_source","B2_FULL_WALL_ACCOUNTING.json (external wait observes exit)"}};
++                write_json(output/"A0_TIMING.json",{{"components",a0_timing},{"timing_breakdown_sec",breakdown},
++                    {"time_budget_policy",raw.at("time_budget_policy")},{"elapsed_before_timing_save",t},
+                     {"final_complete_wall_source","B2_FULL_WALL_ACCOUNTING.json"}});
+                 const int af=::open((output/"A0_TIMING.json").c_str(),O_RDONLY);::fsync(af);::close(af);
+                 const int tf=::open((output/"BE_RO_TIMING.json").c_str(),O_RDONLY);::fsync(tf);::close(tf);
+--- A0_DOC1/search.cpp
++++ A0_600s/search.cpp
+@@ -71,7 +71,7 @@
+ 
+ Search::Search(const Instance& instance, Options options, double started)
+     : instance(instance), options(std::move(options)), started(started),
+-      deadline(started + this->options.seconds - std::min((this->options.search_flow=="be_ro_lb"||this->options.search_flow=="be_ro_pure"||this->options.search_flow=="quality_dual_gated"||this->options.search_flow=="adaptive_dual_gated")?120.:170., this->options.seconds * .3)),
++      deadline(started + this->options.seconds - ((this->options.search_flow=="be_ro_lb"||this->options.search_flow=="be_ro_pure")?B1FinalBudget::tail(this->options.seconds):std::min((this->options.search_flow=="quality_dual_gated"||this->options.search_flow=="adaptive_dual_gated")?120.:170.,this->options.seconds*.3))),
+       oracle(instance, this->options.capacity_text), model(instance, this->options.seed),
+       checks(native_checks(instance.sample_count, instance.m())) {
+     if(this->options.search_flow=="block_winf_dro"||this->options.search_flow=="block_winf_transport")dro=std::make_unique<WinfProduct>(instance,this->options.capacity_text);
+--- A0_DOC1/search.hpp
++++ A0_600s/search.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "evaluation.hpp"
++#include "a0_time_budget.hpp"
+ #include "mip.hpp"
+ #include "winf_product.hpp"
+ #include "transport_cuts.hpp"

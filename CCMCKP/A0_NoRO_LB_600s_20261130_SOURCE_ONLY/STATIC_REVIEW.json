@@ -1,0 +1,62 @@
+{
+  "status": "PASS_STATIC_SOURCE_ONLY",
+  "baseline": "A0_NoRO_LB_DOC1_20261129",
+  "source_files": 104,
+  "parent_source_files": 102,
+  "byte_identical_to_A0_parent": 96,
+  "changed_source_files": [
+    "CHECKSUMS_SHA256.json",
+    "be_ro_lb_search.cpp",
+    "be_ro_search.cpp",
+    "main.cpp",
+    "search.cpp",
+    "search.hpp"
+  ],
+  "added_source_files": [
+    "a0_time_budget.hpp",
+    "be_ro_time_budget.hpp"
+  ],
+  "unchanged_core_modules_sha256": {
+    "a0_init.hpp": "e5a84ec6a7cc032e908e63eb9695a6beee30afecbf459652ea30b2d50c86612d",
+    "be_ro_lb_policy.hpp": "ffe24193a4b11305c488da54fd194434b98989d03a8d6fb542410541244c0119",
+    "be_ro_lb_rows.hpp": "9827787f4cd6d36e9a5d4b5cc5ab99c22dc4694c7d9d801110741d1865521378",
+    "be_ro_v21_policy.hpp": "d951370ef9adc632dca05d36cd63dbf1923b0122864162e0d3246ecb8a310585",
+    "b2_fft_bridge.hpp": "c13ac679320b226ef03f508465463672f5b200ebe0a6fe888744c3348bf6198b",
+    "polish_fft.hpp": "065884d4742fc100e4a6c5cf4273458b548b4fd6f945c2cd82f5f131c6a2125e",
+    "pool_model.cpp": "a37c689d220d13e45238719bcc2bab4e8a3d8293d1c4dd1211dac59e26f57695",
+    "evaluation.cpp": "7e7bff50c0e8e11850901d9f56df7eef47d91d0a2c7d2ec2351c454d1377af7c",
+    "evaluation.hpp": "e8a357938d81b2b1a78a36124b9c361c9276405f9bf1faa1d31926dcca17a543",
+    "report.cpp": "421ce94928302aebe0bfc32e481e210b391ea7c5397229f468d8b8a74079c7bb",
+    "report.hpp": "65b7318aadd2e697ed50b724d7b6fde4eac6158115304fb91e5553f3cafc9e93",
+    "rng.cpp": "711aeeed07d3a8169b68c23058dd93164975d61a6b3698b6cc5844a818837b35",
+    "rng.hpp": "525862681c037e39a187dc4307c014bd0ecf9d415548f78307a1d45f60864836",
+    "isolated_native.hpp": "2f94207e43e76cd4c977bc6005bf2c6010f20c1b86e92e7b8297da48e422f6ff"
+  },
+  "shared_B1_budget_byte_identical": true,
+  "shared_B1_budget_sha256": "0a85caea035cd785477d3c3e785bd0cfafa62ab53825776e2331dda631c033a9",
+  "literal_old480_guard_in_cpp_headers": [],
+  "all_source_edits_reversible_to_parent_exact_text": true,
+  "LB_candidate_filters_and_queue_sort_byte_identical": true,
+  "LB_batch_scan_preserved_no_first_improvement_break": true,
+  "protected_shortlist_function_byte_identical": true,
+  "CXX_delimiters_balanced_changed_files_only": true,
+  "Python_support_AST_parsed_only": [
+    "audit_reader.py",
+    "lb_reader.py",
+    "noro_reader.py",
+    "time_budget_reader.py",
+    "controller.py",
+    "linear_reader.py",
+    "native_reader.py",
+    "r05_fft_reader.py",
+    "be_reader.py"
+  ],
+  "byte_identical_files_with_existing_B2_v21": 93,
+  "existing_B2_v21_LB_function_byte_identical_after_time_upgrade": false,
+  "existing_B2_time_policy_not_modified": true,
+  "algorithm_compiled": false,
+  "algorithm_executed": false,
+  "unit_or_smoke_or_MC_tests_executed": 0,
+  "new_binary": null,
+  "no_600_second_runtime_compliance_claim_without_future_tests": true
+}
