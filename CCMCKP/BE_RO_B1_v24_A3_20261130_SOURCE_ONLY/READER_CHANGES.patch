@@ -1,0 +1,298 @@
+--- parent/final_policy_reader.py
++++ A3/final_policy_reader.py
+@@ -3,7 +3,7 @@
+ 
+ def replay_final_policy(raw,archive,selection,cost,near,model_cost,costs):
+  m=raw['BE_RO_model'];calls=m['native_calls'];assert m['candidates']==calls
+- assert m['implementation_revision']=='B1-v2.3-final-dynamic-budget' and m['stage2_enabled'] is False
++ assert m['implementation_revision']=='B1-v2.4-A3-dual-dynamic-budget' and m['stage2_enabled'] is False
+  assert m['global_time_limit_sec']==600 and m['lss_tail_reserve_sec']==30
+  assert raw['stage2_enabled'] is False and raw['global_time_limit_sec']==600 and raw['lss_tail_reserve_sec']==30
+  score=lambda s:archive[tuple(s)]['private_probability']
+@@ -22,6 +22,7 @@
+   c=calls[at];at+=1;selection(c['selection']);key=tuple(c['selection']);assert key==s and key not in attempted
+   assert c['frame']==fi and c['tier']==c['mode']==tier and c['epsilon_before']==eps
+   assert F(c['cost_exact'])==cost(s) and F(c['omega'])==F(archive[s]['omega']) and F(c['lambda'])==F(archive[s]['lambda']) and c['witness']==archive[s]['witness'];near(c['cost'],archive[s]['cost']);assert c['cand_cost']==c['cost']
++  assert c['witness_metric']==archive[s]['witness_metric']
+   assert c['private_probability']==c['cand_p_fft']==score(s)
+   ref=cut(accepted);z=c['stage1_cutoff'];assert z['has_bound']==(ref is not None) and z['reference_selection']==(list(ref) if ref else [])
+   assert z['c_ref_exact']==(str(cost(ref)) if ref else None)
+--- parent/audit_reader.py
++++ A3/audit_reader.py
+@@ -6,7 +6,7 @@
+ from collections import Counter
+ import os,json,hashlib,pickle,csv,statistics,math
+ from be_reader import moments
+-from linear_reader import verify_v2
++from a3_reader import verify_a3
+ from native_reader import selected_model_count,integer_polynomial_count,grid_row
+ from r05_fft_reader import _private_fft_cache
+ B=Path('/home/junhao/quan/parallel_test_solver/CCMKCP');H=Path(__file__).resolve().parent
+@@ -28,7 +28,7 @@
+ rows=[];verified=0;math_proofs=0;native_proofs=0
+ def audit_model(root,raw,d,groups,costs,samples,capacity,params):
+  global math_proofs,native_proofs
+- v=verify_v2(raw,groups,costs,samples,capacity);math_proofs+=sum(len(q['returned']) for q in raw['BE_RO_model']['queries'])
++ v=verify_a3(raw,groups,costs,samples,capacity);math_proofs+=sum(sum(not r.get('duplicate_existing',False) for r in q['returned']) for q in raw['BE_RO_model']['queries'])
+  for call in raw['BE_RO_model']['native_calls']:
+   if 'certificate' not in call:continue
+   cert=call['certificate'];s=call['selection'];lo,den=selected_model_count(d,s,cert['bins'],capacity,False)
+@@ -59,7 +59,7 @@
+    raw=read(root/'S10_search.json');result=read(root/'RESULT.json');meta=read(root/'S10_search.run.json');complete=read(root/'COMPLETION.json');trace=read(root/'ORIGINAL_LSS_DECISION_TRACE.json');timing=read(root/'BE_RO_TIMING.json')
+    assert raw['status']==result['status']=='completed' and raw['seed']==result['search_seed']==o['seed'] and raw['search_flow']==result['search_flow']=='be_ro_pure','status_seed_flow'
+    assert raw['config']['no_cross_run_solutions'] and raw['config']['sampling_population']=='all_L_samples' and not raw['config']['real_probability_reporting'],'isolation'
+-   for key in ['algorithm_version','stage2_enabled','global_time_limit_sec','lss_tail_reserve_sec','lambda_rel_tol','sigma_min','sigma_max','adaptive_n_lambda_raw','adaptive_n_lambda','stage1_safe_anchor_certified','stage1_safe_anchor_cost','stage1_anchor_calls','stage1_tier1_calls','stage1_tier2_calls','shortlist_safe_anchor_protected']:
++   for key in ['algorithm_version','dispersion_mode','theta_sum','ro_sweeps','forward_dispersion','stage2_enabled','global_time_limit_sec','lss_tail_reserve_sec','lambda_rel_tol','sigma_min','sigma_max','adaptive_n_lambda_raw','adaptive_n_lambda','stage1_safe_anchor_certified','stage1_safe_anchor_cost','stage1_anchor_calls','stage1_tier1_calls','stage1_tier2_calls','shortlist_safe_anchor_protected']:
+     assert result[key]==raw[key],'final_B1_metadata'
+    assert result['acceptance_evaluator']=='LSS' and result['acceptance_threshold']==.99 and result['final_lss_enforced'] and not result['real_probability_reporting'],'LSS_policy'
+    assert result['lss_sample_index_min']==0 and result['lss_sample_index_max']==len(samples[0])-1,'sampling_indices'
+@@ -97,7 +97,7 @@
+  rr=[r for r in rows if r['case_index']==c['index']];vv=[r for r in rr if r['valid']];costs=[r['cost'] for r in vv];case_reps=min(REPS,c.get('repetitions',REPS));official=len(vv)==case_reps and len(rr)==case_reps
+  best=min(costs) if costs else None;hit=[r for r in vv if r['cost']==best]
+  groups_out.append({'case_index':c['index'],'instance':c['instance'],'capacity':c['tmax'],'terminal':len(rr),'valid':len(vv),'best_diagnostic':best,'official_best':best if official else None,'official_avg':statistics.mean(costs) if official else None,'official_std':statistics.stdev(costs) if official and len(vv)>1 else None,'valid_only_avg':statistics.mean(costs) if costs else None,'valid_only_std':statistics.stdev(costs) if len(costs)>1 else None,'best_hit_count':len(hit),'best_hit_first_mean_seconds':statistics.mean(r['first_found_seconds'] for r in hit) if official and hit else None,'whole_mean':statistics.mean(r['whole_seconds'] for r in vv) if official else None,'whole_max':max((r['process_wall_seconds'] for r in rr),default=None)})
+-report={'schema':'BE_RO_B1_v2_independent_record_audit','utc':datetime.now(timezone.utc).isoformat(),'pilot':pilot,'terminal':len(rows),'independent_valid':sum(r['valid'] for r in rows),'global_errors':errors,'rows':rows,'groups':groups_out,'source_and_input_pins_unchanged':not errors,'files_sha_checked':verified,'KKT_witnesses_checked':math_proofs,'native_integer_certificates_checked':native_proofs,'sample_std_ddof':1,'probability_resampling':False,'final_gate':'unchanged original LSS >=.99'}
++report={'schema':'BE_RO_B1_v24_A3_independent_record_audit','utc':datetime.now(timezone.utc).isoformat(),'pilot':pilot,'terminal':len(rows),'independent_valid':sum(r['valid'] for r in rows),'global_errors':errors,'rows':rows,'groups':groups_out,'source_and_input_pins_unchanged':not errors,'files_sha_checked':verified,'KKT_witnesses_checked':math_proofs,'native_integer_certificates_checked':native_proofs,'sample_std_ddof':1,'probability_resampling':False,'final_gate':'unchanged original LSS >=.99'}
+ name='PILOT_INDEPENDENT_AUDIT.json' if pilot else 'FINAL_INDEPENDENT_AUDIT.json'
+ (H/name).write_text(json.dumps(report,ensure_ascii=False,indent=2))
+ print(json.dumps({k:report[k] for k in ['terminal','independent_valid','global_errors','KKT_witnesses_checked','native_integer_certificates_checked']}),flush=True)
+--- parent/a3_reader.py
++++ A3/a3_reader.py
+@@ -0,0 +1,106 @@
++"""Independent A3 reader. No C++ writer, optimizer or random sampling imports.
++
++Two branch projections reuse the frozen parent grid/radius checking functions.
++Projection changes only helper schema labels and global-to-local query indices;
++the actual A3 identity and metric provenance are independently asserted first.
++"""
++from fractions import Fraction as F
++from copy import deepcopy
++import math
++from be_reader import moments,verify_proof,sqrt_bounds
++from linear_reader import row_values,verify_row,model_cost,outward,verify_adaptive_grid,verify_radius_grid
++from r05_fft_reader import r05_private_tools
++from final_policy_reader import replay_final_policy
++from a3_sweep_reader import forward_contexts,verify_sweeps
++
++def verify_a3(raw, groups, costs, samples, capacity):
++    m = raw['BE_RO_model']
++    assert raw['search_flow'] == 'be_ro_pure' and m['model'] == 'BE_RO_Pure_B1_v2'
++    assert m['beta'] == '19/20' and m['K'] == 5
++    for key in ('finite_lambda_grid_is_exact_optimizer', 'omega_max_is_exact_claim',
++                'external_MIPstarts', 'historical_solution_inputs', 'local_search_enabled',
++                'radius_is_probability_guarantee', 'CDF_solution_probability_monotonicity_claim',
++                'private_FFT_is_certificate'):
++        assert m[key] is False, key
++    contexts = forward_contexts(raw,groups,samples)
++    params = contexts['sym']
++    seen_first = {}
++    assert len(params) == len(m['items'])
++    for j, p in enumerate(m['items']):
++        assert p['item'] == j and tuple(F(p[k]) for k in ('mu', 'variance', 'deviation')) == params[j]
++    selection, cost, probability, _, near = r05_private_tools(groups, costs, samples, capacity)
++    known_rows = {}
++    good_queries = {}
++    for qi, q in enumerate(m['queries']):
++        metric=q['metric_tag'];assert metric in contexts;params=contexts[metric]
++        assert 0 <= q['start'] < 570 and q['finish'] >= q['start']
++        assert q['model'] == 'BE_Linear_MCKP' and not q['external_MIPstarts']
++        grid_query = q['phase'] in ('private_coarse', 'private_bisection')
++        assert q['default_mip_limit_sec'] == (.5 if grid_query else 1) and q['PoolSolutions'] == (1 if grid_query else 10)
++        rem=570-q['start'];assert rem>.05-1e-8 and abs(q['remaining_search_at_launch']-rem)<1e-8
++        assert abs(q['time_limit']-min(q['default_mip_limit_sec'],rem))<1e-8 and q['finish']<=570.1
++        weights, rhs, rounded, rr = row_values(params, q['radius'], q['lambda'], q['kind'], capacity)
++        minimum = sum((min(rounded[j] for j in g) for g in groups), F())
++        assert F(q['minimum_rounded_sum']) == minimum and F(q['rounded_rhs']) == rr
++        assert q['array_feasible'] == (minimum <= rr)
++        rows = set()
++        for p in q['returned_rows']:
++            s = p['selection']; selection(s)
++            assert p['omega'] == q['radius'] and p['lambda'] == q['lambda'] and p['kind'] == q['kind']
++            clean = verify_row(p, s, params, capacity)
++            if p['kept']:
++                assert clean
++                if q['cost_cutoff'] is not None:
++                    assert float(cost(s)) <= q['cost_cutoff'] + 1e-10
++                rows.add(tuple(s))
++        known_rows[qi] = rows
++        good = set()
++        for p in q['returned']:
++            s = p['selection']; selection(s); assert tuple(s) in rows
++            assert F(p['omega']) == F(q['radius'])
++            assert p['witness_metric']==metric
++            if p.get('duplicate_existing',False):
++                assert tuple(s) in seen_first
++                first_metric,first_omega=seen_first[tuple(s)]
++                assert p['reused_witness_metric']==first_metric and F(p['reused_witness_omega'])==first_omega
++                good.add(tuple(s))
++            elif verify_proof(p, params, capacity):
++                good.add(tuple(s))
++                assert tuple(s) not in seen_first
++                seen_first[tuple(s)]=(metric,F(p['omega']))
++        good_queries[qi] = good
++    archive = {}
++    for a in m['archive']:
++        s = a['selection']; selection(s); key = tuple(s)
++        assert key not in archive; archive[key] = a
++        near(a['cost'], float(cost(s)))
++        metric=a['witness_metric'];assert metric in contexts;params=contexts[metric]
++        assert a['witness']['witness_metric']==metric and seen_first[key]==(metric,F(a['omega']))
++        assert a['witness']['selection'] == s and F(a['witness']['omega']) == F(a['omega'])
++        assert verify_proof(a['witness'], params, capacity)
++        assert a['origins']
++        for origin in a['origins']:
++            qi = origin['query_index']; q = m['queries'][qi]
++            assert key in good_queries[qi]
++            assert (origin['omega'], origin['lambda'], origin['kind'], origin['phase']) == (q['radius'], q['lambda'], q['kind'], q['phase'])
++            assert origin['metric_tag']==q['metric_tag']
++            assert verify_row(origin['row'], s, contexts[q['metric_tag']], capacity)
++        assert [o['query_index'] for o in a['origins']]==sorted(o['query_index'] for o in a['origins'])
++        first = a['origins'][0];assert first['metric_tag']==metric
++        assert (a['omega'], a['lambda'], a['kind']) == (first['omega'], first['lambda'], first['kind'])
++        if a['private_probability_complete']:
++            near(a['private_probability'], probability(s))
++        else:
++            assert a['private_probability'] is None and m.get('partial') == 'global_new_call_deadline'
++    for qi, vectors in good_queries.items():
++        assert vectors <= set(archive), 'A binary-search/pool candidate was discarded'
++        for s in vectors:
++            assert any(o['query_index'] == qi for o in archive[s]['origins'])
++    verify_sweeps(raw,groups,contexts,capacity,archive,good_queries,costs)
++    accepted=replay_final_policy(raw,archive,selection,cost,near,model_cost,costs)
++    assert len(m['escape']) <= 3
++    assert all(not p['full_model_infeasibility_claim'] for st in m['ro_sweeps'] for p in st['resource_probes'])
++    assert raw['entropic_model'] is None and raw['adaptive_RO_model'] is None and raw['DRO_model'] is None
++    assert not raw['match_history'] and not raw['local_history'] and not raw['block_history']
++    return {'archive': len(archive), 'native_calls': len(m['native_calls']), 'certified': len(accepted),
++            'scope': 'BE rows/archive/clock/provenance; full native/LSS audit additionally required'}
+--- parent/a3_sweep_reader.py
++++ A3/a3_sweep_reader.py
+@@ -0,0 +1,129 @@
++"""Read-only independent dispersion and scan reconstruction; no writer imports."""
++from fractions import Fraction as F
++from copy import deepcopy
++import math
++from be_reader import moments,sqrt_bounds
++from linear_reader import outward,verify_adaptive_grid,verify_radius_grid,row_values
++
++
++def trunc(q):
++    # Independently mimic GMP get_d's truncation toward zero.
++    return float(outward(q,q<0))
++
++
++def forward_contexts(raw,groups,samples):
++    m=raw['BE_RO_model'];f=m['forward_dispersion']
++    assert raw['algorithm_version']==m['algorithm_version']==m['revision']=='B1_v2_4_A3'
++    assert raw['dispersion_mode']==m['dispersion_mode']=='dual_sym_sumfwd'
++    for k in ['theta_sum','forward_dispersion','ro_sweeps']:assert raw[k]==m[k]
++    assert f['method']=='empirical_centered_log_mean_exp'
++    assert not f['statistical_coverage_claim'] and not f['binary64_mgf_is_directed_bound']
++    assert f['variance_floor']=='exact original population variance'
++    params=moments(samples);sigma=[math.sqrt(trunc(v)) for mu,v,dev in params]
++    total=0.
++    for g in groups:
++        vs=sorted(sigma[j]*sigma[j] for j in g);n=len(vs)
++        total+=vs[n//2] if n%2 else .5*(vs[n//2-1]+vs[n//2])
++    typical=max(1e-9,math.sqrt(total));theta=2.3263478740408408/typical
++    assert math.isfinite(theta) and theta>0
++    assert f['z099']==2.3263478740408408 and f['sum_median_variance']==total and f['s_typ']==typical
++    assert abs(f['theta_sum']-theta)<=1e-12 and m['theta_sum']==f['theta_sum']
++    assert len(f['items'])==len(params)
++    forward=[]
++    for j,(mu,v,dev) in enumerate(params):
++        sd=sigma[j];lme=0.
++        if sd>1e-12:
++            zs=[theta*trunc(F(a)-mu) for a in samples[j]];peak=max(zs);acc=0.
++            for z in zs:acc+=math.exp(z-peak)
++            lme=peak+math.log(acc/len(zs))
++            if lme>0:sd=max(sd,math.sqrt(2*lme)/theta)
++        p=f['items'][j];assert p['item']==j and p['sigma_sym']==sigma[j]
++        # libm portability: this tolerance verifies the represented binary64
++        # parameter, not a directed exp/log or statistical-confidence bound.
++        for key,expected in [('sigma_fwd_sum',sd),('log_mean_exp',lme)]:
++            assert math.isfinite(p[key]) and abs(p[key]-expected)<=1e-12*max(1.,abs(expected))
++        represented=F(p['sigma_fwd_sum']);variance=max(v,represented*represented)
++        assert F(p['variance'])==variance and p['sigma_fwd_sum']>=sigma[j]
++        assert p['tiny_positive_floor_only']==(v>0 and sigma[j]<=1e-12)
++        forward.append((mu,variance,dev))
++    return {'sym':params,'fwd_sum':forward}
++
++
++def verify_sweeps(raw,groups,contexts,capacity,archive,good_queries,costs):
++    m=raw['BE_RO_model'];states=m['ro_sweeps'];queries=m['queries'];batches=m['lambda_batches']
++    assert len(states)<=2
++    if 'fwd_sweep_schedule' in m:
++        schedule=m['fwd_sweep_schedule'];rem=max(0.,570-schedule['decision_sec'])
++        assert abs(schedule['remaining_search_sec']-rem)<1e-8 and schedule['scheduled']==(rem>.05)
++        if len(states)==2:assert schedule['scheduled']
++        elif not m.get('partial'):assert not schedule['scheduled'] and len(states)==1
++    else:assert m.get('partial')=='global_new_call_deadline' and len(states)<=1
++    if not m.get('partial'):assert states and all(s['complete'] for s in states)
++    end=0;batch_end=0;last_finish=0.
++    for si,state in enumerate(states):
++        tag=('sym','fwd_sum')[si];assert state['metric_tag']==tag and state['include_box_corner']==(si==0)
++        params=contexts[tag];begin=state['query_begin'];finish=state['query_end']
++        assert begin==end and state['batch_begin']==batch_end and begin<=finish<=len(queries)
++        assert state['start_sec']>=last_finish and state['start_sec']<=state['finish_sec']<=570.1
++        assert abs(state['elapsed_sec']-(state['finish_sec']-state['start_sec']))<1e-8
++        capsum=sum((max((d*d/v if v else F() for mu,v,d in (params[j] for j in g)),default=F()) for g in groups),F())
++        assert F(state['omega_cap'])==min(F(8),sqrt_bounds(capsum)[0])
++        assert state['n_lambda']==state['resource_grid_count']==state['adaptive_lambda_config']['adaptive_n_lambda']
++        assert state['mip_calls']==sum(q['array_feasible'] for q in queries[begin:finish])
++        new=[a for a in archive.values() if begin<=a['origins'][0]['query_index']<finish]
++        assert state['new_cands_added']==len(new)
++        prefix={s:a for s,a in archive.items() if a['origins'][0]['query_index']<finish}
++        assert state['archive_min_cost']==min((a['cost'] for a in prefix.values()),default=None)
++        projected=deepcopy(m);projected.update(deepcopy(state));projected['revision']=projected['algorithm_version']='B1-v2.3'
++        projected['queries']=deepcopy(queries[begin:finish]);projected['certified_pool']=[];projected['native_calls']=[]
++        for q in projected['queries']:assert q['metric_tag']==tag and q['phase']!='escape_pool'
++        assert si==0 or all(q['phase']!='box_corner_pool' for q in projected['queries'])
++        projected['lambda_batches']=deepcopy(batches[state['batch_begin']:state['batch_end']])
++        for b in projected['lambda_batches']:assert b['metric_tag']==tag;b['query_begin']-=begin
++        for c in projected['calibration']:c['query_begin']-=begin;c['query_end']-=begin
++        if state['complete']:projected.pop('partial',None)
++        else:assert m.get('partial')=='global_new_call_deadline' and si==len(states)-1;projected['partial']=m['partial']
++        proxy={'BE_RO_model':projected,'algorithm_version':'B1-v2.3'}
++        for k in ['lambda_rel_tol','sigma_min','sigma_max','adaptive_n_lambda_raw','adaptive_n_lambda']:proxy[k]=state['adaptive_lambda_config'][k]
++        verify_adaptive_grid(proxy,groups,params,capacity)
++        if 'omega_resource_lower' in state:
++            verify_radius_grid(projected,prefix,{k-begin:good_queries[k] for k in range(begin,finish)},costs)
++        else:assert not state['complete'] and not projected['queries'] and not projected['calibration']
++        if state['complete']:
++            assert len(state['resource_probes'])==(12 if F(state['omega_cap'])>0 else 0)
++            assert state['omega_max']==trunc(F(state['omega_resource_used'])) and state['omega_star_value']==trunc(F(state['omega_star']))
++            weights,rhs,rounded,rr=row_values(params,state['omega_resource_used'],0,'box_corner',capacity)
++            feasible=sum((min(rounded[j] for j in g) for g in groups),F())<=rr
++            assert state['box_array_feasible']==feasible
++            assert sum(q['phase']=='box_corner_pool' for q in queries[begin:finish])==(int(feasible) if si==0 else 0)
++        end=finish;batch_end=state['batch_end'];last_finish=state['finish_sec']
++    # The unchanged post-sweep escape runs only under the symmetric metric.
++    assert all(q['phase']=='escape_pool' and q['metric_tag']=='sym' for q in queries[end:])
++    assert all(b['phase']=='escape_pool' and b['metric_tag']=='sym' for b in batches[batch_end:])
++    if states and states[0]['complete']:
++        sym=states[0];cfg=sym['adaptive_lambda_config'];sm=F(sym['sigma_min']);sx=F(sym['sigma_max']);n=cfg['adaptive_n_lambda']
++        star=F(sym['omega_star']);maximum=F(sym['omega_resource_used']);omega=star
++        escape_batches=batches[batch_end:];assert len(escape_batches)<=3
++        for i,b in enumerate(escape_batches):
++            omega=maximum if i==2 else omega+(maximum-omega)/4
++            assert F(b['omega'])==omega
++            if omega<=0:xs=[F()]
++            else:
++                lo=math.log(trunc(sm/(4*omega)));hi=math.log(trunc(2*sx/omega))
++                xs=[F(math.exp(lo+(hi-lo)*k/(n-1))) for k in range(n)]
++            assert list(map(F,b['lambda_grid']))==xs and b['grid_length']==len(xs) and b['zero_radius_singleton']==(omega<=0)
++            assert b['spacing_bound_satisfied']==all(xs[k-1]<xs[k]<=xs[k-1]*F(529,400) for k in range(1,len(xs)))
++            bbegin=b['query_begin'];bend=escape_batches[i+1]['query_begin'] if i+1<len(escape_batches) else len(queries)
++            assert bbegin==(end if i==0 else escape_batches[i-1]['query_begin']+len(xs_previous))
++            part=queries[bbegin:bend];assert len(part)<=len(xs)
++            if b['complete']:assert len(part)==len(xs)
++            else:assert i==len(escape_batches)-1 and m.get('partial')=='global_new_call_deadline'
++            for q,lam in zip(part,xs):assert F(q['radius'])==omega and F(q['lambda'])==lam
++            if i<len(m['escape']):
++                e=m['escape'][i];assert e['round']==i+1 and F(e['omega'])==omega and e['certified_before']<5
++            xs_previous=xs
++        assert len(m['escape'])<=len(escape_batches)<=len(m['escape'])+int(bool(m.get('partial')))
++        for key in ['resource_probes','calibration','critical_points','omega_cap','resource_grid_count','omega_resource_lower','omega_resource_upper','coarse_r_star','tight_bracket_initial','tight_bracket_final','omega_resource_used','omega_star','omega_best']:
++            assert m[key]==sym[key]
++    else:assert not queries[end:] and not m['native_calls'] and not m['certification_frames']
++    assert m['archive_min_cost']==min((a['cost'] for a in archive.values()),default=None)

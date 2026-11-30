@@ -1,0 +1,270 @@
+--- B1-v2.3/be_ro_search.cpp
++++ B1_v2_4_A3/be_ro_search.cpp
+@@ -2,21 +2,27 @@
+ #include "be_ro_linear.hpp"
+ #include "be_ro_radius_grid.hpp"
+ #include "be_ro_adaptive_lambda.hpp"
++#include "be_ro_sum_forward.hpp"
+ #include "be_ro_final_policy.hpp"
+ #include "isolated_native.hpp"
+ #include <tuple>
+ 
+ namespace s10 {
+ Json Search::be_ro_run(){
+- BEROWitness w(instance,options.capacity_text);BELinearMath math(instance,w);BELinearSolver solver(instance,options.seed);
++ BEROWitness w(instance,options.capacity_text);
++ BESumForward forward(instance,w);BEROWitness w_fwd=forward.witness;
++ BELinearMath math(instance,w),math_fwd(instance,w_fwd);BELinearSolver solver(instance,options.seed);
++ const BEROWitness*active_w=&w;const BELinearMath*active_math=&math;
++ std::string active_metric="sym";
+  PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12);
+  const double fft_setup_seconds=fft.seconds;
+- const AdaptiveLambdaConfig lam_cfg(math.sigma_min,math.sigma_max);
++ const AdaptiveLambdaConfig lam_cfg(math.sigma_min,math.sigma_max),lam_fwd(math_fwd.sigma_min,math_fwd.sigma_max);
++ const AdaptiveLambdaConfig*active_cfg=&lam_cfg;
+  double epsilon=B1_INIT_EPS,mipseconds=0,resource_seconds=0,nativeseconds=0;
+  std::set<Selection>tried;
+- struct Entry{Selection s;mpq_class omega,lambda;std::string kind;Json proof;double score;Json origins;};
++ struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1-v2.3"},{"algorithm_version","B1-v2.3"},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.3-final-dynamic-budget"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_A3"},{"algorithm_version","B1_v2_4_A3"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-A3-dual-dynamic-budget"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -42,21 +48,26 @@
+   Json log;auto found=solver.solve(row,cap,count,exclude?tried:std::set<Selection>{},kth()-1e-6,log);
+   log["default_mip_limit_sec"]=seconds;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
+   mipseconds+=now()-begin;if(row.feasible)++models;
+-  log["start"]=begin-started;log["finish"]=now()-started;log["phase"]=phase;
+-  log["returned"]=Json::array();log["archive_processing_complete"]=false;Groups good;
++  log["start"]=begin-started;log["finish"]=now()-started;log["phase"]=phase;log["metric_tag"]=active_metric;
++  log["returned"]=Json::array();log["archive_processing_complete"]=false;Groups good;std::map<Selection,Json>new_proofs;
+   for(const auto&s:found){
+-   auto proof=w.evaluate(s,row.omega);log["returned"].push_back(proof);
++   const auto existing=archive.find(s);
++   if(existing!=archive.end()){
++    log["returned"].push_back({{"selection",s},{"omega",row.omega.get_str()},{"witness_metric",active_metric},
++     {"duplicate_existing",true},{"reused_witness_metric",existing->second.metric},{"reused_witness_omega",existing->second.omega.get_str()}});
++    good.push_back(s);continue;
++   }
++   auto proof=active_w->evaluate(s,row.omega);proof["witness_metric"]=active_metric;log["returned"].push_back(proof);
+    if(!proof["robust_feasible"].get<bool>())continue;
+-   good.push_back(s);
++   new_proofs.emplace(s,proof);good.push_back(s);
+   }
+   const std::size_t qi=be_ro_log["queries"].size();be_ro_log["queries"].push_back(log);
+   for(const auto&s:good){
+    Json origin={{"query_index",qi},{"phase",phase},{"omega",row.omega.get_str()},
+-    {"lambda",row.lambda.get_str()},{"kind",row.kind},{"row",row.proof(s)}};
++    {"lambda",row.lambda.get_str()},{"kind",row.kind},{"metric_tag",active_metric},{"row",row.proof(s)}};
+    auto it=archive.find(s);
+    if(it==archive.end()){
+-    auto proof=w.evaluate(s,row.omega);
+-    archive.emplace(s,Entry{s,row.omega,row.lambda,row.kind,proof,-1,Json::array({origin})});
++    archive.emplace(s,Entry{s,row.omega,row.lambda,row.kind,active_metric,new_proofs.at(s),-1,Json::array({origin})});
+    }else it->second.origins.push_back(origin);
+   }
+   for(const auto&s:good){auto&a=archive.at(s);if(a.score<0){check_budget();a.score=fft.probability(s);}}
+@@ -64,13 +75,13 @@
+  };
+  auto radius_query=[&](const mpq_class&omega,int count,const std::string&phase,bool exclude,double seconds=1.){
+   std::set<Selection>keys;
+-  const auto lambdas=build_adaptive_lambda_grid(math,omega,lam_cfg);
++  const auto lambdas=build_adaptive_lambda_grid(*active_math,omega,*active_cfg);
+   const auto bi=be_ro_log["lambda_batches"].size();
+-  be_ro_log["lambda_batches"].push_back({{"phase",phase},{"omega",omega.get_str()},
++  be_ro_log["lambda_batches"].push_back({{"phase",phase},{"metric_tag",active_metric},{"omega",omega.get_str()},
+    {"lambda_grid",lambda_values(lambdas)},{"grid_length",lambdas.size()},{"zero_radius_singleton",omega<=0},
+    {"spacing_bound_satisfied",lambda_spacing_bound(lambdas)},{"query_begin",be_ro_log["queries"].size()},{"complete",false}});
+   for(const auto&lambda:lambdas){
+-   check_budget();auto row=math.row(omega,lambda);
++   check_budget();auto row=active_math->row(omega,lambda);
+    auto found=query(row,count,phase,exclude,seconds);keys.insert(found.begin(),found.end());
+   }
+   be_ro_log["lambda_batches"][bi]["complete"]=true;return cost_order(keys);
+@@ -100,7 +111,7 @@
+   });
+   Json c={{"selection",s},{"cost",instance.cost_of(s)},{"cost_exact",b1_exact_cost(instance,s).get_str()},
+    {"cand_cost",instance.cost_of(s)},{"private_probability",a.score},{"cand_p_fft",a.score},
+-   {"omega",a.omega.get_str()},{"lambda",a.lambda.get_str()},{"witness",a.proof},
++   {"omega",a.omega.get_str()},{"lambda",a.lambda.get_str()},{"witness",a.proof},{"witness_metric",a.metric},
+    {"tier",tier},{"mode",tier},{"frame",frame},{"epsilon_before",before_eps},{"stage1_cutoff",cut.json()},
+    {"start",begin-started},{"launch_t_sec",begin-started},{"cdf_cap_sec",cap},
+    {"slice_deadline",end-started},{"finish",now()-started},{"finish_t_sec",now()-started},
+@@ -139,17 +150,32 @@
+   be_ro_log["certification_frames"][fi]["native_end"]=be_ro_log["native_calls"].size();be_ro_log["certification_frames"][fi]["complete"]=true;
+  };
+  try{
+-  const double rbegin=now();const mpq_class cap=w.cap(instance.groups);mpq_class lo=0,hi=cap;
+-  be_ro_log["omega_cap"]=cap.get_str();be_ro_log["resource_grid_count"]=lam_cfg.n_lambda;
++  auto run_ro_sweep_for_dispersion=[&](const std::string&metric,const BEROWitness&sweep_w,const BELinearMath&sweep_math,const AdaptiveLambdaConfig&sweep_cfg,bool include_box_corner){
++   check_budget();active_metric=metric;active_w=&sweep_w;active_math=&sweep_math;active_cfg=&sweep_cfg;
++   const auto qi=be_ro_log["queries"].size(),bi=be_ro_log["lambda_batches"].size(),as=archive.size();const double sweep_begin=now();
++   const auto si=be_ro_log["ro_sweeps"].size();be_ro_log["ro_sweeps"].push_back(Json::object());auto&state=be_ro_log["ro_sweeps"][si];
++   state={{"metric_tag",metric},{"include_box_corner",include_box_corner},{"n_lambda",sweep_cfg.n_lambda},
++    {"adaptive_lambda_config",sweep_cfg.json()},{"sigma_min",sweep_math.sigma_min.get_str()},{"sigma_max",sweep_math.sigma_max.get_str()},
++    {"resource_probes",Json::array()},{"calibration",Json::array()},{"critical_points",Json::array()},
++    {"query_begin",qi},{"batch_begin",bi},{"start_sec",sweep_begin-started},{"complete",false}};
++   auto finish_sweep=[&](){
++    state["query_end"]=be_ro_log["queries"].size();state["batch_end"]=be_ro_log["lambda_batches"].size();
++    std::size_t calls=0;for(std::size_t k=qi;k<be_ro_log["queries"].size();++k)if(be_ro_log["queries"][k].at("array_feasible").get<bool>())++calls;
++    state["mip_calls"]=calls;state["new_cands_added"]=archive.size()-as;state["elapsed_sec"]=now()-sweep_begin;state["finish_sec"]=now()-started;
++    double mc=INFINITY;for(const auto&q:archive)mc=std::min(mc,instance.cost_of(q.first));state["archive_min_cost"]=std::isfinite(mc)?Json(mc):Json(nullptr);
++   };
++   try{
++  const double rbegin=now();const mpq_class cap=sweep_w.cap(instance.groups);mpq_class lo=0,hi=cap;
++  state["omega_cap"]=cap.get_str();state["resource_grid_count"]=sweep_cfg.n_lambda;
+   for(int k=0;k<12&&hi>lo;++k){
+-   check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();Json probe;bool yes=adaptive_feasible_at(math,mid,lam_cfg,probe);
+-   probe["grid_feasible"]=yes;probe["full_model_infeasibility_claim"]=false;be_ro_log["resource_probes"].push_back(probe);
++   check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();Json probe;bool yes=adaptive_feasible_at(sweep_math,mid,sweep_cfg,probe);
++   probe["grid_feasible"]=yes;probe["full_model_infeasibility_claim"]=false;state["resource_probes"].push_back(probe);
+    if(yes)lo=mid;else hi=mid;
+   }
+-  const mpq_class maximum=lo;resource_seconds=now()-rbegin;
+-  be_ro_log["omega_resource_lower"]=lo.get_str();be_ro_log["omega_resource_upper"]=hi.get_str();
+-  be_ro_log["resource_search_unknown"]=true;be_ro_log["resource_positive_feasible_found"]=maximum>0;
+-  be_ro_log["resource_note"]="Feasible grid radius only; failed probes do not prove BE infeasibility or exact maximum";
++  const mpq_class maximum=lo;resource_seconds+=now()-rbegin;
++  state["omega_resource_lower"]=lo.get_str();state["omega_resource_upper"]=hi.get_str();
++  state["resource_search_unknown"]=true;state["resource_positive_feasible_found"]=maximum>0;
++  state["resource_note"]="Feasible grid radius only; failed probes do not prove BE infeasibility or exact maximum";
+   BERadiusGrid grid(maximum);int rstar=8;double coarse_cost=INFINITY,grid_cost=INFINITY;
+   auto scan=[&](const mpq_class&omega,const std::string&pass,int index){
+    const auto qbegin=be_ro_log["queries"].size();auto found=radius_query(omega,1,pass,false,.5);
+@@ -161,30 +187,46 @@
+     log["top1_cost"]=instance.cost_of(s);log["top1_private_feasible"]=archive.at(s).score>=.99;
+     if(archive.at(s).score>=.99)grid_cost=std::min(grid_cost,instance.cost_of(s));
+    }
+-   be_ro_log["calibration"].push_back(log);return log;
++   state["calibration"].push_back(log);return log;
+   };
+   for(int r=1;r<=8;++r){auto log=scan(grid.coarse(r),"private_coarse",r);
+    if(log["top1_private_feasible"].get<bool>()){double c=log["top1_cost"].get<double>();if(c<coarse_cost){coarse_cost=c;rstar=r;}}}
+-  auto interval=grid.interval(rstar);be_ro_log["coarse_r_star"]=rstar;
++  auto interval=grid.interval(rstar);state["coarse_r_star"]=rstar;
+   mpq_class blo=interval.first,bhi=interval.second;
+-  be_ro_log["tight_bracket_initial"]={blo.get_str(),bhi.get_str()};
++  state["tight_bracket_initial"]={blo.get_str(),bhi.get_str()};
+   for(int q=1;q<=6;++q){
+    auto before=Json::array({blo.get_str(),bhi.get_str()});auto mid=BERadiusGrid::midpoint(blo,bhi);
+    auto log=scan(mid,"private_bisection",q);
+    bool move_hi=log["no_returned_candidate"].get<bool>()||log["top1_private_feasible"].get<bool>();
+    if(move_hi)bhi=mid;else blo=mid;
+-   auto&rec=be_ro_log["calibration"].back();rec["bracket_before"]=before;rec["update"]=move_hi?"hi":"lo";
++   auto&rec=state["calibration"].back();rec["bracket_before"]=before;rec["update"]=move_hi?"hi":"lo";
+    rec["bracket_after"]={blo.get_str(),bhi.get_str()};
+   }
+   const mpq_class star=bhi;
+-  be_ro_log["tight_bracket_final"]={blo.get_str(),bhi.get_str()};
+-  be_ro_log["omega_resource_used"]=maximum.get_str();be_ro_log["omega_star"]=star.get_str();be_ro_log["omega_best"]=star.get_str();
+-  be_ro_log["scan_top1_min_private_feasible_cost"]=std::isfinite(grid_cost)?Json(grid_cost):Json(nullptr);
++  state["tight_bracket_final"]={blo.get_str(),bhi.get_str()};
++  state["omega_resource_used"]=maximum.get_str();state["omega_star"]=star.get_str();state["omega_best"]=star.get_str();
++  state["scan_top1_min_private_feasible_cost"]=std::isfinite(grid_cost)?Json(grid_cost):Json(nullptr);
+   auto points=grid.pool(star);
+-  be_ro_log["critical_points"]=Json::array();
+-  for(const auto&omega:points){be_ro_log["critical_points"].push_back(omega.get_str());radius_query(omega,10,"critical_pool",false);}
+-  auto box=math.row(maximum,0,true);be_ro_log["box_array_feasible"]=box.feasible;
+-  if(box.feasible)query(box,10,"box_corner_pool",false);
++  state["critical_points"]=Json::array();
++  for(const auto&omega:points){state["critical_points"].push_back(omega.get_str());radius_query(omega,10,"critical_pool",false);}
++  auto box=sweep_math.row(maximum,0,true);state["box_array_feasible"]=box.feasible;
++  if(include_box_corner&&box.feasible)query(box,10,"box_corner_pool",false);
++
++    state["omega_max"]=maximum.get_d();state["omega_star_value"]=star.get_d();state["complete"]=true;
++   }catch(const BudgetExpired&){state["partial"]="global_new_call_deadline";finish_sweep();throw;}
++   finish_sweep();return std::make_pair(mpq_class(state["omega_resource_used"].get<std::string>()),mpq_class(state["omega_star"].get<std::string>()));
++  };
++  const auto sym=run_ro_sweep_for_dispersion("sym",w,math,lam_cfg,true);
++  // Preserve primary symmetric radius metadata for the unchanged Step5 escape.
++  for(auto it=be_ro_log["ro_sweeps"][0].begin();it!=be_ro_log["ro_sweeps"][0].end();++it){
++   const auto&key=it.key();if(key=="resource_probes"||key=="calibration"||key=="critical_points"||key=="omega_cap"||key=="resource_grid_count"||key=="omega_resource_lower"||key=="omega_resource_upper"||key=="resource_search_unknown"||key=="resource_positive_feasible_found"||key=="resource_note"||key=="coarse_r_star"||key=="tight_bracket_initial"||key=="tight_bracket_final"||key=="omega_resource_used"||key=="omega_star"||key=="omega_best"||key=="scan_top1_min_private_feasible_cost"||key=="box_array_feasible")be_ro_log[key]=it.value();
++  }
++  const double fwd_decision_time=now()-started;
++  be_ro_log["fwd_sweep_schedule"]={{"decision_sec",fwd_decision_time},{"remaining_search_sec",B1FinalBudget::remaining(options.seconds,fwd_decision_time)},
++   {"scheduled",B1FinalBudget::remaining(options.seconds,fwd_decision_time)>.05}};
++  if(B1FinalBudget::remaining(options.seconds,fwd_decision_time)>.05)run_ro_sweep_for_dispersion("fwd_sum",w_fwd,math_fwd,lam_fwd,false);
++  active_metric="sym";active_w=&w;active_math=&math;active_cfg=&lam_cfg;
++  const mpq_class maximum=sym.first,star=sym.second;
+   certify_archive(0);
+   mpq_class esc=star;
+   for(int k=0;k<3&&pool.size()<5&&B1FinalBudget::remaining(options.seconds,now()-started)>.5;++k){
+@@ -198,7 +240,7 @@
+  be_ro_log["archive"]=Json::array();
+  for(const auto&q:archive){const auto&a=q.second;be_ro_log["archive"].push_back({{"selection",a.s},
+   {"cost",instance.cost_of(a.s)},{"omega",a.omega.get_str()},{"lambda",a.lambda.get_str()},
+-  {"kind",a.kind},{"witness",a.proof},{"private_probability",a.score>=0?Json(a.score):Json(nullptr)},
++  {"kind",a.kind},{"witness",a.proof},{"witness_metric",a.metric},{"private_probability",a.score>=0?Json(a.score):Json(nullptr)},
+   {"private_probability_complete",a.score>=0},{"origins",a.origins}});}
+  double archive_min=INFINITY;for(const auto&q:archive)archive_min=std::min(archive_min,instance.cost_of(q.first));
+  be_ro_log["archive_min_cost"]=std::isfinite(archive_min)?Json(archive_min):Json(nullptr);
+@@ -222,7 +264,8 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1-v2.3";
++ data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_A3";
++ for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+  data["config"]["maximum_started_native_finish_seconds"]=B1FinalBudget::search_end(options.seconds);data["config"]["native_single_call_seconds"]=90.;
+--- B1-v2.3/main.cpp
++++ B1_v2_4_A3/main.cpp
+@@ -204,7 +204,7 @@
+             if(search_flow=="adaptive_dual_gated"||search_flow=="quality_dual_gated"||search_flow=="dual_budget_gated"||search_flow=="cvar_budget_polish"||search_flow=="entropy_cdf_calibrated"||search_flow=="cvar_budget_calibrated"||search_flow=="budget_robust"||search_flow=="block_mitm"||search_flow=="frontier_mitm_zero"||search_flow=="block_insurance"||search_flow=="block_winf_dro"||search_flow=="block_winf_transport")result["arm"]=search_flow;
+             if(search_flow=="be_ro_pure"){
+                 result["arm"]="BE_RO_PURE";
+-                for(const char*n:{"algorithm_version","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
++                for(const char*n:{"algorithm_version","dispersion_mode","theta_sum","ro_sweeps","forward_dispersion","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
+             }
+             result["search_flow"] = search_flow;
+             result["ellipsoid_gamma"] = gamma;
+--- /dev/null
++++ B1_v2_4_A3/be_ro_sum_forward.hpp
+@@ -0,0 +1,44 @@
++#pragma once
++#include "be_ro_witness.hpp"
++#include <limits>
++
++namespace s10 {
++// This binary64 empirical log-MGF parameterizes a second RO search. It is
++// not a confidence bound. KKT arithmetic itself remains the exact parent code.
++struct BESumForward {
++ BEROWitness witness;
++ double theta_sum=0;
++ Json metadata;
++ BESumForward(const Instance&d,const BEROWitness&sym):witness(sym){
++  constexpr double z099=2.3263478740408408;
++  std::vector<double>sigma;double sum_med_var=0;
++  for(const auto&v:sym.var){double sd=std::sqrt(v.get_d());if(!std::isfinite(sd))throw std::logic_error("Nonfinite symmetric dispersion");sigma.push_back(sd);}
++  for(const auto&g:d.groups){
++   check_budget();if(g.empty())throw std::logic_error("Empty group for forward scale");std::vector<double>vs;
++   for(int j:g)vs.push_back(sigma[j]*sigma[j]);std::sort(vs.begin(),vs.end());
++   const auto n=vs.size();sum_med_var+=n%2?vs[n/2]:.5*(vs[n/2-1]+vs[n/2]);
++  }
++  const double s_typ=std::max(1e-9,std::sqrt(sum_med_var));theta_sum=z099/s_typ;
++  if(!std::isfinite(sum_med_var)||!std::isfinite(theta_sum)||theta_sum<=0)throw std::logic_error("Nonfinite sum forward scale");
++  metadata={{"method","empirical_centered_log_mean_exp"},{"z099",z099},{"sum_median_variance",sum_med_var},{"s_typ",s_typ},
++   {"theta_sum",theta_sum},{"variance_floor","exact original population variance"},{"items",Json::array()},
++   {"statistical_coverage_claim",false},{"binary64_mgf_is_directed_bound",false}};
++  for(int j=0;j<d.n();++j){
++   check_budget();double sd=sigma[j],lme=0;
++   // Retain the exact symmetric variance even for tiny positive dispersions.
++   if(sd>1e-12){
++    std::vector<double>tz;double peak=-std::numeric_limits<double>::infinity();
++    for(const auto&a:d.decimals[j]){check_budget();mpq_class centered=rational_decimal(a)-sym.mu[j];double v=theta_sum*centered.get_d();if(!std::isfinite(v))throw std::logic_error("Nonfinite forward exponent");tz.push_back(v);peak=std::max(peak,v);}
++    double acc=0;for(double v:tz)acc+=std::exp(v-peak);
++    lme=peak+std::log(acc/static_cast<double>(tz.size()));
++    if(!std::isfinite(lme))throw std::logic_error("Nonfinite forward log MGF");
++    if(lme>0)sd=std::max(sd,std::sqrt(2*lme)/theta_sum);
++   }
++   if(!std::isfinite(sd))throw std::logic_error("Nonfinite forward dispersion");
++   mpq_class represented_sd(sd);mpq_class variance=represented_sd*represented_sd;
++   variance=std::max(sym.var[j],variance);variance.canonicalize();witness.var[j]=variance;witness.items[j]["variance"]=variance.get_str();
++   metadata["items"].push_back({{"item",j},{"sigma_sym",sigma[j]},{"sigma_fwd_sum",sd},{"log_mean_exp",lme},{"variance",variance.get_str()},{"tiny_positive_floor_only",sym.var[j]>0&&sigma[j]<=1e-12}});
++  }
++ }
++};
++}
