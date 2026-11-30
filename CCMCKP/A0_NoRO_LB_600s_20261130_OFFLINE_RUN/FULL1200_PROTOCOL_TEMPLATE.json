@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "index": 1,
+      "instance": "LAB_3_5_30_",
+      "tmax": 11.0
+    },
+    {
+      "index": 2,
+      "instance": "LAB_3_5_30_",
+      "tmax": 14.0
+    },
+    {
+      "index": 3,
+      "instance": "LAB_4_5_30_",
+      "tmax": 18.0
+    },
+    {
+      "index": 4,
+      "instance": "LAB_4_5_30_",
+      "tmax": 26.0
+    },
+    {
+      "index": 5,
+      "instance": "LAB_5_5_30_",
+      "tmax": 11.0
+    },
+    {
+      "index": 6,
+      "instance": "LAB_5_5_30_",
+      "tmax": 20.0
+    },
+    {
+      "index": 7,
+      "instance": "LAB_5_10_30_",
+      "tmax": 10.0
+    },
+    {
+      "index": 8,
+      "instance": "LAB_5_10_30_",
+      "tmax": 16.0
+    },
+    {
+      "index": 9,
+      "instance": "LAB_10_10_500_",
+      "tmax": 19.0
+    },
+    {
+      "index": 10,
+      "instance": "LAB_10_10_500_",
+      "tmax": 23.0
+    },
+    {
+      "index": 11,
+      "instance": "LAB_10_20_500_",
+      "tmax": 12.0
+    },
+    {
+      "index": 12,
+      "instance": "LAB_10_20_500_",
+      "tmax": 15.0
+    },
+    {
+      "index": 13,
+      "instance": "LAB_20_10_500_",
+      "tmax": 25.0
+    },
+    {
+      "index": 14,
+      "instance": "LAB_20_10_500_",
+      "tmax": 32.0
+    },
+    {
+      "index": 15,
+      "instance": "LAB_30_10_500_",
+      "tmax": 43.0
+    },
+    {
+      "index": 16,
+      "instance": "LAB_30_10_500_",
+      "tmax": 52.0
+    },
+    {
+      "index": 17,
+      "instance": "LAB_40_10_500_",
+      "tmax": 55.0
+    },
+    {
+      "index": 18,
+      "instance": "LAB_40_10_500_",
+      "tmax": 63.0
+    },
+    {
+      "index": 19,
+      "instance": "LAB_50_10_500_",
+      "tmax": 63.0
+    },
+    {
+      "index": 20,
+      "instance": "LAB_50_10_500_",
+      "tmax": 75.0
+    },
+    {
+      "index": 21,
+      "instance": "APP_3_5_30_",
+      "tmax": 21.0
+    },
+    {
+      "index": 22,
+      "instance": "APP_3_5_30_",
+      "tmax": 27.0
+    },
+    {
+      "index": 23,
+      "instance": "APP_4_5_30_",
+      "tmax": 47.0
+    },
+    {
+      "index": 24,
+      "instance": "APP_4_5_30_",
+      "tmax": 49.0
+    },
+    {
+      "index": 25,
+      "instance": "APP_5_5_30_",
+      "tmax": 27.0
+    },
+    {
+      "index": 26,
+      "instance": "APP_5_5_30_",
+      "tmax": 38.0
+    },
+    {
+      "index": 27,
+      "instance": "APP_5_10_30_",
+      "tmax": 16.0
+    },
+    {
+      "index": 28,
+      "instance": "APP_5_10_30_",
+      "tmax": 27.0
+    },
+    {
+      "index": 29,
+      "instance": "APP_10_10_500_",
+      "tmax": 32.0
+    },
+    {
+      "index": 30,
+      "instance": "APP_10_10_500_",
+      "tmax": 37.0
+    },
+    {
+      "index": 31,
+      "instance": "APP_10_20_500_",
+      "tmax": 13.0
+    },
+    {
+      "index": 32,
+      "instance": "APP_10_20_500_",
+      "tmax": 16.0
+    },
+    {
+      "index": 33,
+      "instance": "APP_20_10_500_",
+      "tmax": 43.0
+    },
+    {
+      "index": 34,
+      "instance": "APP_20_10_500_",
+      "tmax": 48.0
+    },
+    {
+      "index": 35,
+      "instance": "APP_30_10_500_",
+      "tmax": 58.0
+    },
+    {
+      "index": 36,
+      "instance": "APP_30_10_500_",
+      "tmax": 70.0
+    },
+    {
+      "index": 37,
+      "instance": "APP_40_10_500_",
+      "tmax": 85.0
+    },
+    {
+      "index": 38,
+      "instance": "APP_40_10_500_",
+      "tmax": 95.0
+    },
+    {
+      "index": 39,
+      "instance": "APP_50_10_500_",
+      "tmax": 91.0
+    },
+    {
+      "index": 40,
+      "instance": "APP_50_10_500_",
+      "tmax": 100.0
+    }
+  ],
+  "available_headroom_bytes": 5368709120,
+  "worker_reserve_bytes": 1073741824,
+  "single_rss_limit_bytes": 6442450944,
+  "total_own_rss_limit_bytes": 96636764160,
+  "emergency_available_bytes": 2147483648,
+  "minimum_free_disk_bytes": 4294967296,
+  "process_wall_watchdog_seconds": 595,
+  "schema": "A0_NoRO_LB_600s_dynamic_budget",
+  "arms": [
+    {
+      "name": "A0_NoRO_LB_600s",
+      "flow": "be_ro_lb",
+      "gamma": null
+    }
+  ],
+  "repetitions": 30,
+  "total_runs": 1200,
+  "max_workers": 60,
+  "seed_base": 1342100,
+  "seeds": [
+    1342101,
+    1342102,
+    1342103,
+    1342104,
+    1342105,
+    1342106,
+    1342107,
+    1342108,
+    1342109,
+    1342110,
+    1342111,
+    1342112,
+    1342113,
+    1342114,
+    1342115,
+    1342116,
+    1342117,
+    1342118,
+    1342119,
+    1342120,
+    1342121,
+    1342122,
+    1342123,
+    1342124,
+    1342125,
+    1342126,
+    1342127,
+    1342128,
+    1342129,
+    1342130
+  ],
+  "first_wave_runs": 40,
+  "first_wave_reps": 1,
+  "first40_included_in_registered1200": true,
+  "scope": "A0 original4 own-data nominal/greedy starts + original strict-best LB;dynamic570search/30tail;noRO",
+  "user_design_sha256": "5f6161e94ae21ccee8eae70279e21a16598dce21e56f9ff0a75cf02ce010e380",
+  "acceptance": "unchanged original LSS >=.99, full sample indices0..L-1; no true-distribution gate",
+  "whole_seconds": 600,
+  "search_new_call_deadline_seconds": 570,
+  "native_single_call_seconds": 90,
+  "native_started_call_finish_deadline_seconds": 570,
+  "LSS_deadline_seconds": 590,
+  "source_and_binary_pins": {},
+  "input_pins": {},
+  "no_resampling_or_failure_reruns": true,
+  "no_automatic_next_version": true,
+  "model": "one nominal mean MCKP1s+3 deterministic greedy candidates;max4;noRO;strict-best LB unchanged",
+  "private_FFT": {
+    "bins": 8192,
+    "damping": 12,
+    "initial_epsilon": 0.0003,
+    "minimum_epsilon": 0.0002,
+    "safe_anchor_threshold": 0.991,
+    "writes_public_probability_cache": false,
+    "safe_anchor_is_LSS_guarantee": false
+  },
+  "time_definition": "Primary time-to-Best: among runs whose final LSS cost exactly equals minimum final cost of the30 runs, average first CDF certification time of returned solution. Also preserve complete pre-Popen-to-wait-exit time.",
+  "sample_std_ddof": 1,
+  "first_wave_gate": "First40 source/clock/record/native technical integrity;ordinary failures retained;included in1200",
+  "offline": true,
+  "finite_grid_exact_optimizer_claim": false,
+  "exact_resource_max_claim": false,
+  "require_full_wall_sidecar": true,
+  "stage1_full_file_sha256": "872244092894f926155e923507b768faf0b3a111579fae2fa7313478d15d905e",
+  "stage2": {
+    "max_changed_groups": 5,
+    "pool": 20,
+    "mip_seconds": 2,
+    "entry_stall_frozen_within_round": true,
+    "cost_epsilon_exact": "1/1000000",
+    "cutoff_mode": "strict_best",
+    "raw_MIP_pool_cost_violations_dropped_not_scientific_failure": true
+  },
+  "no_after_result_gate_changes": true,
+  "stage1_ro_enabled": false,
+  "baseline_B2_v21_full1200_available": true,
+  "paired_seed_claim": false,
+  "conclusion_direction_pre_registered": false,
+  "stage1": {
+    "nominal_time_limit": 1.0,
+    "nominal_pool": 1,
+    "greedy_statistics": [
+      "mean",
+      "nearest_rank_q95",
+      "sample_max"
+    ],
+    "q95_rank": "ceil(19L/20)-1",
+    "initial_candidate_max": 4,
+    "native_call_max": 4,
+    "initial_epsilon": 0.0003,
+    "minimum_epsilon": 0.0002,
+    "mean_arithmetic": "exact rational original decimal samples;outward nominal row and independent exact admission",
+    "not_assumed_feasible_before_actual_native_and_LSS": true
+  },
+  "comparison_limits": "Original B2-v2.1 historical runs use different seeds/load and old480 launch guard;do not claim a matched570-time ablation without updating/running B2. No cost target for this A0 smoke.",
+  "implementation_revision": "A0_NoRO_LB_600s_dynamic_budget",
+  "time_budget_policy": {
+    "global_time_limit_sec": 600.0,
+    "lss_tail_reserve_sec": 30.0,
+    "search_deadline_sec": 570.0,
+    "single_cdf_cap_sec": 90.0,
+    "stage1_nominal_mip_sec": 1.0,
+    "stage2_lb_mip_sec": 2.0,
+    "min_mip_rem_sec": 0.05,
+    "min_cdf_rem_sec": 0.5
+  },
+  "same_shared_budget_as_B1_final": true,
+  "existing_B2_v21_has_old_budget": true
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "full_record_replays": 5,
+  "independent_valid": 4,
+  "global_errors": [],
+  "errors": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "AssertionError:process_failure:no_final_LSS_output"
+    ]
+  ],
+  "production_reader_sha256": "6cbe6235d36eed793fcee201b287b41acf608b543a150818a57b729967cca29f",
+  "reader_support_sha256": {
+    "noro_reader.py": "0cc6eb8fdcf0a7754ac5c97c3f11bd163c63f1556fa73b10e7523241df1ce45b",
+    "audit_reader.py": "6cbe6235d36eed793fcee201b287b41acf608b543a150818a57b729967cca29f",
+    "lb_reader.py": "7cbf12612b0c1c9a28acd2cd36c3eac3f617dc18236565d3d4c614caa98df62a",
+    "linear_reader.py": "5089a3326636d383a2ddbbe49f6fb9a2a92b86a621ff2f711dbc9a3d7fec0708",
+    "be_reader.py": "a24b5400e7425531b5f88ce6ff8d623b6aecf4a8f7edec946dc14c994be05736",
+    "native_reader.py": "029cc72808f7cbd0109863d41b61218476dff4125f2380611802bd41865f41a6",
+    "r05_fft_reader.py": "4596c7033b141ff9b7424f929e1cc13fd332f8e523b1bd334f75d4a8fbb2ef03",
+    "time_budget_reader.py": "7f1a2d6f975d81ac164b0f32701fa40b206b7af589977a0a129b9a19f222211e"
+  },
+  "reuses_completed_tiny_runs": true,
+  "new_solver_or_MC_runs": 0
+}

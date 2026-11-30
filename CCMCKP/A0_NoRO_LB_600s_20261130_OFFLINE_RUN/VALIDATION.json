@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-30T15:04:37.703172+00:00",
+  "binary_sha256": "b2edd1308404b399b65cb4ca3450cc13626843581a9730bebd5e8af0586186f9",
+  "time_boundary_checks": 37,
+  "time_reader_positive_and_tamper_checks": 31,
+  "tiny_integrations": [
+    {
+      "fixture": "LAB_3_2_500_",
+      "capacity": ".5",
+      "rc": 0,
+      "whole_seconds": 0.6853189868852496,
+      "cost": 3.0,
+      "independent": {
+        "witnesses": 0,
+        "archive": 2,
+        "native_calls": 2,
+        "certified": 2,
+        "scope": "A0 original-sample initialization and schedule; full native/LSS audit additionally required",
+        "LB_queries": 1,
+        "LB_native_calls": 0,
+        "LB_certified": 0,
+        "exact_actual_native_admissions": 0
+      },
+      "seed": 1349991
+    },
+    {
+      "fixture": "LAB_2_2_500_",
+      "capacity": "1.25",
+      "rc": 0,
+      "whole_seconds": 0.12486807396635413,
+      "cost": 4.0,
+      "independent": {
+        "witnesses": 0,
+        "archive": 2,
+        "native_calls": 1,
+        "certified": 1,
+        "scope": "A0 original-sample initialization and schedule; full native/LSS audit additionally required",
+        "LB_queries": 1,
+        "LB_native_calls": 0,
+        "LB_certified": 0,
+        "exact_actual_native_admissions": 0
+      },
+      "seed": 1349991
+    },
+    {
+      "fixture": "LAB_2_2_30_",
+      "capacity": "1.25",
+      "rc": 0,
+      "whole_seconds": 0.1201437059789896,
+      "cost": 4.0,
+      "independent": {
+        "witnesses": 0,
+        "archive": 2,
+        "native_calls": 1,
+        "certified": 1,
+        "scope": "A0 original-sample initialization and schedule; full native/LSS audit additionally required",
+        "LB_queries": 1,
+        "LB_native_calls": 0,
+        "LB_certified": 0,
+        "exact_actual_native_admissions": 0
+      },
+      "seed": 1349991
+    },
+    {
+      "fixture": "LAB_6_2_500_",
+      "capacity": "1",
+      "rc": 0,
+      "whole_seconds": 1.2710190850775689,
+      "cost": 7.0,
+      "independent": {
+        "witnesses": 0,
+        "archive": 2,
+        "native_calls": 1,
+        "certified": 1,
+        "scope": "A0 original-sample initialization and schedule; full native/LSS audit additionally required",
+        "LB_queries": 2,
+        "LB_native_calls": 1,
+        "LB_certified": 1,
+        "exact_actual_native_admissions": 1
+      },
+      "seed": 1349991
+    },
+    {
+      "fixture": "LAB_2_2_NONE30_",
+      "capacity": "1.25",
+      "rc": 1,
+      "whole_seconds": 0.07576526794582605,
+      "cost": null,
+      "independent": {
+        "witnesses": 0,
+        "archive": 1,
+        "native_calls": 1,
+        "certified": 0,
+        "scope": "A0 original-sample initialization and schedule; full native/LSS audit additionally required",
+        "LB_queries": 0,
+        "LB_native_calls": 0,
+        "LB_certified": 0
+      },
+      "seed": 1349991
+    }
+  ],
+  "unchanged_A0_math_tests_reused_from_parent_by_SHA": true,
+  "original_LSS_source_unchanged": true,
+  "source_manifest_unchanged": true,
+  "new_large_case_MC_diagnostics": 0
+}
