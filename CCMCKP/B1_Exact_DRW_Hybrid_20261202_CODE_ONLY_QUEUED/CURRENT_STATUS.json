@@ -1,0 +1,24 @@
+{
+  "algorithm_version": "B1_Exact_DRW_Hybrid",
+  "parent": "B1_v2_4_A3",
+  "stage": "CODE_ONLY_QUEUE_WAITING_SZ",
+  "compiled": false,
+  "new_algorithm_runs": 0,
+  "offline_queue_pid": 1430710,
+  "offline_parent1_verified": true,
+  "source_files": 102,
+  "unchanged_A3_files": 94,
+  "modified_A3_files": 5,
+  "dependency": "B1_Exact_SZ_BnB full1200 + final independent audit + no remaining actors",
+  "max_workers": 60,
+  "after_dependency": [
+    "compile",
+    "unit and threeway exact validation",
+    "4 end-to-end and reader replay",
+    "45 smoke",
+    "1200 full conditional on smoke"
+  ],
+  "no_app_automation_created": true,
+  "server_root": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_drw_hybrid_20261202",
+  "payload_SHA_verified": true
+}
