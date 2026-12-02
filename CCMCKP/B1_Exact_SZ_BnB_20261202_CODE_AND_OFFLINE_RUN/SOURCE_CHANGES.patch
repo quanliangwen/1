@@ -1,0 +1,913 @@
+--- A3/CMakeLists.txt
++++ Exact_SZ/CMakeLists.txt
+@@ -1,169 +1,17 @@
+ cmake_minimum_required(VERSION 3.20)
+-project(ccmckp_s10 LANGUAGES C CXX)
+-
+-set(S10_GUROBI_ROOT "$ENV{GUROBI_HOME}" CACHE PATH "Gurobi SDK root")
++project(ccmckp_b1_exact_sz LANGUAGES CXX)
+ set(S10_GMP_ROOT "" CACHE PATH "GMP installation prefix")
+-
+ find_path(S10_GMP_INCLUDE gmpxx.h HINTS "${S10_GMP_ROOT}/include" REQUIRED)
+ find_library(S10_GMP gmp HINTS "${S10_GMP_ROOT}/lib" REQUIRED)
+ find_library(S10_GMPXX gmpxx HINTS "${S10_GMP_ROOT}/lib" REQUIRED)
+-
+-add_executable(ccmckp_s10 main.cpp model.cpp rng.cpp evaluation.cpp search.cpp mip.cpp report.cpp ellipsoid.cpp costfront.cpp riskmaster.cpp dominance.cpp pool_model.cpp calibrated_search.cpp entropic_search.cpp polish_search.cpp r05_search.cpp r05_budget.cpp r06_search.cpp r06_budget.cpp r07_search.cpp r07_budget.cpp r07_polish.cpp be_ro_linear.cpp be_ro_search.cpp)
++add_executable(ccmckp_s10 main.cpp model.cpp rng.cpp evaluation.cpp report.cpp b1_standalone_core.cpp be_ro_linear.cpp be_ro_search.cpp)
+ target_compile_features(ccmckp_s10 PRIVATE cxx_std_17)
+ target_include_directories(ccmckp_s10 SYSTEM PRIVATE "${S10_GMP_INCLUDE}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
+ target_link_libraries(ccmckp_s10 PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+-    target_compile_options(ccmckp_s10 PRIVATE -Wall -Wextra -ffp-contract=off)
++ target_compile_options(ccmckp_s10 PRIVATE -Wall -Wextra -ffp-contract=off)
+ else()
+-    message(FATAL_ERROR "Use 64-bit GCC or Clang with unsigned __int128 support")
++ message(FATAL_ERROR "Use64-bit GCC or Clang with unsigned __int128 support")
+ endif()
+-
+-option(S10_BUILD_BE_GRID_TESTS "Build B1-v2.1 radius geometry regression" OFF)
+-if(S10_BUILD_BE_GRID_TESTS)
+-    add_executable(be_ro_radius_grid_test tests/be_ro_radius_grid_test.cpp)
+-    target_compile_features(be_ro_radius_grid_test PRIVATE cxx_std_17)
+-    target_include_directories(be_ro_radius_grid_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-    target_link_libraries(be_ro_radius_grid_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+-endif()
+-
+-option(S10_BUILD_LSS_TESTS "Build full-sample/LSS-only regressions" OFF)
+-if(S10_BUILD_LSS_TESTS)
+-    enable_testing()
+-    add_executable(lss_fix_test tests/lss_fix_test.cpp model.cpp rng.cpp evaluation.cpp report.cpp)
+-    target_compile_features(lss_fix_test PRIVATE cxx_std_17)
+-    target_compile_definitions(lss_fix_test PRIVATE S10_LSS_TESTING=1)
+-    target_include_directories(lss_fix_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-    target_link_libraries(lss_fix_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+-    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+-        target_compile_options(lss_fix_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-    endif()
+-endif()
+-
+-find_path(S10_GUROBI_INCLUDE gurobi_c.h HINTS "${S10_GUROBI_ROOT}/include" REQUIRED)
+-find_library(S10_GUROBI_LIBRARY NAMES gurobi130 gurobi120 gurobi110 gurobi100 gurobi
+-    HINTS "${S10_GUROBI_ROOT}/lib" REQUIRED)
+-target_include_directories(ccmckp_s10 SYSTEM PRIVATE "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(ccmckp_s10 PRIVATE "${S10_GUROBI_LIBRARY}")
+-
+ configure_file(CASES.json CASES.json COPYONLY)
+ configure_file(BENCHMARK_MANIFEST.json BENCHMARK_MANIFEST.json COPYONLY)
+-
+-option(S10_BUILD_EGS_TESTS "Build the exhaustive tiny ellipsoid regression" OFF)
+-if(S10_BUILD_EGS_TESTS)
+-    enable_testing()
+-    add_executable(egs_math_test tests/ellipsoid_test.cpp model.cpp ellipsoid.cpp)
+-    target_compile_features(egs_math_test PRIVATE cxx_std_17)
+-    target_include_directories(egs_math_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-    target_link_libraries(egs_math_test PRIVATE "${S10_GUROBI_LIBRARY}")
+-    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+-        target_compile_options(egs_math_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-    endif()
+-endif()
+-
+-
+-
+-add_executable(costfront_budget_test tests/costfront_budget_test.cpp model.cpp rng.cpp evaluation.cpp report.cpp ellipsoid.cpp costfront.cpp riskmaster.cpp dominance.cpp)
+-target_compile_features(costfront_budget_test PRIVATE cxx_std_17)
+-target_compile_definitions(costfront_budget_test PRIVATE S10_LSS_TESTING=1)
+-target_include_directories(costfront_budget_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(costfront_budget_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(costfront_budget_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(dominance_test tests/dominance_test.cpp model.cpp rng.cpp evaluation.cpp ellipsoid.cpp riskmaster.cpp dominance.cpp)
+-target_compile_features(dominance_test PRIVATE cxx_std_17)
+-target_include_directories(dominance_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(dominance_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(dominance_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(canonical_test tests/canonical_test.cpp model.cpp rng.cpp evaluation.cpp ellipsoid.cpp riskmaster.cpp)
+-target_compile_features(canonical_test PRIVATE cxx_std_17)
+-target_include_directories(canonical_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(canonical_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(canonical_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(costpriority_test tests/costpriority_test.cpp model.cpp rng.cpp evaluation.cpp ellipsoid.cpp riskmaster.cpp dominance.cpp)
+-target_compile_features(costpriority_test PRIVATE cxx_std_17)
+-target_include_directories(costpriority_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(costpriority_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(costpriority_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(moment_bound_test tests/moment_bound_test.cpp model.cpp rng.cpp evaluation.cpp ellipsoid.cpp riskmaster.cpp dominance.cpp)
+-target_compile_features(moment_bound_test PRIVATE cxx_std_17)
+-target_include_directories(moment_bound_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(moment_bound_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(moment_bound_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(corecuts_test tests/corecuts_test.cpp model.cpp rng.cpp evaluation.cpp ellipsoid.cpp riskmaster.cpp dominance.cpp)
+-target_compile_features(corecuts_test PRIVATE cxx_std_17)
+-target_include_directories(corecuts_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(corecuts_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(corecuts_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-find_library(S10_BLAS blas REQUIRED)
+-target_link_libraries(ccmckp_s10 PRIVATE "${S10_BLAS}")
+-add_executable(block_test tests/block_test.cpp model.cpp rng.cpp evaluation.cpp)
+-target_compile_features(block_test PRIVATE cxx_std_17)
+-target_include_directories(block_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party" "${S10_GMP_INCLUDE}")
+-target_link_libraries(block_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_BLAS}")
+-target_compile_options(block_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(winf_product_test tests/winf_product_test.cpp model.cpp rng.cpp evaluation.cpp)
+-target_compile_features(winf_product_test PRIVATE cxx_std_17)
+-target_include_directories(winf_product_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-target_link_libraries(winf_product_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+-target_compile_options(winf_product_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(transport_cuts_test tests/transport_cuts_test.cpp model.cpp rng.cpp evaluation.cpp)
+-target_compile_features(transport_cuts_test PRIVATE cxx_std_17)
+-target_include_directories(transport_cuts_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-target_link_libraries(transport_cuts_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+-
+-add_executable(budget_ro_test tests/budget_ro_test.cpp model.cpp rng.cpp evaluation.cpp mip.cpp)
+-target_compile_features(budget_ro_test PRIVATE cxx_std_17)
+-target_include_directories(budget_ro_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(budget_ro_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_GUROBI_LIBRARY}")
+-target_compile_options(budget_ro_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(calibrated_test tests/calibrated_test.cpp model.cpp rng.cpp evaluation.cpp pool_model.cpp)
+-target_compile_features(calibrated_test PRIVATE cxx_std_17)
+-target_include_directories(calibrated_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(calibrated_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_GUROBI_LIBRARY}")
+-target_compile_options(calibrated_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(entropic_test tests/entropic_test.cpp model.cpp rng.cpp evaluation.cpp pool_model.cpp)
+-target_compile_features(entropic_test PRIVATE cxx_std_17)
+-target_include_directories(entropic_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(entropic_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_GUROBI_LIBRARY}")
+-target_compile_options(entropic_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(polish_test tests/polish_test.cpp model.cpp pool_model.cpp)
+-target_compile_features(polish_test PRIVATE cxx_std_17)
+-target_include_directories(polish_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(polish_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_GUROBI_LIBRARY}")
+-target_compile_options(polish_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-add_executable(be_ro_math_test tests/be_ro_test.cpp model.cpp rng.cpp evaluation.cpp be_ro_solver.cpp)
+-target_compile_features(be_ro_math_test PRIVATE cxx_std_17)
+-target_include_directories(be_ro_math_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-target_link_libraries(be_ro_math_test PRIVATE "${S10_GMPXX}" "${S10_GMP}" "${S10_GUROBI_LIBRARY}")
+-target_compile_options(be_ro_math_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-
+-# Code-only B1-v2 preparation: this target has NOT been built or run yet.
+-option(S10_BUILD_BE_LINEAR_TESTS "Build B1-v2 fixed-lambda tiny regressions" OFF)
+-if(S10_BUILD_BE_LINEAR_TESTS)
+-    add_executable(be_ro_linear_test tests/be_ro_linear_test.cpp model.cpp rng.cpp evaluation.cpp be_ro_linear.cpp)
+-    target_compile_features(be_ro_linear_test PRIVATE cxx_std_17)
+-    target_include_directories(be_ro_linear_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}" "${S10_GUROBI_INCLUDE}")
+-    target_link_libraries(be_ro_linear_test PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+-    target_compile_options(be_ro_linear_test PRIVATE -Wall -Wextra -ffp-contract=off)
+-endif()
+-
+-add_executable(be_ro_adaptive_lambda_test tests/be_ro_adaptive_lambda_test.cpp model.cpp rng.cpp evaluation.cpp)
+-target_compile_features(be_ro_adaptive_lambda_test PRIVATE cxx_std_17)
+-target_include_directories(be_ro_adaptive_lambda_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-target_link_libraries(be_ro_adaptive_lambda_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+-
+-add_executable(be_ro_final_policy_test tests/be_ro_final_policy_test.cpp model.cpp rng.cpp evaluation.cpp)
+-target_compile_features(be_ro_final_policy_test PRIVATE cxx_std_17)
+-target_include_directories(be_ro_final_policy_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+-target_link_libraries(be_ro_final_policy_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
+--- A3/be_ro_linear.cpp
++++ Exact_SZ/be_ro_linear.cpp
+@@ -1,14 +1,8 @@
+ #include "be_ro_linear.hpp"
+-#include "gurobi_budget.hpp"
+-#include <gurobi_c.h>
+-
++#include "exact_mckp_sz_bnb.hpp"
+ namespace s10 {
+ struct BELinearSolver::Impl {
+  const Instance&d;int seed;
+- struct EDel{void operator()(GRBenv*p)const{GRBfreeenv(p);}};
+- struct MDel{void operator()(GRBmodel*p)const{GRBfreemodel(p);}};
+- std::unique_ptr<GRBenv,EDel>env;
+- static void check(int rc,GRBenv*e){if(rc)throw std::runtime_error("BE linear Gurobi "+std::to_string(rc)+":"+(e?GRBgeterrormsg(e):"env"));}
+  Groups solve(const BELinearRow&r,double seconds,int count,const std::set<Selection>&excluded,double cutoff,Json&log){
+   const double begin=now();check_budget();
+   log={{"model","BE_Linear_MCKP"},{"radius",r.omega.get_str()},{"lambda",r.lambda.get_str()},
+@@ -16,47 +10,31 @@
+    {"external_MIPstarts",false},{"no_good_count",excluded.size()},
+    {"cost_cutoff",std::isfinite(cutoff)?Json(cutoff):Json(nullptr)},
+    {"array_feasible",r.feasible},{"minimum_rounded_sum",r.minimum_rounded_sum.get_str()},
+-   {"rounded_rhs",mpq_class(r.rounded_rhs).get_str()},{"returned_rows",Json::array()}};
++   {"rounded_rhs",mpq_class(r.rounded_rhs).get_str()},{"returned_rows",Json::array()},
++   {"subproblem_solver","SinhaZoltners_1979_Exact_BnB"},{"commercial_solver_used",false},
++   {"objective_arithmetic","exact sum of represented binary64 costs"},{"pool_tie_break","exact cost then lexicographic vector"},
++   {"LP_domain","safe weight-filtered integer domain; convex-hull relaxation"},{"global_CCMCKP_optimality_claim",false}};
+   if(!r.feasible){log["skipped"]="row_array_infeasible";return {};}
+-  if(!env){GRBenv*p=nullptr;int rc=GRBemptyenv(&p);env.reset(p);check(rc,p);check(GRBsetintparam(p,"OutputFlag",0),p);check(GRBstartenv(p),p);}
+-  const int n=d.n();Vector lb(n,0),ub(n,1),objective=d.costs;std::vector<char>type(n,GRB_BINARY);
+-  GRBmodel*m=nullptr;int rc=GRBnewmodel(env.get(),&m,"BE_Linear_MCKP",n,objective.data(),lb.data(),ub.data(),type.data(),nullptr);
+-  std::unique_ptr<GRBmodel,MDel>model(m);check(rc,env.get());auto*e=GRBgetenv(m);auto ck=[&](int z){check(z,e);};
+-  ck(GRBsetcallbackfunc(m,budget_callback,nullptr));ck(GRBsetintparam(e,"Threads",1));ck(GRBsetintparam(e,"Seed",seed));
+-  ck(GRBsetdblparam(e,"MIPGap",0));ck(GRBsetdblparam(e,"MIPGapAbs",0));
+-  ck(GRBsetdblparam(e,"FeasibilityTol",1e-9));ck(GRBsetdblparam(e,"IntFeasTol",1e-9));
+-  ck(GRBsetintparam(e,"PoolSearchMode",count>1?2:0));ck(GRBsetintparam(e,"PoolSolutions",count));
+-  ck(GRBsetdblparam(e,"PoolGap",GRB_INFINITY));
+-  auto add=[&](Selection ids,Vector v,char sense,double rhs){ck(GRBaddconstr(m,ids.size(),ids.data(),v.data(),sense,rhs,nullptr));};
+-  for(const auto&g:d.groups)add(g,Vector(g.size(),1),GRB_EQUAL,1);
+-  Selection ids(n);std::iota(ids.begin(),ids.end(),0);add(ids,r.rounded,GRB_LESS_EQUAL,r.rounded_rhs);
+-  for(const auto&s:excluded)add(s,Vector(s.size(),1),GRB_LESS_EQUAL,d.m()-1);
+-  if(std::isfinite(cutoff))add(ids,d.costs,GRB_LESS_EQUAL,cutoff);
+-  Groups result;int status=0,solutions=0,rejected=0;double bound=0;bool has_bound=false;
+-  double left=std::min(seconds-(now()-begin),budget_left());
+-  if(left>.001){
+-   ck(GRBsetdblparam(e,"TimeLimit",left));ck(GRBoptimize(m));
+-   ck(GRBgetintattr(m,"Status",&status));ck(GRBgetintattr(m,"SolCount",&solutions));
+-   has_bound=GRBgetdblattr(m,"ObjBound",&bound)==0&&std::isfinite(bound);
+-   for(int k=0;k<solutions;++k){
+-    ck(GRBsetintparam(e,"SolutionNumber",k));Vector x(n);ck(GRBgetdblattrarray(m,"Xn",0,n,x.data()));Selection s;
+-    for(const auto&g:d.groups)s.push_back(*std::max_element(g.begin(),g.end(),[&](int a,int b){return x[a]<x[b];}));
+-    d.validate(s);auto p=r.proof(s);p["selection"]=s;
+-    bool clean=p["row_feasible"].get<bool>()&&!excluded.count(s)&&(!std::isfinite(cutoff)||d.cost_of(s)<=cutoff);
+-    p["kept"]=clean;log["returned_rows"].push_back(p);
+-    if(clean)result.push_back(s);else ++rejected;
+-   }
+-  }
+-  std::sort(result.begin(),result.end(),[&](const Selection&a,const Selection&b){return std::make_pair(d.cost_of(a),a)<std::make_pair(d.cost_of(b),b);});
+-  result.erase(std::unique(result.begin(),result.end()),result.end());
++  std::optional<mpq_class>cut;if(std::isfinite(cutoff))cut=mpq_class(cutoff);
++  const double left=std::max(0.,std::min(seconds-(now()-begin),budget_left()));
++  auto clean=[&](const Selection&s){auto p=r.proof(s);return p["row_feasible"].get<bool>()&&!excluded.count(s)&&(!std::isfinite(cutoff)||d.cost_of(s)<=cutoff);};
++  const auto result=exact_mckp_sz::solve(d.groups,d.costs,r.rounded,r.rounded_rhs,count,left,excluded,cut,clean,[](){return budget_left()<=0;});
++  Groups found;Json exact_costs=Json::array();
++  for(const auto&z:result.sols){d.validate(z.selection);auto p=r.proof(z.selection);p["selection"]=z.selection;p["kept"]=clean(z.selection);p["objective_exact"]=z.cost.get_str();
++   log["returned_rows"].push_back(p);if(!p["kept"].get<bool>())throw std::logic_error("SZ returned invalid row");found.push_back(z.selection);exact_costs.push_back(z.cost.get_str());}
++  std::sort(found.begin(),found.end(),[&](const Selection&a,const Selection&b){return std::make_pair(d.cost_of(a),a)<std::make_pair(d.cost_of(b),b);});
+   log["start_absolute"]=begin;log["whole_subproblem_seconds"]=now()-begin;
+-  log["solver_status"]=status;log["solutions_retained"]=solutions;log["distinct_returned"]=result.size();
+-  log["row_rejected"]=rejected;log["proven_row_infeasible"]=status==GRB_INFEASIBLE;
+-  log["optimal_status"]=status==GRB_OPTIMAL;log["objective_bound"]=has_bound?Json(bound):Json(nullptr);
+-  return result;
++  log["solver_status"]=result.timed_out?"TIME_LIMIT":result.sols.empty()?"INFEASIBLE":"OPTIMAL_TOPK";
++  log["timed_out"]=result.timed_out;log["search_exhausted"]=result.search_exhausted;log["topk_complete"]=result.search_exhausted;
++  log["nodes_visited"]=result.nodes_visited;log["LP_solves"]=result.lp_solves;log["bound_prunes"]=result.bound_prunes;log["weight_prunes"]=result.weight_prunes;log["excluded_leaves"]=result.excluded_leaves;
++  log["solutions_retained"]=result.sols.size();log["distinct_returned"]=found.size();log["row_rejected"]=0;log["exact_ordered_pool_costs"]=exact_costs;
++  log["proven_row_infeasible"]=result.search_exhausted&&found.empty();log["optimal_status"]=result.search_exhausted&&!found.empty();
++  log["root_LP_bound_exact"]=result.root_lp_bound?Json(result.root_lp_bound->get_str()):Json(nullptr);
++  log["objective_bound"]=result.root_lp_bound?Json(BudgetRO::outward(*result.root_lp_bound,false)):Json(nullptr);
++  return found;
+  }
+ };
+-BELinearSolver::BELinearSolver(const Instance&d,int seed):impl(new Impl{d,seed,{}}){}
++BELinearSolver::BELinearSolver(const Instance&d,int seed):impl(new Impl{d,seed}){}
+ BELinearSolver::~BELinearSolver()=default;
+ Groups BELinearSolver::solve(const BELinearRow&r,double t,int k,const std::set<Selection>&e,double c,Json&l){return impl->solve(r,t,k,e,c,l);}
+ }
+--- A3/be_ro_search.cpp
++++ Exact_SZ/be_ro_search.cpp
+@@ -22,7 +22,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_A3"},{"algorithm_version","B1_v2_4_A3"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-A3-dual-dynamic-budget"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_Exact_SZ_BnB"},{"algorithm_version","B1_Exact_SZ_BnB"},{"subproblem_solver","SinhaZoltners_1979_Exact_BnB"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-Exact-SZ-BnB-dual-dynamic-budget"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -218,7 +218,8 @@
+   };
+   const auto sym=run_ro_sweep_for_dispersion("sym",w,math,lam_cfg,true);
+   // Preserve primary symmetric radius metadata for the unchanged Step5 escape.
+-  for(auto it=be_ro_log["ro_sweeps"][0].begin();it!=be_ro_log["ro_sweeps"][0].end();++it){
++  const Json symmetric_snapshot=be_ro_log["ro_sweeps"][0];
++  for(auto it=symmetric_snapshot.begin();it!=symmetric_snapshot.end();++it){
+    const auto&key=it.key();if(key=="resource_probes"||key=="calibration"||key=="critical_points"||key=="omega_cap"||key=="resource_grid_count"||key=="omega_resource_lower"||key=="omega_resource_upper"||key=="resource_search_unknown"||key=="resource_positive_feasible_found"||key=="resource_note"||key=="coarse_r_star"||key=="tight_bracket_initial"||key=="tight_bracket_final"||key=="omega_resource_used"||key=="omega_star"||key=="omega_best"||key=="scan_top1_min_private_feasible_cost"||key=="box_array_feasible")be_ro_log[key]=it.value();
+   }
+   const double fwd_decision_time=now()-started;
+@@ -264,7 +265,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_A3";
++ data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_Exact_SZ_BnB";data["subproblem_solver"]="SinhaZoltners_1979_Exact_BnB";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+--- A3/main.cpp
++++ Exact_SZ/main.cpp
+@@ -100,9 +100,8 @@
+         const auto local = arg("local-phases", "none");
+         if (local != "none" && local != "pre" && local != "post" && local != "both")
+             throw std::runtime_error("Invalid local phase option");
+-        const std::string search_flow = arg("search-flow", "ellipsoid_dominance");
+-        if (search_flow != "be_ro_pure" && search_flow != "adaptive_dual_gated" && search_flow != "quality_dual_gated" && search_flow != "dual_budget_gated" && search_flow != "cvar_budget_polish" && search_flow != "entropy_cdf_calibrated" && search_flow != "cvar_budget_calibrated" && search_flow != "budget_robust" && search_flow != "block_winf_transport" && search_flow != "block_insurance" && search_flow != "block_winf_dro" && search_flow != "block_mitm" && search_flow != "frontier_mitm_zero" && search_flow != "ellipsoid_oa" && search_flow != "frontier_mitm" && search_flow != "ellipsoid_costfront" && (search_flow != "ellipsoid_dominance" && search_flow != "ellipsoid_costpriority" && search_flow != "ellipsoid_momentbound" && search_flow != "ellipsoid_corecuts"))
+-            throw std::runtime_error("Invalid search flow");
++        const std::string search_flow = arg("search-flow", "be_ro_pure");
++        if(search_flow!="be_ro_pure"||local!="none")throw std::runtime_error("Standalone exact B1 supports be_ro_pure and no local search only");
+         const double gamma = number(arg("ellipsoid-gamma", "2.4"));
+         const double slice = number(arg("ellipsoid-slice", "5"));
+         if (gamma < 0 || gamma > 100) throw std::runtime_error("ellipsoid-gamma must be 0..100");
+@@ -183,7 +182,7 @@
+         Json metadata = {{"schema", "S10_raw_constraint_portfolio_worker"}, {"elapsed", elapsed},
+             {"load_seconds",load_seconds},{"startup_until_search_seconds",search_started-started},
+             {"within_budget", elapsed <= seconds}, {"selected", raw.at("selected")},
+-            {"seed", seed}, {"budget", seconds}, {"backend", "gurobi"}, {"local_phases", local},
++            {"seed", seed}, {"budget", seconds}, {"backend", "sz_bnb"}, {"local_phases", local},
+             {"search_flow", search_flow}, {"ellipsoid_gamma", gamma}, {"ellipsoid_slice", slice},
+             {"phase_records", search.phase_records}, {"input_sha256", input_hashes}};
+         write_json(output / "S10_search.run.json", metadata);
+@@ -197,14 +196,14 @@
+             result["LSS_finalization_seconds"]=now()-lss_started;
+             result["clock_policy"]="launch_to_exit_total_wall";
+             result["total_budget_seconds"]=seconds;
+-            result["backend"] = "gurobi";
++            result["backend"] = "sz_bnb";
+             result["local_phases"] = local;
+             result["arm"] = search_flow == "frontier_mitm" ?
+                 (local == "none" ? "G_NONE" : "gurobi_" + local) : "EGS_OA_" + local;
+             if(search_flow=="adaptive_dual_gated"||search_flow=="quality_dual_gated"||search_flow=="dual_budget_gated"||search_flow=="cvar_budget_polish"||search_flow=="entropy_cdf_calibrated"||search_flow=="cvar_budget_calibrated"||search_flow=="budget_robust"||search_flow=="block_mitm"||search_flow=="frontier_mitm_zero"||search_flow=="block_insurance"||search_flow=="block_winf_dro"||search_flow=="block_winf_transport")result["arm"]=search_flow;
+             if(search_flow=="be_ro_pure"){
+                 result["arm"]="BE_RO_PURE";
+-                for(const char*n:{"algorithm_version","dispersion_mode","theta_sum","ro_sweeps","forward_dispersion","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
++                for(const char*n:{"algorithm_version","subproblem_solver","dispersion_mode","theta_sum","ro_sweeps","forward_dispersion","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
+             }
+             result["search_flow"] = search_flow;
+             result["ellipsoid_gamma"] = gamma;
+--- A3/search.hpp
++++ Exact_SZ/search.hpp
+@@ -1,165 +1,35 @@
+ #pragma once
+ #include "evaluation.hpp"
+-#include "mip.hpp"
+-#include "winf_product.hpp"
++#include "polish_fft.hpp"
+ #include "transport_cuts.hpp"
+-#include "budget_ro.hpp"
+-#include "calibrated_budget.hpp"
+-#include "pool_model.hpp"
+-#include "entropic_model.hpp"
+-#include "r06_budget_model.hpp"
+-#include "polish_fft.hpp"
+-#include <map>
+-#include <complex>
++#include <memory>
+ #include <optional>
+ #include <set>
+-
+ namespace s10 {
+ struct Options {
+-    double capacity;
+-    std::string capacity_text;
+-    std::uint32_t seed;
+-    double seconds;
+-    std::string local_phases;
+-    fs::path output;
+-    std::string search_flow = "ellipsoid_dominance";
+-    double ellipsoid_gamma = 2.4;
+-    double ellipsoid_slice = 5.;
++ double capacity;std::string capacity_text;std::uint32_t seed;double seconds;
++ std::string local_phases;fs::path output;std::string search_flow="be_ro_pure";
++ double ellipsoid_gamma=2.4,ellipsoid_slice=5.;
+ };
+-
+ class Search {
+ public:
+-    Search(const Instance& instance, Options options, double started);
+-    Json run();
+-    Json phase_records = Json::array();
+-    const Groups& quick_checks() const { return checks; }
+-    const std::vector<std::uint16_t>& screen_indices() const { return indices; }
++ Search(const Instance&,Options,double);Json run();Json phase_records=Json::array();
++ const Groups&quick_checks()const{return checks;}
++ const std::vector<std::uint16_t>&screen_indices()const{return indices;}
+ private:
+-    struct Candidate {
+-        Selection selection;
+-        double cost;
+-        Certificate certificate;
+-        std::string source;
+-        double found_seconds;
+-        Json json() const;
+-    };
+-    struct HalfState {
+-        double cost;
+-        float p0, p1;
+-        std::vector<float> pdf;
+-        Selection selection;
+-    };
+-
+-    const Instance& instance;
+-    Options options;
+-    double started, deadline;
+-    ExactOracle oracle;
+-    std::unique_ptr<WinfProduct> dro;
+-    std::unique_ptr<TransportCuts> transport;
+-    std::unique_ptr<BudgetRO> budget_ro;
+-    std::shared_ptr<CalibratedBudget> calibrated;
+-    std::unique_ptr<PoolModel> calibration_solver;
+-    std::unique_ptr<EntropicModel> entropic;
+-    std::unique_ptr<PoolModel> entropic_solver;
+-    ExactOracle& search_oracle() {return dro?*dro->oracle:oracle;}
+-    const Instance& search_data()const{return dro?dro->shifted:instance;}
+-    BinaryModel model;
+-    Groups checks;
+-    std::vector<std::uint16_t> indices;
+-    std::map<Selection, Candidate> pool;
+-    std::map<Selection, double> decisions, guide_cache;
+-    std::set<Selection> frontier_candidates;
+-    std::optional<Candidate> best;
+-    std::vector<Vector> guide_hist;
+-    std::vector<std::vector<std::complex<double>>> guide_fft;
+-    Vector guide_weight;
+-    Json events = Json::array(), matches = Json::array(), locals = Json::array();
+-    Json ellipsoid_history = Json::array();
+-    std::map<Selection,Certificate> infeasible_proofs;
+-    Json dominance_cuts = Json::array();
+-    bool recomputed = false;
+-    int models = 0;
+-    double model_seconds = 0, last_save = 0;
+-
+-    double remaining() const { return deadline - now(); }
+-    Groups binary(const Vector& objective, const std::vector<LinearRow>& rows, double seconds, int count);
+-    Groups mip(const Vector& weights, double rhs, std::optional<double> vcap,
+-               int trust, const Selection& center, double seconds, int count);
+-    Selection minimum(const Vector& objective) const;
+-    Groups cost_order(const std::set<Selection>& selections) const;
+-    double accept(const Selection& selection, std::string source, const Certificate& certificate);
+-    double native_check(const Selection& selection, const std::string& source);
+-    std::pair<double, double> float_bounds(const Selection& selection, int bins);
+-    void init_frontier();
+-    void budget_initialization();
+-    void budget_search();
+-    void budget_proposal(const Selection&, const mpq_class&, const mpq_class&, const std::string&);
+-    void calibrated_initialization();
+-    void calibrated_search();
+-    std::string calibrated_assess(const Selection&,const mpq_class&,const mpq_class&,const std::string&);
+-    std::size_t calibrated_register(const Selection&,const mpq_class&,const mpq_class&,const std::string&);
+-    Groups calibrated_query(const mpq_class&,bool);
+-    void entropic_initialization();
+-    void entropic_search();
+-    std::size_t entropic_register(const Selection&,int,const mpq_class&,const std::string&);
+-    std::string entropic_assess(const Selection&,int,const mpq_class&,const std::string&);
+-    Groups entropic_query(int,const mpq_class&,bool);
+-    void block_search();
+-    void insurance_search();
+-    Json block_history = Json::array();
+-    void ellipsoid_search();
+-    void costfront_search();
+-    void dominance_search();
+-    Json run_impl();
+-    Json be_ro_run();
+-    Json be_ro_final_shortlist();
+-    void be_ro_save_fields(Json&);
+-    Json be_ro_log=Json::object();
+-    Json r07_run();
+-    Groups r07_budget_query(const mpq_class&,bool);
+-    void r07_budget_search();
+-    double r07_native(const Selection&,const std::string&,const std::string&);
+-    void r07_entropic();
+-    void r07_polish();
+-    void r07_save_fields(Json&);
+-    double r07_gate()const{return .99-r07_epsilon;}
+-    std::unique_ptr<PolishFFT> r07_fft;
+-    double r07_epsilon=.0015;
+-    std::vector<double> r07_completed_times;
+-    std::set<Selection> r07_attempted,r07_local_seen;
+-    Json r07=Json::object(),r07_calls=Json::array(),r07_private=Json::array(),r07_mips=Json::array(),r07_launches=Json::array();
+-    Json r06_run();
+-    Groups r06_budget_query(const mpq_class&,bool);
+-    void r06_budget_search();
+-    double r06_native(const Selection&,const std::string&,const std::string&);
+-    void r06_entropic();
+-    void r06_polish();
+-    void r06_save_fields(Json&);
+-    Json r06=Json::object(),r06_calls=Json::array(),r06_private=Json::array(),r06_mips=Json::array();
+-    Json r05_run();
+-    Groups r05_budget_query(const mpq_class&,bool);
+-    void r05_budget_search();
+-    double r05_native(const Selection&,const std::string&,const std::string&);
+-    void r05_entropic();
+-    void r05_polish();
+-    void r05_save_fields(Json&);
+-    Json r05=Json::object(),r05_calls=Json::array(),r05_private=Json::array(),r05_mips=Json::array();
+-    Json r04_run();
+-    void r04_polish();
+-    void r04_snapshot_parent();
+-    void r04_save_fields(Json&);
+-    Json r04 = Json::object(), polish_history=Json::array(),polish_proposals=Json::array(),polish_mips=Json::array();
+-    std::map<Selection,std::size_t> polish_index;
+-    void local_search(double seconds);
+-    void matching(double delta, const Selection& left, const Selection& right);
+-    std::vector<HalfState> build_half(const Selection& groups, const Selection& other,
+-                                    const std::vector<std::vector<float>>& hist);
+-    std::vector<HalfState> prune(std::vector<HalfState> states) const;
+-    std::vector<Vector> histograms(int bins, double delta) const;
+-    std::pair<double, Vector> gradients(const Selection& selection);
+-    double guide_probability(const Selection& selection);
+-    Json shortlist() const;
+-    Json save(const std::string& status);
+-    void final_check();
++ struct Candidate{Selection selection;double cost;Certificate certificate;std::string source;double found_seconds;Json json()const;};
++ const Instance&instance;Options options;double started,deadline;ExactOracle oracle;
++ // Always null: preserve inherited native_check exactly, never run transport.
++ std::unique_ptr<TransportCuts>transport;
++ ExactOracle&search_oracle(){return oracle;}
++ Groups checks;std::vector<std::uint16_t>indices;
++ std::map<Selection,Candidate>pool;std::map<Selection,double>decisions,guide_cache;
++ std::map<Selection,Certificate>infeasible_proofs;std::optional<Candidate>best;
++ Json events=Json::array(),matches=Json::array(),locals=Json::array(),block_history=Json::array(),ellipsoid_history=Json::array(),dominance_cuts=Json::array();
++ bool recomputed=false;int models=0;double model_seconds=0,last_save=0;Json be_ro_log=Json::object();
++ double remaining()const{return deadline-now();}Groups cost_order(const std::set<Selection>&)const;
++ double accept(const Selection&,std::string,const Certificate&);double native_check(const Selection&,const std::string&);
++ std::pair<double,double>float_bounds(const Selection&,int);Json shortlist()const;Json save(const std::string&);Json run_impl();
++ Json be_ro_run();Json be_ro_final_shortlist();void be_ro_save_fields(Json&);
+ };
+-} // namespace s10
++}
+--- A3/b1_standalone_core.cpp
++++ Exact_SZ/b1_standalone_core.cpp
+@@ -0,0 +1,236 @@
++#include "be_ro_time_budget.hpp"
++#include "search.hpp"
++#include "fft.hpp"
++#include "third_party/picosha2.h"
++#include <array>
++#include <numeric>
++#include <tuple>
++namespace s10 {
++namespace {
++constexpr double inf = std::numeric_limits<double>::infinity();
++constexpr int guide_bins = 16384;
++
++template <class T> std::vector<T> impulse(int bins) {
++    std::vector<T> h(bins);
++    h[0] = 1;
++    return h;
++}
++template <class T> std::vector<T> reverse_cdf(const std::vector<T>& pdf) {
++    std::vector<T> result(pdf.size());
++    std::partial_sum(pdf.begin(), pdf.end(), result.rbegin());
++    return result;
++}
++Vector negated(Vector values) {
++    for (double& v : values) v = -v;
++    return values;
++}
++Vector weights(int bins) {
++    Vector result(bins);
++    for (int i = 0; i < bins; ++i) result[i] = std::exp(-16. * i / bins);
++    return result;
++}
++Freq<double> weighted_transform(Vector histogram, const Vector& weight) {
++    for (std::size_t i = 0; i < weight.size(); ++i) histogram[i] *= weight[i];
++    return forward(histogram);
++}
++double unweighted_sum(const Freq<double>& freq, const Vector& weight) {
++    auto pdf = inverse(freq, false);
++    for (std::size_t i = 0; i < pdf.size(); ++i) pdf[i] /= weight[i];
++    return sum(pdf);
++}
++template <class T>
++T dot(const std::vector<T>& a, const std::vector<T>& b) {
++    return std::inner_product(a.begin(), a.end(), b.begin(), T(0));
++}
++
++std::string hash_text(const picosha2::hash256_one_by_one& hash) {
++    std::vector<unsigned char> digest(32);
++    hash.get_hash_bytes(digest.begin(), digest.end());
++    return picosha2::bytes_to_hex_string(digest.begin(), digest.end());
++}
++std::string join(const Selection& values) {
++    std::string result;
++    for (int v : values) {
++        if (!result.empty()) result += ',';
++        result += std::to_string(v);
++    }
++    return result;
++}
++} // namespace
++
++Search::Search(const Instance&instance,Options options,double started)
++ :instance(instance),options(std::move(options)),started(started),deadline(started+B1FinalBudget::search_end(this->options.seconds)),
++  oracle(instance,this->options.capacity_text),checks(native_checks(instance.sample_count,instance.m())){
++ if(this->options.search_flow!="be_ro_pure")throw std::logic_error("Standalone B1 flow only");
++ ccmckp::Pcg64 rng(this->options.seed);indices=rng.integers16(static_cast<std::uint16_t>(instance.sample_count),std::size_t(instance.m())*60000);
++}
++Json Search::Candidate::json() const {
++    return {{"selection", selection}, {"cost", cost}, {"certificate", certificate.json(selection)},
++            {"source", source}, {"found_seconds", found_seconds}};
++}
++
++Groups Search::cost_order(const std::set<Selection>& selections) const {
++    std::vector<std::pair<double, Selection>> keyed;
++    for (const auto& s : selections) keyed.emplace_back(instance.cost_of(s), s);
++    std::sort(keyed.begin(), keyed.end());
++    Groups result;
++    for (auto& entry : keyed) result.push_back(std::move(entry.second));
++    return result;
++}
++
++double Search::accept(const Selection& s, std::string source, const Certificate& c) {
++    if (!c.accepted()) throw std::logic_error("Raw .99 certificate required");
++    Candidate record{s, instance.cost_of(s), c, std::move(source), now() - started};
++    const double p = c.probability();
++    pool.insert_or_assign(s, record);
++    decisions[s] = p;
++    if (!best || record.cost < best->cost - 1e-8) {
++        best = record;
++        events.push_back({{"event", "raw_certified_incumbent"}, {"cost", record.cost},
++                          {"elapsed", record.found_seconds}, {"source", record.source}});
++        if (now() - last_save > 10) save("running");
++    }
++    return p;
++}
++
++std::pair<double, double> Search::float_bounds(const Selection& selection, int bins) {
++    const auto weight = weights(bins);
++    double bounds[2] = {};
++    for (int i = 0; i < 2; ++i) {
++        Freq<double> freq(bins + 1, 1);
++        for (int j : selection) {
++            const auto& indices = search_oracle().quantized(j, bins, i == 0);
++            Vector h(bins);
++            for (int k : indices) if (k < bins) h[k] += 1;
++            for (double& v : h) v /= indices.size();
++            multiply(freq, weighted_transform(std::move(h), weight));
++        }
++        bounds[i] = unweighted_sum(freq, weight);
++    }
++    return {bounds[0], bounds[1]};
++}
++
++double Search::native_check(const Selection& s, const std::string& source) {
++    instance.validate(s);
++    if (auto it = pool.find(s); it != pool.end()) return it->second.certificate.probability();
++    if (remaining() < 5) return 0;
++    if (auto it = decisions.find(s); it != decisions.end()) return it->second;
++    if(transport&&transport->excludes(s,source))return decisions[s]=0; // exclusion sentinel, never a probability estimate
++    for (int bins : {1024, 4096, 16384, 65536, 262144, 1048576}) {
++        if (remaining() < 5 || (bins >= 262144 && remaining() < 45)) break;
++        const auto [lo, hi] = float_bounds(s, bins);
++        if (hi < .99 - 1e-7 || lo >= .99 + 1e-8 || bins >= 262144) {
++            const auto c = search_oracle().certify(s, bins);
++            if (c.infeasible()) {
++                infeasible_proofs.insert_or_assign(s,c);
++                if(transport)transport->add_native(s,c);
++                return decisions[s] = c.probability();
++            }
++            if (c.accepted() && (lo >= .99 + 1e-8 || bins >= 262144)) return accept(s, source, c);
++        }
++    }
++    return decisions[s] = 0;
++}
++
++Json Search::shortlist() const {
++    std::vector<const Candidate*> ordered;
++    for (const auto& entry : pool) ordered.push_back(&entry.second);
++    std::sort(ordered.begin(), ordered.end(), [](const auto* a, const auto* b) {
++        return std::tie(a->cost, a->selection) < std::tie(b->cost, b->selection);
++    });
++    Json result = Json::array();
++    if (ordered.empty()) return result;
++    const auto score = [&](const Candidate* c) {
++        const auto it = guide_cache.find(c->selection);
++        return it != guide_cache.end() ? it->second : c->certificate.probability();
++    };
++    std::set<const Candidate*> keep;
++    for (std::size_t i = 0; i < std::min<std::size_t>(32, ordered.size()); ++i) keep.insert(ordered[i]);
++    const auto cover = [&](double start, double stop, double step) {
++        const int n = static_cast<int>(std::ceil((stop - start) / step));
++        const double increment = (start + step) - start;
++        for (int i = 0; i < n; ++i) {
++            const double level = start + i * increment;
++            const auto it = std::find_if(ordered.begin(), ordered.end(), [&](const auto* c) { return score(c) >= level; });
++            if (it != ordered.end()) keep.insert(*it);
++        }
++    };
++    cover(.80, .975, .005);
++    cover(.975, 1., .00025);
++    const auto spacing = std::min<std::size_t>(24, ordered.size());
++    if (spacing == 1) keep.insert(ordered[0]);
++    else {
++        for (std::size_t i = 0; i + 1 < spacing; ++i)
++            keep.insert(ordered[std::size_t(i * (double(ordered.size() - 1) / (spacing - 1)))]);
++        keep.insert(ordered.back());
++    }
++    auto high = ordered;
++    std::stable_sort(high.begin(), high.end(), [&](const auto* a, const auto* b) {
++        return std::make_pair(-score(a), a->cost) < std::make_pair(-score(b), b->cost);
++    });
++    for (std::size_t i = 0; i < std::min<std::size_t>(8, high.size()); ++i) keep.insert(high[i]);
++    for (const auto* c : ordered) {
++        if (!keep.count(c)) continue;
++        auto record = c->json();
++        record["ordering_score"] = score(c);
++        result.push_back(std::move(record));
++    }
++    return result;
++}
++
++Json Search::save(const std::string& status) {
++    last_save = now();
++    picosha2::hash256_one_by_one digest;
++    for (const auto& [s, r] : pool) {
++        const auto encoded = Json::array({s, r.cost, r.certificate.lower.get_str(), r.certificate.denominator.get_str()}).dump();
++        digest.process(encoded.begin(), encoded.end());
++    }
++    digest.finish();
++    Json proofs=Json::array();
++    for(const auto& entry:infeasible_proofs) proofs.push_back(entry.second.json(entry.first));
++    Json selected;
++    if (best) {
++        selected = best->json();
++        selected["probability"] = best->certificate.probability();
++        selected["probability_evaluator"] = selected["certificate"]["method"];
++        if (recomputed) selected["final_exact_recomputed"] = true;
++    }
++    Json data = {{"schema", "CCMCKP_S10_raw_constraint_portfolio"}, {"status", status}, {"seed", options.seed},
++        {"instance", instance.name}, {"capacity", options.capacity}, {"selected", selected},
++        {"candidate_shortlist", status == "completed" ? (options.search_flow=="be_ro_pure"?be_ro_final_shortlist():shortlist()) : Json::array()},
++        {"raw_certified_pool_count", pool.size()}, {"raw_pool_sha256", hash_text(digest)},
++        {"events", events}, {"models", models}, {"model_seconds", model_seconds}, {"match_history", matches},
++        {"block_history",block_history},{"local_history", locals}, {"ellipsoid_history", ellipsoid_history},
++        {"native_infeasible_proofs",proofs},{"dominance_cuts",dominance_cuts},
++        {"search_flow", options.search_flow}, {"exhaustive", nullptr}, {"ordering_metadata", Json::array()},
++        {"auxiliary_grid", nullptr}, {"certificate_calls", oracle.calls}, {"certificate_seconds", oracle.seconds},
++        {"runtime_before_save", now() - started},
++        {"config", {{"nominal_CL", .99}, {"raw_threshold", ".99"}, {"all_original_samples", true},
++            {"tail_hard_gate", false}, {"tail_changes_to_input", false}, {"tail_use", "removed_entirely"},
++            {"real_probability_reporting", false}, {"sampling_population", "all_L_samples"},
++            {"no_dist_metadata_in_optimizer", true}, {"no_cross_run_solutions", true},
++            {"search_budget", options.seconds}, {"validation_outside_search_clock", false}, {"LSS_reserve_seconds", std::min(170.,options.seconds*.3)}, {"deadline_clock", "launch_to_exit_total_wall"},
++            {"ellipsoid_is_final_constraint", false}, {"ellipsoid_gamma", options.ellipsoid_gamma},
++            {"ellipsoid_slice", options.ellipsoid_slice},
++            {"ellipsoid_variance_definition", "unchanged_instance_variance_ddof0"},
++            {"ellipsoid_radius_is_probability_guarantee", false}}}};
++    data["certificate_scope"]="nominal_empirical_product_probability";
++    data["DRO_model"]=nullptr;data["DRO_transport_statistics"]=nullptr;data["DRO_transport_prunes"]=Json::array();
++    data["budget_RO_model"]=nullptr;data["budget_RO_proposals"]=Json::array();data["budget_RO_subproblems"]=Json::array();data["budget_RO_statistics"]=nullptr;
++    data["adaptive_RO_model"]=nullptr;data["adaptive_RO_proposals"]=Json::array();data["adaptive_RO_queries"]=Json::array();data["adaptive_RO_cost_cuts"]=Json::array();data["adaptive_RO_incumbents"]=Json::array();data["adaptive_RO_statistics"]=nullptr;
++    data["entropic_model"]=nullptr;data["entropic_proposals"]=Json::array();data["entropic_queries"]=Json::array();data["entropic_cost_cuts"]=Json::array();data["entropic_incumbents"]=Json::array();data["entropic_statistics"]=nullptr;
++    data["search_certificate_calls"]=oracle.calls;data["search_certificate_seconds"]=oracle.seconds;
++    be_ro_save_fields(data);write_json(options.output,data);return data;
++}
++Json Search::run() {
++    try { return run_impl(); }
++    catch (const BudgetExpired&) {
++        events.push_back({{"event","search_phase_deadline"},{"elapsed",now()-started},
++            {"partial_evaluation_is_not_a_probability",true}});
++        return save("completed");
++    }
++}
++
++
++Json Search::run_impl(){return be_ro_run();}
++}
+--- A3/exact_mckp_sz_bnb.hpp
++++ Exact_SZ/exact_mckp_sz_bnb.hpp
+@@ -0,0 +1,147 @@
++#pragma once
++// Sinha--Zoltners-style group-hull LP bound and disjoint group branching.
++// Exact for the represented binary64 coefficients, without integer scaling.
++// GMP is the unchanged arithmetic dependency of the inherited208-bit witness.
++#include <gmpxx.h>
++#include <algorithm>
++#include <chrono>
++#include <cmath>
++#include <functional>
++#include <optional>
++#include <queue>
++#include <set>
++#include <stdexcept>
++#include <vector>
++
++namespace exact_mckp_sz {
++using Q=mpq_class;using Selection=std::vector<int>;
++struct Item{int id;Q w,c;};
++struct Solution{Q cost;Selection selection;};
++inline bool better(const Solution&a,const Solution&b){return a.cost==b.cost?a.selection<b.selection:a.cost<b.cost;}
++struct WorstFirst{bool operator()(const Solution&a,const Solution&b)const{return better(a,b);}};
++struct Result{
++ std::vector<Solution>sols;bool timed_out=false,search_exhausted=false;
++ long long nodes_visited=0,lp_solves=0,bound_prunes=0,weight_prunes=0,excluded_leaves=0;
++ std::optional<Q>root_lp_bound;double elapsed_sec=0;
++};
++struct Timeout{};
++struct LP{bool feasible=false,integer=true;Q lb=0,beta=0;int fractional_group=-1;Selection light;};
++
++inline std::vector<Item> lower_hull(std::vector<Item>raw){
++ std::sort(raw.begin(),raw.end(),[](const Item&a,const Item&b){if(a.w!=b.w)return a.w<b.w;if(a.c!=b.c)return a.c<b.c;return a.id<b.id;});
++ std::vector<Item>pareto,hull;
++ for(const auto&i:raw){
++  if(pareto.empty()||(i.w>pareto.back().w&&i.c<pareto.back().c))pareto.push_back(i);
++ }
++ for(const auto&i:pareto){
++  while(hull.size()>1){const auto&a=hull[hull.size()-2];const auto&b=hull.back();
++   Q left=(b.c-a.c)*(i.w-b.w),right=(i.c-b.c)*(b.w-a.w);
++   if(left<right)break;hull.pop_back();
++  }
++  hull.push_back(i);
++ }
++ return hull;
++}
++
++class Engine{
++ using Clock=std::chrono::steady_clock;
++ Clock::time_point begin,deadline;std::function<bool()>cancel;
++ struct Edge{int g,to;Q dw,gain,ratio;};
++ std::vector<std::vector<Item>>groups,hulls;std::vector<Q>minw;std::vector<Edge>edges;
++ Selection fixed;std::set<Selection>excluded,seen;
++ std::optional<Q>external_cut;
++ std::function<bool(const Selection&)>leaf_filter;
++ std::priority_queue<Solution,std::vector<Solution>,WorstFirst>heap;
++ Result out;int K,G;
++ void check(){if(Clock::now()>=deadline||(cancel&&cancel()))throw Timeout{};}
++ Selection lexical_min()const{Selection s=fixed;for(int g=0;g<G;++g)if(s[g]<0){int j=groups[g][0].id;for(const auto&i:groups[g])j=std::min(j,i.id);s[g]=j;}return s;}
++ bool prune(const Q&lb){
++  if(external_cut&&lb>*external_cut)return true;
++  if(static_cast<int>(heap.size())<K)return false;
++  const auto&worst=heap.top();return lb>worst.cost||(lb==worst.cost&&lexical_min()>=worst.selection);
++ }
++ void record(const Selection&s){
++  check();if(excluded.count(s)){++out.excluded_leaves;return;}if(seen.count(s))return;
++  Q w=0,c=0;for(int g=0;g<G;++g){const auto it=std::find_if(groups[g].begin(),groups[g].end(),[&](const Item&i){return i.id==s[g];});
++   if(it==groups[g].end())throw std::logic_error("Invalid SZ selection");w+=it->w;c+=it->c;}
++  if(w>rhs||(external_cut&&c>*external_cut)||(leaf_filter&&!leaf_filter(s)))return;
++  Solution z{c,s};if(static_cast<int>(heap.size())==K&&!better(z,heap.top()))return;
++  seen.insert(s);heap.push(z);if(static_cast<int>(heap.size())>K)heap.pop();
++ }
++ void prepare_hulls(){
++  // Only entire groups become fixed during branching. The remaining domains
++  // never change, so their hulls and slope order are invariant across nodes.
++  hulls.resize(G);
++  for(int g=0;g<G;++g){check();hulls[g]=lower_hull(groups[g]);const auto&h=hulls[g];
++   for(std::size_t k=1;k<h.size();++k){Q dw=h[k].w-h[k-1].w,gain=h[k-1].c-h[k].c;edges.push_back({g,h[k].id,dw,gain,Q(gain/dw)});}}
++  std::sort(edges.begin(),edges.end(),[](const Edge&a,const Edge&b){if(a.ratio!=b.ratio)return a.ratio>b.ratio;return a.g==b.g?a.to<b.to:a.g<b.g;});
++ }
++ LP relaxation(const Q&fw,const Q&fc){
++  check();++out.lp_solves;LP lp;lp.light=fixed;Q totalw=fw,totalc=fc;
++  for(int g=0;g<G;++g){check();if(fixed[g]>=0)continue;
++   const auto&h=hulls[g];if(h.empty())return lp;
++   totalw+=h[0].w;totalc+=h[0].c;lp.light[g]=h[0].id;
++  }
++  if(totalw>rhs)return lp;
++  Q rem=rhs-totalw;lp.feasible=true;
++  for(const auto&e:edges){check();if(fixed[e.g]>=0)continue;
++   if(rem==0){lp.beta=e.ratio;break;}
++   if(e.dw<=rem){rem-=e.dw;totalc-=e.gain;lp.light[e.g]=e.to;}
++   else{totalc-=rem*e.ratio;lp.beta=e.ratio;lp.integer=false;lp.fractional_group=e.g;break;}
++  }
++  lp.lb=totalc;lp.lb.canonicalize();return lp;
++ }
++ void dfs(int count,const Q&fw,const Q&fc){
++  check();++out.nodes_visited;
++  if(count==G){if(!out.root_lp_bound&&out.nodes_visited==1)out.root_lp_bound=fc;record(fixed);return;}
++  LP lp=relaxation(fw,fc);if(!lp.feasible){++out.weight_prunes;return;}
++  if(out.nodes_visited==1)out.root_lp_bound=lp.lb;
++  if(prune(lp.lb)){++out.bound_prunes;return;}
++  // The LP's lighter endpoint vector is feasible even if one group is fractional.
++  // It is constructed within THIS query and is never an external warm start.
++  record(lp.light);
++  if(prune(lp.lb)){++out.bound_prunes;return;}
++  int branch=lp.fractional_group;std::optional<Q>best_gap;
++  if(branch<0)for(int g=0;g<G;++g){check();if(fixed[g]>=0)continue;
++   std::vector<Q>v;for(const auto&i:groups[g])v.push_back(Q(i.c+lp.beta*i.w));std::sort(v.begin(),v.end());
++   if(v.size()<2)continue;Q gap=v[1]-v[0];if(!best_gap||gap<*best_gap){best_gap=gap;branch=g;}}
++  if(branch<0)throw std::logic_error("SZ missing unfixed branch");
++  auto choices=groups[branch];std::sort(choices.begin(),choices.end(),[&](const Item&a,const Item&b){Q l=a.c+lp.beta*a.w,r=b.c+lp.beta*b.w;if(l!=r)return l<r;if(a.c!=b.c)return a.c<b.c;return a.id<b.id;});
++  Q other=0;for(int g=0;g<G;++g)if(g!=branch&&fixed[g]<0)other+=minw[g];
++  for(const auto&i:choices){check();if(fw+i.w+other>rhs){++out.weight_prunes;continue;}
++   fixed[branch]=i.id;dfs(count+1,Q(fw+i.w),Q(fc+i.c));fixed[branch]=-1;
++  }
++ }
++ Q rhs;
++public:
++ Engine(const std::vector<Selection>&partition,const std::vector<double>&cost,const std::vector<double>&weight,double limit,int k,double seconds,
++        const std::set<Selection>&forbidden={},std::optional<Q>cost_cut={},std::function<bool(const Selection&)>filter={},std::function<bool()>cancelled={})
++  :begin(Clock::now()),cancel(std::move(cancelled)),fixed(partition.size(),-1),excluded(forbidden),external_cut(cost_cut),leaf_filter(std::move(filter)),K(std::max(1,k)),G(partition.size()),rhs(limit){
++  if(!std::isfinite(limit)||!std::isfinite(seconds)||cost.size()!=weight.size()||partition.empty())throw std::logic_error("Invalid SZ input");
++  deadline=begin+std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(std::max(0.,seconds)));
++  std::set<int>ids;try{
++   groups.resize(G);minw.resize(G);Q sum=0;
++   for(int g=0;g<G;++g){check();if(partition[g].empty())throw std::logic_error("Empty SZ group");bool first=true;
++    for(int j:partition[g]){if(j<0||static_cast<std::size_t>(j)>=cost.size()||!ids.insert(j).second||!std::isfinite(cost[j])||!std::isfinite(weight[j]))throw std::logic_error("Invalid SZ item");
++     Item i{j,Q(weight[j]),Q(cost[j])};groups[g].push_back(i);if(first||i.w<minw[g]){minw[g]=i.w;first=false;}}
++    sum+=minw[g];
++   }
++   if(sum<=rhs){
++    int count=0;Q fw=0,fc=0;
++    for(int g=0;g<G;++g){check();auto&v=groups[g];v.erase(std::remove_if(v.begin(),v.end(),[&](const Item&i){return i.w+sum-minw[g]>rhs;}),v.end());
++     // Dominated items stay in the branch domain, including K=1/excluded cases.
++     if(v.empty())throw std::logic_error("Unsafe SZ filter");if(v.size()==1){fixed[g]=v[0].id;fw+=v[0].w;fc+=v[0].c;++count;}}
++    prepare_hulls();dfs(count,fw,fc);
++   }else ++out.weight_prunes;
++   out.search_exhausted=true;
++  }catch(const Timeout&){out.timed_out=true;}
++  while(!heap.empty()){out.sols.push_back(heap.top());heap.pop();}std::sort(out.sols.begin(),out.sols.end(),better);
++  out.elapsed_sec=std::chrono::duration<double>(Clock::now()-begin).count();
++ }
++ Result result()const{return out;}
++};
++inline Result solve(const std::vector<Selection>&groups,const std::vector<double>&cost,const std::vector<double>&weight,double rhs,int k,double seconds,
++                    const std::set<Selection>&excluded={},std::optional<Q>cut={},std::function<bool(const Selection&)>filter={},std::function<bool()>cancel={}){
++ return Engine(groups,cost,weight,rhs,k,seconds,excluded,cut,std::move(filter),std::move(cancel)).result();
++}
++}
