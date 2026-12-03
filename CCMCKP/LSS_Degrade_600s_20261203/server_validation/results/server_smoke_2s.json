@@ -1,0 +1,85 @@
+{
+  "algorithm": "CP + LSS + Degrade",
+  "fss": false,
+  "sfe": false,
+  "instance": "LAB_3_5_30_",
+  "tmax": 14,
+  "confidence": 0.99,
+  "time_limit_s": 2.0,
+  "seed": 832273,
+  "lambda_weight": 5,
+  "mc_samples": 1000000,
+  "evaluator": "advanced_exact",
+  "iterations": 65,
+  "evaluations": 379,
+  "best": {
+    "cost": 10.778718192832196,
+    "estimated_confidence": 0.9995185185185185,
+    "solution": [
+      9,
+      10,
+      5
+    ],
+    "found_at_s": 0.09422596008516848
+  },
+  "history": [
+    {
+      "cost": 10.898200780807898,
+      "estimated_confidence": 0.9999259259259259,
+      "solution": [
+        3,
+        4,
+        5
+      ],
+      "found_at_s": 0.010602522175759077
+    },
+    {
+      "cost": 10.817072960053569,
+      "estimated_confidence": 0.9975925925925926,
+      "solution": [
+        6,
+        4,
+        5
+      ],
+      "found_at_s": 0.014518548035994172
+    },
+    {
+      "cost": 10.778718192832196,
+      "estimated_confidence": 0.9995185185185185,
+      "solution": [
+        9,
+        10,
+        5
+      ],
+      "found_at_s": 0.09422596008516848
+    }
+  ],
+  "status": "time_limit",
+  "timing_scope": "data loading, quick-check setup, CP, LSS and Degrade; excludes imports and result serialization",
+  "timer_backend": "SIGALRM",
+  "elapsed_s": 2.0000695569906384,
+  "feasible_found": true,
+  "versions": {
+    "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+    "numpy": "1.24.4"
+  },
+  "input_sha256": {
+    "0_sample.txt": "c73b6b12680fdba1651ce4b0b3f7d27e1334d2002ffad00e21d2cbdd98fb9e85",
+    "10_sample.txt": "28daa165af5a5662278075478439d15f7182f25e0b03249ce998aeb7de7919f3",
+    "11_sample.txt": "b437fd771b568329b658130dd9128a7a061c87ae5d88bbe17a26eb86d68809c0",
+    "12_sample.txt": "66a6d9f6f3b77a3fba5b3247c97aed53f6e1373e5d741f89e111944da22df6c2",
+    "13_sample.txt": "5b26b27ec9fbdad889db8591841c58c2dfbce4ab00ee6e2e3888a8cbecbbe155",
+    "14_sample.txt": "45f7ecc492591a7a4b506b47b5bdb6999bd60b0a28862460d5882b29f4e114ca",
+    "1_sample.txt": "3674ff949cc68194ec9f8a91bf1871f699eb0a8290636b6ce2d5a9676fc32bc5",
+    "2_sample.txt": "ca107f7bad8a72dc43d4220cfb6271b5195e50c557bdd726fab752d30e8ebc93",
+    "3_sample.txt": "ac644eedbdeb358ee215ad321b921bb13582f8889d9e01b4861efd85ec755869",
+    "4_sample.txt": "4126f90189d001cbe70f48eb0fd643ba485db39359a983e3450fa16d74ce6e33",
+    "5_sample.txt": "ccb553638353f30197f10a77b1f8fdf275ac5312daeb8e7346a614807f641db4",
+    "6_sample.txt": "40256f49983852429ecf90289a92f83e08799f141885dc0c293b4aa6715d6e60",
+    "7_sample.txt": "65ca11bce6b221f0c5c27f560386d7e577b6f47c093d05e9684839f83dc45b8e",
+    "8_sample.txt": "325a18bf37b163df0769cb661100081570e92a16cb6a39b857e094c411eece88",
+    "9_sample.txt": "c92b4b0889540395d5b0dcb90a02caf3362d53c1cf3890790d054eedf64d0b0b",
+    "cost.txt": "ef281d1ca00383971718b204a494e98f593a0bb0d6706bebad8fc281264e11fb",
+    "node_to_factor.pkl": "8f1742589fa300d3c44212b62a04c5b019aaf3c1acc0f5ea8b9ddc5218c146b3"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": {
+    "exit_code_zero": true,
+    "completed": true,
+    "time_limit_status": true,
+    "configured_600_seconds": true,
+    "linux_alarm": true,
+    "elapsed_within_tolerance": true,
+    "wall_within_tolerance": true,
+    "positive_iterations": true,
+    "positive_evaluations": true,
+    "feasible_found": true,
+    "group_membership_valid": true,
+    "cost_matches": true,
+    "empirically_feasible": true,
+    "matches_empirical_global_optimum": true,
+    "source_unchanged": true,
+    "inputs_unchanged": true,
+    "history_in_budget": true
+  },
+  "host": "xzg-Super-Server",
+  "audit_at": "2026-12-03T11:27:39.749790+00:00",
+  "configured_s": 600,
+  "actual_search_s": 600.0003795570228,
+  "actual_process_wall_s": 600.1326665910892,
+  "iterations": 21755,
+  "evaluations": 121644,
+  "best": {
+    "cost": 10.778718192832196,
+    "estimated_confidence": 0.9995185185185185,
+    "solution": [
+      9,
+      10,
+      5
+    ],
+    "found_at_s": 0.09242477011866868
+  },
+  "empirical_probability": 0.9995555555555555,
+  "global_empirical_optimum": [
+    10.778718192832196,
+    0.9995555555555555,
+    [
+      9,
+      10,
+      5
+    ]
+  ],
+  "solutions_enumerated": 125,
+  "sample_combinations_per_solution": 27000,
+  "probability_scope": "Empirical product distribution of supplied samples; not population-distribution feasibility proof",
+  "acceptance_tolerances_s": {
+    "search": [
+      599.9,
+      602
+    ],
+    "process_wall": [
+      599.9,
+      610
+    ]
+  }
+}

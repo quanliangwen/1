@@ -1,0 +1,26 @@
+{
+  "hostname": "xzg-Super-Server",
+  "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.29",
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "started_at": "2026-12-03T11:17:30.954087+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "run_lss_degrade.py",
+    "--instance",
+    "benchmark/benchmark/LAB_3_5_30_",
+    "--tmax",
+    "14",
+    "--seconds",
+    "600",
+    "--seed",
+    "832273",
+    "--output",
+    "/home/quanliangwen/work/lss_degrade_600s_20261203/results/server_validation_600s/lab_3_5_30_t14_seed832273_600s.json"
+  ],
+  "wrapper_pid": 1523060,
+  "runner_sha256": "27b7e5346ccb539e9da84269d5fe3c00a4c22e1c35c6e989bee334c8f469f3e1",
+  "status": "completed",
+  "returncode": 0,
+  "wall_elapsed_s": 600.1326665910892,
+  "finished_at": "2026-12-03T11:27:31.087268+00:00"
+}

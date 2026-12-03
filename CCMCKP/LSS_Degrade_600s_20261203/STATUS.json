@@ -1,9 +1,27 @@
 {
   "server": "quanliangwen@10.112.162.60",
-  "deployment_complete": false,
-  "server_600s_validation_complete": false,
-  "blocker": "SSH banner exchange timeout / connection closed. Original ZIP transferred earlier, but modified code deployment not verified.",
+  "deployment_complete": true,
+  "server_600s_validation_complete": true,
+  "blocker": null,
   "local_smoke_passed": true,
   "local_exact_validation_passed": true,
-  "original_zip_sha256": "6ffdbb557649d919df71be1a5e18bf621a87a72a11cdec8b39bb56fbe539f6ca"
+  "original_zip_sha256": "6ffdbb557649d919df71be1a5e18bf621a87a72a11cdec8b39bb56fbe539f6ca",
+  "server_validation_passed": true,
+  "server_directory": "/home/quanliangwen/work/lss_degrade_600s_20261203",
+  "search_elapsed_s": 600.0003795570228,
+  "process_wall_elapsed_s": 600.1326665910892,
+  "best": {
+    "cost": 10.778718192832196,
+    "estimated_confidence": 0.9995185185185185,
+    "solution": [
+      9,
+      10,
+      5
+    ],
+    "found_at_s": 0.09242477011866868
+  },
+  "empirical_probability": 0.9995555555555555,
+  "finished_at": "2026-12-03T11:27:31.087268+00:00",
+  "ssh_connection_resolution": "Bind SSH/scp to current WLAN IPv4 10.129.19.101 to bypass Meta Tunnel default route; no system route changed.",
+  "evidence_archive_sha256": "7b564eed10c75cd93ff6f486f5c139cd8d9c7158fe2be1c3eef20c2bdf35d224"
 }
