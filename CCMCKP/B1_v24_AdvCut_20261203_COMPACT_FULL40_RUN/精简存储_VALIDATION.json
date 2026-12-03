@@ -1,0 +1,341 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-03T14:02:25.269323+00:00",
+  "policy": "AdvCut_compact_results_v1",
+  "completed_record_replays": [
+    {
+      "fixture": "LAB_3_2_500_",
+      "retained_reader": "PASS",
+      "sole_changes": [
+        "callback_events",
+        "cut_pool_before",
+        "cut_pool_after",
+        "root_cuts",
+        "solution_pool_validation"
+      ],
+      "original_bytes": 360188,
+      "compact_bytes": 209955
+    },
+    {
+      "fixture": "LAB_2_2_ZERO30_",
+      "retained_reader": "PASS",
+      "sole_changes": [
+        "callback_events",
+        "cut_pool_before",
+        "cut_pool_after",
+        "root_cuts",
+        "solution_pool_validation"
+      ],
+      "original_bytes": 226870,
+      "compact_bytes": 169425
+    },
+    {
+      "fixture": "LAB_3_5_30_",
+      "retained_reader": "PASS",
+      "sole_changes": [
+        "callback_events",
+        "cut_pool_before",
+        "cut_pool_after",
+        "root_cuts",
+        "solution_pool_validation"
+      ],
+      "original_bytes": 2545755,
+      "compact_bytes": 317591
+    },
+    {
+      "fixture": "APP_3_5_30_",
+      "retained_reader": "PASS",
+      "sole_changes": [
+        "callback_events",
+        "cut_pool_before",
+        "cut_pool_after",
+        "root_cuts",
+        "solution_pool_validation"
+      ],
+      "original_bytes": 3427670,
+      "compact_bytes": 464954
+    }
+  ],
+  "tamper_checks_rejected": 28,
+  "archive_writer_reader_roundtrip": "PASS",
+  "all45_original_SHA_checked": true,
+  "original_smoke_records_unchanged": true,
+  "observations": [
+    {
+      "identity": "B1_ADVCUT_i08_r01",
+      "original_bytes": 5448056,
+      "compact_bytes": 588713,
+      "archive_bytes": 97718
+    },
+    {
+      "identity": "B1_ADVCUT_i08_r02",
+      "original_bytes": 5620293,
+      "compact_bytes": 588311,
+      "archive_bytes": 97174
+    },
+    {
+      "identity": "B1_ADVCUT_i08_r03",
+      "original_bytes": 5212948,
+      "compact_bytes": 588083,
+      "archive_bytes": 97367
+    },
+    {
+      "identity": "B1_ADVCUT_i08_r04",
+      "original_bytes": 5206099,
+      "compact_bytes": 588219,
+      "archive_bytes": 97623
+    },
+    {
+      "identity": "B1_ADVCUT_i08_r05",
+      "original_bytes": 5511747,
+      "compact_bytes": 588274,
+      "archive_bytes": 97237
+    },
+    {
+      "identity": "B1_ADVCUT_i11_r01",
+      "original_bytes": 60424779,
+      "compact_bytes": 1594382,
+      "archive_bytes": 262070
+    },
+    {
+      "identity": "B1_ADVCUT_i11_r02",
+      "original_bytes": 58856736,
+      "compact_bytes": 1593719,
+      "archive_bytes": 261891
+    },
+    {
+      "identity": "B1_ADVCUT_i11_r03",
+      "original_bytes": 58920670,
+      "compact_bytes": 1593501,
+      "archive_bytes": 261568
+    },
+    {
+      "identity": "B1_ADVCUT_i11_r04",
+      "original_bytes": 62170639,
+      "compact_bytes": 1593463,
+      "archive_bytes": 261688
+    },
+    {
+      "identity": "B1_ADVCUT_i11_r05",
+      "original_bytes": 62585770,
+      "compact_bytes": 1593488,
+      "archive_bytes": 261872
+    },
+    {
+      "identity": "B1_ADVCUT_i18_r01",
+      "original_bytes": 231711045,
+      "compact_bytes": 4084680,
+      "archive_bytes": 817511
+    },
+    {
+      "identity": "B1_ADVCUT_i18_r02",
+      "original_bytes": 238569552,
+      "compact_bytes": 4038147,
+      "archive_bytes": 808774
+    },
+    {
+      "identity": "B1_ADVCUT_i18_r03",
+      "original_bytes": 224453670,
+      "compact_bytes": 4040443,
+      "archive_bytes": 808923
+    },
+    {
+      "identity": "B1_ADVCUT_i18_r04",
+      "original_bytes": 232758343,
+      "compact_bytes": 4039922,
+      "archive_bytes": 808316
+    },
+    {
+      "identity": "B1_ADVCUT_i18_r05",
+      "original_bytes": 237248009,
+      "compact_bytes": 4024353,
+      "archive_bytes": 802741
+    },
+    {
+      "identity": "B1_ADVCUT_i28_r01",
+      "original_bytes": 14781092,
+      "compact_bytes": 626217,
+      "archive_bytes": 106537
+    },
+    {
+      "identity": "B1_ADVCUT_i28_r02",
+      "original_bytes": 14797945,
+      "compact_bytes": 625449,
+      "archive_bytes": 106484
+    },
+    {
+      "identity": "B1_ADVCUT_i28_r03",
+      "original_bytes": 15645774,
+      "compact_bytes": 625463,
+      "archive_bytes": 106416
+    },
+    {
+      "identity": "B1_ADVCUT_i28_r04",
+      "original_bytes": 14773523,
+      "compact_bytes": 625439,
+      "archive_bytes": 106241
+    },
+    {
+      "identity": "B1_ADVCUT_i28_r05",
+      "original_bytes": 14553801,
+      "compact_bytes": 625473,
+      "archive_bytes": 106491
+    },
+    {
+      "identity": "B1_ADVCUT_i30_r01",
+      "original_bytes": 157737221,
+      "compact_bytes": 921629,
+      "archive_bytes": 178745
+    },
+    {
+      "identity": "B1_ADVCUT_i30_r02",
+      "original_bytes": 145999079,
+      "compact_bytes": 933673,
+      "archive_bytes": 194737
+    },
+    {
+      "identity": "B1_ADVCUT_i30_r03",
+      "original_bytes": 149232145,
+      "compact_bytes": 953163,
+      "archive_bytes": 204056
+    },
+    {
+      "identity": "B1_ADVCUT_i30_r04",
+      "original_bytes": 152524648,
+      "compact_bytes": 979292,
+      "archive_bytes": 209081
+    },
+    {
+      "identity": "B1_ADVCUT_i30_r05",
+      "original_bytes": 145496748,
+      "compact_bytes": 975320,
+      "archive_bytes": 205591
+    },
+    {
+      "identity": "B1_ADVCUT_i35_r01",
+      "original_bytes": 254028866,
+      "compact_bytes": 3408136,
+      "archive_bytes": 617753
+    },
+    {
+      "identity": "B1_ADVCUT_i35_r02",
+      "original_bytes": 273503562,
+      "compact_bytes": 3500435,
+      "archive_bytes": 650901
+    },
+    {
+      "identity": "B1_ADVCUT_i35_r03",
+      "original_bytes": 262371730,
+      "compact_bytes": 3422540,
+      "archive_bytes": 620717
+    },
+    {
+      "identity": "B1_ADVCUT_i35_r04",
+      "original_bytes": 238542708,
+      "compact_bytes": 3496998,
+      "archive_bytes": 653074
+    },
+    {
+      "identity": "B1_ADVCUT_i35_r05",
+      "original_bytes": 251869487,
+      "compact_bytes": 3465080,
+      "archive_bytes": 641807
+    },
+    {
+      "identity": "B1_ADVCUT_i36_r01",
+      "original_bytes": 216793313,
+      "compact_bytes": 3462616,
+      "archive_bytes": 644727
+    },
+    {
+      "identity": "B1_ADVCUT_i36_r02",
+      "original_bytes": 234641831,
+      "compact_bytes": 3456553,
+      "archive_bytes": 646200
+    },
+    {
+      "identity": "B1_ADVCUT_i36_r03",
+      "original_bytes": 225464495,
+      "compact_bytes": 3462786,
+      "archive_bytes": 645768
+    },
+    {
+      "identity": "B1_ADVCUT_i36_r04",
+      "original_bytes": 234678055,
+      "compact_bytes": 3487837,
+      "archive_bytes": 662781
+    },
+    {
+      "identity": "B1_ADVCUT_i36_r05",
+      "original_bytes": 212206549,
+      "compact_bytes": 3469423,
+      "archive_bytes": 646985
+    },
+    {
+      "identity": "B1_ADVCUT_i37_r01",
+      "original_bytes": 239192169,
+      "compact_bytes": 3991834,
+      "archive_bytes": 728338
+    },
+    {
+      "identity": "B1_ADVCUT_i37_r02",
+      "original_bytes": 231225448,
+      "compact_bytes": 3964097,
+      "archive_bytes": 713587
+    },
+    {
+      "identity": "B1_ADVCUT_i37_r03",
+      "original_bytes": 220911917,
+      "compact_bytes": 3804392,
+      "archive_bytes": 660986
+    },
+    {
+      "identity": "B1_ADVCUT_i37_r04",
+      "original_bytes": 235783355,
+      "compact_bytes": 4226703,
+      "archive_bytes": 823965
+    },
+    {
+      "identity": "B1_ADVCUT_i37_r05",
+      "original_bytes": 222265419,
+      "compact_bytes": 3988273,
+      "archive_bytes": 728800
+    },
+    {
+      "identity": "B1_ADVCUT_i39_r01",
+      "original_bytes": 273174887,
+      "compact_bytes": 4690560,
+      "archive_bytes": 859710
+    },
+    {
+      "identity": "B1_ADVCUT_i39_r02",
+      "original_bytes": 269770565,
+      "compact_bytes": 5006506,
+      "archive_bytes": 980408
+    },
+    {
+      "identity": "B1_ADVCUT_i39_r03",
+      "original_bytes": 270112687,
+      "compact_bytes": 4853400,
+      "archive_bytes": 905748
+    },
+    {
+      "identity": "B1_ADVCUT_i39_r04",
+      "original_bytes": 285843708,
+      "compact_bytes": 4884573,
+      "archive_bytes": 927185
+    },
+    {
+      "identity": "B1_ADVCUT_i39_r05",
+      "original_bytes": 281409055,
+      "compact_bytes": 5092220,
+      "archive_bytes": 1005977
+    }
+  ],
+  "max_compact_original_bytes": 5092220,
+  "max_compact_archive_bytes": 1005977,
+  "max_original_bytes": 285843708,
+  "solver_binary_sha256": "5f487be25439541055026896d9614b16bc23598930895353fc9c794ecbc392d3",
+  "no_solver_or_probability_runs": true,
+  "full_callback_replay_available_after_compaction": false
+}
