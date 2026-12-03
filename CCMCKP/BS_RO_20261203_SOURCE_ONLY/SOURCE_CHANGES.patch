@@ -1,0 +1,231 @@
+--- A3/be_ro_search.cpp
++++ BS_RO/be_ro_search.cpp
+@@ -1,28 +1,32 @@
+ #include "search.hpp"
+ #include "be_ro_linear.hpp"
+ #include "be_ro_radius_grid.hpp"
+-#include "be_ro_adaptive_lambda.hpp"
+-#include "be_ro_sum_forward.hpp"
++#include "bs_ro_math.hpp"
+ #include "be_ro_final_policy.hpp"
+ #include "isolated_native.hpp"
+ #include <tuple>
+ 
+ namespace s10 {
+ Json Search::be_ro_run(){
+- BEROWitness w(instance,options.capacity_text);
+- BESumForward forward(instance,w);BEROWitness w_fwd=forward.witness;
+- BELinearMath math(instance,w),math_fwd(instance,w_fwd);BELinearSolver solver(instance,options.seed);
+- const BEROWitness*active_w=&w;const BELinearMath*active_math=&math;
+- std::string active_metric="sym";
++ BSROWitness w(instance,options.capacity_text);
++ BSLinearMath math(instance,w);const BSPiGrid pi_grid(w.dev);BELinearSolver solver(instance,options.seed);
++ const BSROWitness*active_w=&w;const BSLinearMath*active_math=&math;
++ std::string active_metric="bs_tail_deviation";
+  PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12);
+  const double fft_setup_seconds=fft.seconds;
+- const AdaptiveLambdaConfig lam_cfg(math.sigma_min,math.sigma_max),lam_fwd(math_fwd.sigma_min,math_fwd.sigma_max);
+- const AdaptiveLambdaConfig*active_cfg=&lam_cfg;
+  double epsilon=B1_INIT_EPS,mipseconds=0,resource_seconds=0,nativeseconds=0;
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_A3"},{"algorithm_version","B1_v2_4_A3"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-A3-dual-dynamic-budget"},
++ be_ro_log={{"model","BertsimasSim_2004_Budget_q95"},{"revision","BS_RO"},{"algorithm_version","BS_RO"},
++  {"dispersion_mode","budget_single_branch"},{"theta_sum",nullptr},{"forward_dispersion",nullptr},
++  {"ro_sweeps",Json::array()},{"pi_grid_config",pi_grid.json()},{"pi_batches",Json::array()},
++  {"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","BS-RO-BS2004-single-budget-dynamic600"},
++  {"uncertainty_set","0<=z_j<=1,sum(z_j)<=Gamma; consumption=mu_j+d_j*z_j"},
++  {"deviation_definition","unchanged A3: mean of largest min(L,max(3,ceil(L/20))) samples minus full mean; not empirical q95"},
++  {"legacy_parameter_fields",{{"omega","Gamma"},{"lambda","pi"}}},
++  {"finite_pi_grid_is_exact_optimizer",false},{"gamma_max_is_global_claim",false},
++  {"forward_branch_enabled",false},{"separate_box_corner_query",false},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -33,8 +37,7 @@
+   {"radius_localization_is_heuristic",true},{"CDF_solution_probability_monotonicity_claim",false},
+   {"finite_lambda_grid_is_exact_optimizer",false},{"omega_max_is_exact_claim",false},
+   {"external_MIPstarts",false},{"historical_solution_inputs",false},{"local_search_enabled",false},
+-  {"private_FFT_is_certificate",false},{"initialization","own raw samples; fixed-lambda linear BE rows only"},
+-  {"sigma_min",math.sigma_min.get_str()},{"sigma_max",math.sigma_max.get_str()},
++  {"private_FFT_is_certificate",false},{"initialization","own raw samples; BS fixed-pi linear MCKP rows only"},
+   {"queries",Json::array()},{"candidates",Json::array()},{"native_calls",Json::array()},
+   {"calibration",Json::array()},{"resource_probes",Json::array()},{"escape",Json::array()},
+   {"timing",{{"load_and_model",now()-started}}}};
+@@ -46,6 +49,8 @@
+  auto query=[&](const BELinearRow&row,int count,const std::string&phase,bool exclude,double seconds=1.){
+   check_budget();const double begin=now();const double cap=B1FinalBudget::mip_cap(options.seconds,begin-started,seconds);if(cap<=0)throw BudgetExpired();
+   Json log;auto found=solver.solve(row,cap,count,exclude?tried:std::set<Selection>{},kth()-1e-6,log);
++  log["model"]="BS_Linear_MCKP";log["gamma"]=row.omega.get_str();log["pi"]=row.lambda.get_str();
++  log["legacy_lambda_field_is_pi"]=true;
+   log["default_mip_limit_sec"]=seconds;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
+   mipseconds+=now()-begin;if(row.feasible)++models;
+   log["start"]=begin-started;log["finish"]=now()-started;log["phase"]=phase;log["metric_tag"]=active_metric;
+@@ -75,16 +80,16 @@
+  };
+  auto radius_query=[&](const mpq_class&omega,int count,const std::string&phase,bool exclude,double seconds=1.){
+   std::set<Selection>keys;
+-  const auto lambdas=build_adaptive_lambda_grid(*active_math,omega,*active_cfg);
+-  const auto bi=be_ro_log["lambda_batches"].size();
+-  be_ro_log["lambda_batches"].push_back({{"phase",phase},{"metric_tag",active_metric},{"omega",omega.get_str()},
+-   {"lambda_grid",lambda_values(lambdas)},{"grid_length",lambdas.size()},{"zero_radius_singleton",omega<=0},
+-   {"spacing_bound_satisfied",lambda_spacing_bound(lambdas)},{"query_begin",be_ro_log["queries"].size()},{"complete",false}});
+-  for(const auto&lambda:lambdas){
++  const auto&pis=pi_grid.values;
++  const auto bi=be_ro_log["pi_batches"].size();
++  be_ro_log["pi_batches"].push_back({{"phase",phase},{"metric_tag",active_metric},{"omega",omega.get_str()},
++   {"gamma",omega.get_str()},{"pi_grid",pi_grid.json()["pi_grid"]},{"grid_length",pis.size()},
++   {"query_begin",be_ro_log["queries"].size()},{"complete",false}});
++  for(const auto&lambda:pis){
+    check_budget();auto row=active_math->row(omega,lambda);
+    auto found=query(row,count,phase,exclude,seconds);keys.insert(found.begin(),found.end());
+   }
+-  be_ro_log["lambda_batches"][bi]["complete"]=true;return cost_order(keys);
++  be_ro_log["pi_batches"][bi]["complete"]=true;return cost_order(keys);
+  };
+  // Original native_check/shortlist/LSS bodies remain unchanged.
+  auto scores=[&](){std::map<Selection,double>p;for(const auto&q:archive)if(q.second.score>=0)p[q.first]=q.second.score;return p;};
+@@ -150,32 +155,38 @@
+   be_ro_log["certification_frames"][fi]["native_end"]=be_ro_log["native_calls"].size();be_ro_log["certification_frames"][fi]["complete"]=true;
+  };
+  try{
+-  auto run_ro_sweep_for_dispersion=[&](const std::string&metric,const BEROWitness&sweep_w,const BELinearMath&sweep_math,const AdaptiveLambdaConfig&sweep_cfg,bool include_box_corner){
+-   check_budget();active_metric=metric;active_w=&sweep_w;active_math=&sweep_math;active_cfg=&sweep_cfg;
+-   const auto qi=be_ro_log["queries"].size(),bi=be_ro_log["lambda_batches"].size(),as=archive.size();const double sweep_begin=now();
++  auto run_bs_sweep=[&](){
++   check_budget();active_metric="bs_tail_deviation";active_w=&w;active_math=&math;
++   const auto qi=be_ro_log["queries"].size(),bi=be_ro_log["pi_batches"].size(),as=archive.size();const double sweep_begin=now();
+    const auto si=be_ro_log["ro_sweeps"].size();be_ro_log["ro_sweeps"].push_back(Json::object());auto&state=be_ro_log["ro_sweeps"][si];
+-   state={{"metric_tag",metric},{"include_box_corner",include_box_corner},{"n_lambda",sweep_cfg.n_lambda},
+-    {"adaptive_lambda_config",sweep_cfg.json()},{"sigma_min",sweep_math.sigma_min.get_str()},{"sigma_max",sweep_math.sigma_max.get_str()},
++   state={{"metric_tag",active_metric},{"include_box_corner",true},{"separate_box_corner_query",false},
++    {"n_pi",pi_grid.values.size()},{"pi_grid_config",pi_grid.json()},
+     {"resource_probes",Json::array()},{"calibration",Json::array()},{"critical_points",Json::array()},
+     {"query_begin",qi},{"batch_begin",bi},{"start_sec",sweep_begin-started},{"complete",false}};
+    auto finish_sweep=[&](){
+-    state["query_end"]=be_ro_log["queries"].size();state["batch_end"]=be_ro_log["lambda_batches"].size();
++    state["query_end"]=be_ro_log["queries"].size();state["batch_end"]=be_ro_log["pi_batches"].size();
+     std::size_t calls=0;for(std::size_t k=qi;k<be_ro_log["queries"].size();++k)if(be_ro_log["queries"][k].at("array_feasible").get<bool>())++calls;
+     state["mip_calls"]=calls;state["new_cands_added"]=archive.size()-as;state["elapsed_sec"]=now()-sweep_begin;state["finish_sec"]=now()-started;
+     double mc=INFINITY;for(const auto&q:archive)mc=std::min(mc,instance.cost_of(q.first));state["archive_min_cost"]=std::isfinite(mc)?Json(mc):Json(nullptr);
+    };
+    try{
+-  const double rbegin=now();const mpq_class cap=sweep_w.cap(instance.groups);mpq_class lo=0,hi=cap;
+-  state["omega_cap"]=cap.get_str();state["resource_grid_count"]=sweep_cfg.n_lambda;
+-  for(int k=0;k<12&&hi>lo;++k){
+-   check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();Json probe;bool yes=adaptive_feasible_at(sweep_math,mid,sweep_cfg,probe);
+-   probe["grid_feasible"]=yes;probe["full_model_infeasibility_claim"]=false;state["resource_probes"].push_back(probe);
+-   if(yes)lo=mid;else hi=mid;
++  const double rbegin=now();const mpq_class cap(instance.m());mpq_class lo=0,hi=cap;
++  state["omega_cap"]=cap.get_str();state["gamma_cap"]=cap.get_str();state["resource_grid_count"]=pi_grid.values.size();
++  Json zero;bool zero_yes=math.feasible_at(0,pi_grid,zero);zero["probe_role"]="zero_budget";state["resource_probes"].push_back(zero);
++  state["zero_budget_grid_feasible"]=zero_yes;
++  if(zero_yes){
++   Json upper;bool upper_yes=math.feasible_at(cap,pi_grid,upper);upper["probe_role"]="group_count_budget";state["resource_probes"].push_back(upper);
++   if(upper_yes)lo=hi=cap;
++   else for(int k=0;k<16&&hi>lo;++k){
++    check_budget();mpq_class mid=(lo+hi)/2;mid.canonicalize();Json probe;bool yes=math.feasible_at(mid,pi_grid,probe);
++    probe["probe_role"]="binary_budget";state["resource_probes"].push_back(probe);
++    if(yes)lo=mid;else hi=mid;
++   }
+   }
+   const mpq_class maximum=lo;resource_seconds+=now()-rbegin;
+   state["omega_resource_lower"]=lo.get_str();state["omega_resource_upper"]=hi.get_str();
+-  state["resource_search_unknown"]=true;state["resource_positive_feasible_found"]=maximum>0;
+-  state["resource_note"]="Feasible grid radius only; failed probes do not prove BE infeasibility or exact maximum";
++  state["resource_search_unknown"]=true;state["resource_positive_feasible_found"]=maximum>0&&zero_yes;
++  state["resource_note"]="Conservative finite-pi rounded-row budget bracket, not the exact maximum of all BS-feasible selections";
+   BERadiusGrid grid(maximum);int rstar=8;double coarse_cost=INFINITY,grid_cost=INFINITY;
+   auto scan=[&](const mpq_class&omega,const std::string&pass,int index){
+    const auto qbegin=be_ro_log["queries"].size();auto found=radius_query(omega,1,pass,false,.5);
+@@ -209,23 +220,17 @@
+   auto points=grid.pool(star);
+   state["critical_points"]=Json::array();
+   for(const auto&omega:points){state["critical_points"].push_back(omega.get_str());radius_query(omega,10,"critical_pool",false);}
+-  auto box=sweep_math.row(maximum,0,true);state["box_array_feasible"]=box.feasible;
+-  if(include_box_corner&&box.feasible)query(box,10,"box_corner_pool",false);
++  state["box_array_feasible"]=math.row(maximum,0).feasible; // pi=0 already visited in every batch.
+ 
+     state["omega_max"]=maximum.get_d();state["omega_star_value"]=star.get_d();state["complete"]=true;
+    }catch(const BudgetExpired&){state["partial"]="global_new_call_deadline";finish_sweep();throw;}
+    finish_sweep();return std::make_pair(mpq_class(state["omega_resource_used"].get<std::string>()),mpq_class(state["omega_star"].get<std::string>()));
+   };
+-  const auto sym=run_ro_sweep_for_dispersion("sym",w,math,lam_cfg,true);
+-  // Preserve primary symmetric radius metadata for the unchanged Step5 escape.
++  const auto sym=run_bs_sweep();
++  // Preserve the single BS budget metadata for the unchanged Step5 escape.
+   for(auto it=be_ro_log["ro_sweeps"][0].begin();it!=be_ro_log["ro_sweeps"][0].end();++it){
+    const auto&key=it.key();if(key=="resource_probes"||key=="calibration"||key=="critical_points"||key=="omega_cap"||key=="resource_grid_count"||key=="omega_resource_lower"||key=="omega_resource_upper"||key=="resource_search_unknown"||key=="resource_positive_feasible_found"||key=="resource_note"||key=="coarse_r_star"||key=="tight_bracket_initial"||key=="tight_bracket_final"||key=="omega_resource_used"||key=="omega_star"||key=="omega_best"||key=="scan_top1_min_private_feasible_cost"||key=="box_array_feasible")be_ro_log[key]=it.value();
+   }
+-  const double fwd_decision_time=now()-started;
+-  be_ro_log["fwd_sweep_schedule"]={{"decision_sec",fwd_decision_time},{"remaining_search_sec",B1FinalBudget::remaining(options.seconds,fwd_decision_time)},
+-   {"scheduled",B1FinalBudget::remaining(options.seconds,fwd_decision_time)>.05}};
+-  if(B1FinalBudget::remaining(options.seconds,fwd_decision_time)>.05)run_ro_sweep_for_dispersion("fwd_sum",w_fwd,math_fwd,lam_fwd,false);
+-  active_metric="sym";active_w=&w;active_math=&math;active_cfg=&lam_cfg;
+   const mpq_class maximum=sym.first,star=sym.second;
+   certify_archive(0);
+   mpq_class esc=star;
+@@ -264,10 +269,15 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_A3";
++ data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="BS_RO";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+- const auto cfg=be_ro_log.at("adaptive_lambda_config");
+- for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
++ data["ro_model_type"]="BertsimasSim_2004_Budget_q95";data["pi_grid_config"]=be_ro_log.at("pi_grid_config");
++ data["pi_grid"]=be_ro_log.at("pi_grid_config").at("pi_grid");data["gamma_cap"]=instance.m();
++ data["gamma_max"]=be_ro_log.contains("omega_resource_used")?be_ro_log.at("omega_resource_used"):Json(nullptr);
++ data["gamma_star"]=be_ro_log.contains("omega_star")?be_ro_log.at("omega_star"):Json(nullptr);
++ data["finite_pi_grid_is_exact_optimizer"]=false;data["gamma_max_is_global_claim"]=false;
++ data["legacy_parameter_fields"]=be_ro_log.at("legacy_parameter_fields");
++ data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+  data["config"]["maximum_started_native_finish_seconds"]=B1FinalBudget::search_end(options.seconds);data["config"]["native_single_call_seconds"]=90.;
+  for(const char*n:{"stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})data[n]=be_ro_log.at(n);
+ }
+--- A3/main.cpp
++++ BS_RO/main.cpp
+@@ -17,7 +17,7 @@
+         "ccmckp_s10 --instance DIR --capacity T --seed N --out NEW_DIR [--rep N]\n"
+         "ccmckp_s10 --index 1..40 --rep 1..30 --benchmark-root DIR --out NEW_DIR\n"
+         "Options: --seconds 600 --local-phases none|pre|post|both\n"
+-        "         --search-flow ellipsoid_dominance|frontier_mitm|ellipsoid_costfront|ellipsoid_oa --ellipsoid-gamma 2.4\n"
++        "         --search-flow be_ro_pure (BS_RO only; no local search)\n"
+         "         --ellipsoid-slice 5\n"
+         "         --search-only [--cases CASES.json] [--manifest BENCHMARK_MANIFEST.json]\n"
+         "Evaluation: --instance DIR --capacity T --seed N --evaluate ID,ID,...\n"
+@@ -100,9 +100,9 @@
+         const auto local = arg("local-phases", "none");
+         if (local != "none" && local != "pre" && local != "post" && local != "both")
+             throw std::runtime_error("Invalid local phase option");
+-        const std::string search_flow = arg("search-flow", "ellipsoid_dominance");
+-        if (search_flow != "be_ro_pure" && search_flow != "adaptive_dual_gated" && search_flow != "quality_dual_gated" && search_flow != "dual_budget_gated" && search_flow != "cvar_budget_polish" && search_flow != "entropy_cdf_calibrated" && search_flow != "cvar_budget_calibrated" && search_flow != "budget_robust" && search_flow != "block_winf_transport" && search_flow != "block_insurance" && search_flow != "block_winf_dro" && search_flow != "block_mitm" && search_flow != "frontier_mitm_zero" && search_flow != "ellipsoid_oa" && search_flow != "frontier_mitm" && search_flow != "ellipsoid_costfront" && (search_flow != "ellipsoid_dominance" && search_flow != "ellipsoid_costpriority" && search_flow != "ellipsoid_momentbound" && search_flow != "ellipsoid_corecuts"))
+-            throw std::runtime_error("Invalid search flow");
++        const std::string search_flow = arg("search-flow", "be_ro_pure");
++        if (search_flow != "be_ro_pure" || local != "none")
++            throw std::runtime_error("BS_RO supports only --search-flow be_ro_pure --local-phases none");
+         const double gamma = number(arg("ellipsoid-gamma", "2.4"));
+         const double slice = number(arg("ellipsoid-slice", "5"));
+         if (gamma < 0 || gamma > 100) throw std::runtime_error("ellipsoid-gamma must be 0..100");
+@@ -122,7 +122,7 @@
+             if (found == cases.end()) throw std::runtime_error("Case index missing");
+             path = fs::u8path(arg("benchmark-root")) / found->at("instance").get<std::string>();
+             cap = found->at("tmax").dump();
+-            seed_arg = std::to_string(960000 + rep);
++            seed_arg = std::to_string(1354100 + rep);
+             if (manifest.empty()) manifest = directory / "BENCHMARK_MANIFEST.json";
+         }
+         if (path.empty() || cap.empty() || seed_arg.empty()) { usage(); return 2; }
+@@ -203,8 +203,8 @@
+                 (local == "none" ? "G_NONE" : "gurobi_" + local) : "EGS_OA_" + local;
+             if(search_flow=="adaptive_dual_gated"||search_flow=="quality_dual_gated"||search_flow=="dual_budget_gated"||search_flow=="cvar_budget_polish"||search_flow=="entropy_cdf_calibrated"||search_flow=="cvar_budget_calibrated"||search_flow=="budget_robust"||search_flow=="block_mitm"||search_flow=="frontier_mitm_zero"||search_flow=="block_insurance"||search_flow=="block_winf_dro"||search_flow=="block_winf_transport")result["arm"]=search_flow;
+             if(search_flow=="be_ro_pure"){
+-                result["arm"]="BE_RO_PURE";
+-                for(const char*n:{"algorithm_version","dispersion_mode","theta_sum","ro_sweeps","forward_dispersion","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
++                result["arm"]="BS_RO";
++                for(const char*n:{"algorithm_version","dispersion_mode","theta_sum","ro_sweeps","forward_dispersion","stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","ro_model_type","pi_grid_config","pi_grid","gamma_cap","gamma_max","gamma_star","finite_pi_grid_is_exact_optimizer","gamma_max_is_global_claim","legacy_parameter_fields","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})result[n]=raw.at(n);
+             }
+             result["search_flow"] = search_flow;
+             result["ellipsoid_gamma"] = gamma;
