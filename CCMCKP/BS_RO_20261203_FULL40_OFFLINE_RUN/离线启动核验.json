@@ -1,0 +1,147 @@
+{
+  "utc": "2026-12-03T15:33:09.190480+00:00",
+  "state": {
+    "utc": "2026-12-03T15:32:59.834315+00:00",
+    "controller_pid": 1559024,
+    "phase": "running",
+    "completed": 38,
+    "total": 1200,
+    "pending": 1160,
+    "active": 2,
+    "available_bytes": 115333509120,
+    "max_active_observed": 19,
+    "active_identities": [
+      "BS_RO_i35_r01",
+      "BS_RO_i37_r01"
+    ],
+    "elapsed_seconds": 40.75050309300423
+  },
+  "actors": [
+    {
+      "pid": 1559024,
+      "ppid": 1,
+      "session": 1559024,
+      "tty": 0,
+      "state": "S",
+      "argv": [
+        "python3",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/controller.py"
+      ],
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 1559293,
+      "ppid": 1559024,
+      "session": 1559293,
+      "tty": 0,
+      "state": "S",
+      "argv": [
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/../build/ccmckp_s10",
+        "--instance",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_",
+        "--capacity",
+        "58.0",
+        "--seed",
+        "1354101",
+        "--rep",
+        "1",
+        "--seconds",
+        "600",
+        "--out",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/runs/BS_RO_i35_r01",
+        "--manifest",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/source/BENCHMARK_MANIFEST.json",
+        "--search-flow",
+        "be_ro_pure"
+      ],
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 1559313,
+      "ppid": 1559024,
+      "session": 1559313,
+      "tty": 0,
+      "state": "S",
+      "argv": [
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/../build/ccmckp_s10",
+        "--instance",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_",
+        "--capacity",
+        "85.0",
+        "--seed",
+        "1354101",
+        "--rep",
+        "1",
+        "--seconds",
+        "600",
+        "--out",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/runs/BS_RO_i37_r01",
+        "--manifest",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/source/BENCHMARK_MANIFEST.json",
+        "--search-flow",
+        "be_ro_pure"
+      ],
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 1559531,
+      "ppid": 1559293,
+      "session": 1559293,
+      "tty": 0,
+      "state": "R",
+      "argv": [
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/../build/ccmckp_s10",
+        "--instance",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_",
+        "--capacity",
+        "58.0",
+        "--seed",
+        "1354101",
+        "--rep",
+        "1",
+        "--seconds",
+        "600",
+        "--out",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/runs/BS_RO_i35_r01",
+        "--manifest",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/source/BENCHMARK_MANIFEST.json",
+        "--search-flow",
+        "be_ro_pure"
+      ],
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 1559778,
+      "ppid": 1559313,
+      "session": 1559313,
+      "tty": 0,
+      "state": "R",
+      "argv": [
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/../build/ccmckp_s10",
+        "--instance",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_",
+        "--capacity",
+        "85.0",
+        "--seed",
+        "1354101",
+        "--rep",
+        "1",
+        "--seconds",
+        "600",
+        "--out",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/full40/runs/BS_RO_i37_r01",
+        "--manifest",
+        "/home/junhao/quan/parallel_test_solver/CCMKCP/work/bs_ro_initial_20261203/source/BENCHMARK_MANIFEST.json",
+        "--search-flow",
+        "be_ro_pure"
+      ],
+      "stdin": "/dev/null"
+    }
+  ],
+  "controller_error": null,
+  "completed_records_seen": 38,
+  "source_pins_rechecked": 120,
+  "observed_completed_archive_bytes": 6508948,
+  "free_disk_GiB": 55.265907287597656,
+  "snapshot_only": true
+}
