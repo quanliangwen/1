@@ -1,0 +1,955 @@
+{
+  "method": "Read-only reconstruction and exhaustive nominal cost/weight enumeration, not solver or probability evaluation",
+  "no_solver_or_probability_execution": true,
+  "cases": [
+    {
+      "case_index": 1,
+      "instance": "LAB_3_5_30_",
+      "capacity": 11.0,
+      "combination_count": 125,
+      "identical_trace_repetitions": 30,
+      "mean_min_sum": 4.250641710410499,
+      "delta_max": 6.749358279589501,
+      "delta_star": 6.749358279589501,
+      "reference_A3": {
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "cost": 18.630804987102678,
+        "existing_LSS": 0.9994814814814815,
+        "mean_sum": 5.643202278084082,
+        "mean_up_sum": 5.643202278084082,
+        "largest_delta_that_can_include_reference": 5.3567977119159185,
+        "native_validity_source": "Existing A3 independently audited record only; not re-evaluated or supplied to a solver"
+      },
+      "strict_cheaper_no_higher_mean_combinations": 3,
+      "logged_blocking_examples": [
+        {
+          "selection": [
+            9,
+            1,
+            5
+          ],
+          "cost": 14.368725922360275,
+          "mean_up": 5.0583341097300565,
+          "private_probability_from_formal_log": 0.9762962962962963
+        },
+        {
+          "selection": [
+            6,
+            1,
+            5
+          ],
+          "cost": 17.97173761230849,
+          "mean_up": 4.643085164371845,
+          "private_probability_from_formal_log": 0.9870740740740741
+        }
+      ],
+      "queries": [
+        {
+          "index": 0,
+          "phase": "private_coarse",
+          "delta": 0.8436697849486876,
+          "rhs": 10.156330205051312,
+          "rhs_exact": "1429376403966275/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 83,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              4,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 51,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 1,
+          "phase": "private_coarse",
+          "delta": 1.6873395698973752,
+          "rhs": 9.312660420102624,
+          "rhs_exact": "1310640437431317/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 67,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              4,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 38,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 2,
+          "phase": "private_coarse",
+          "delta": 2.531009354846063,
+          "rhs": 8.468990635153936,
+          "rhs_exact": "1191904470896359/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 45,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              10,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 23,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 3,
+          "phase": "private_coarse",
+          "delta": 3.3746791397947504,
+          "rhs": 7.625320850205249,
+          "rhs_exact": "1073168504361401/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 29,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              10,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 14,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 4,
+          "phase": "private_coarse",
+          "delta": 4.218348924743438,
+          "rhs": 6.781651065256561,
+          "rhs_exact": "954432537826443/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 20,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              10,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 9,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 5,
+          "phase": "private_coarse",
+          "delta": 5.062018709692126,
+          "rhs": 5.9379812803078735,
+          "rhs_exact": "835696571291485/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 11,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 4,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 6,
+          "phase": "private_coarse",
+          "delta": 5.905688494640813,
+          "rhs": 5.094311495359186,
+          "rhs_exact": "716960604756527/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 4,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 7,
+          "phase": "private_coarse",
+          "delta": 6.749358279589501,
+          "rhs": 4.250641710410499,
+          "rhs_exact": "4785797105772553/1125899906842624",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 8,
+          "phase": "private_bisection",
+          "delta": 6.327523387115157,
+          "rhs": 4.672476602884842,
+          "rhs_exact": "82199077686131/17592186044416",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 2,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              6,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 9,
+          "phase": "private_bisection",
+          "delta": 6.538440833352329,
+          "rhs": 4.46155915664767,
+          "rhs_exact": "1255817259710617/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 10,
+          "phase": "private_bisection",
+          "delta": 6.643899556470915,
+          "rhs": 4.356100433529084,
+          "rhs_exact": "2452266536153755/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 11,
+          "phase": "private_bisection",
+          "delta": 6.696628918030208,
+          "rhs": 4.303371071969791,
+          "rhs_exact": "4845165089040031/1125899906842624",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 12,
+          "phase": "private_bisection",
+          "delta": 6.722993598809854,
+          "rhs": 4.277006391190145,
+          "rhs_exact": "1203870274351573/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 13,
+          "phase": "private_bisection",
+          "delta": 6.736175939199677,
+          "rhs": 4.263824050800322,
+          "rhs_exact": "2400319550794711/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 14,
+          "phase": "critical_pool",
+          "delta": 6.546877531201816,
+          "rhs": 4.453122458798184,
+          "rhs_exact": "626721270189959/140737488355328",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 15,
+          "phase": "critical_pool",
+          "delta": 6.681864696793606,
+          "rhs": 4.318135293206394,
+          "rhs_exact": "2430894062177463/562949953421312",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 16,
+          "phase": "critical_pool",
+          "delta": 6.749358279589501,
+          "rhs": 4.250641710410499,
+          "rhs_exact": "4785797105772553/1125899906842624",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 17,
+          "phase": "escape_pool",
+          "delta": 6.749358279589501,
+          "rhs": 4.250641710410499,
+          "rhs_exact": "4785797105772553/1125899906842624",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              12,
+              1,
+              5
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        }
+      ],
+      "coarse_reference_allowed_points": 6,
+      "critical_row_max_feasible_combinations": 1,
+      "all_coarse_top1_below_screen": true,
+      "coarse_r_star": 8,
+      "epsilon_final": 0.0003,
+      "archive_size": 5,
+      "archive_max_private_probability": 0.9870740740740741,
+      "native_calls": 0,
+      "certified_pool_size": 0,
+      "escape_rounds": 1,
+      "escape_no_good_counts": [
+        0
+      ],
+      "escape_duplicates_previous_query": true,
+      "ordinary_failure_duration_range": [
+        0.07053587818518281,
+        0.10904688108712435
+      ]
+    },
+    {
+      "case_index": 3,
+      "instance": "LAB_4_5_30_",
+      "capacity": 18.0,
+      "combination_count": 625,
+      "identical_trace_repetitions": 30,
+      "mean_min_sum": 8.865093892899834,
+      "delta_max": 9.134906097100167,
+      "delta_star": 9.134906097100167,
+      "reference_A3": {
+        "selection": [
+          0,
+          9,
+          2,
+          15
+        ],
+        "cost": 19.414900463526205,
+        "existing_LSS": 0.9999975308641975,
+        "mean_sum": 9.588274398705972,
+        "mean_up_sum": 9.588274398705973,
+        "largest_delta_that_can_include_reference": 8.411725591294028,
+        "native_validity_source": "Existing A3 independently audited record only; not re-evaluated or supplied to a solver"
+      },
+      "strict_cheaper_no_higher_mean_combinations": 1,
+      "logged_blocking_examples": [
+        {
+          "selection": [
+            0,
+            9,
+            2,
+            7
+          ],
+          "cost": 13.996897176445286,
+          "mean_up": 8.865093892899834,
+          "private_probability_from_formal_log": 0.9653962962962963
+        }
+      ],
+      "queries": [
+        {
+          "index": 0,
+          "phase": "private_coarse",
+          "delta": 1.1418632621375209,
+          "rhs": 16.858136727862476,
+          "rhs_exact": "4745143642860145/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 212,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              4,
+              13,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 72,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 1,
+          "phase": "private_coarse",
+          "delta": 2.2837265242750417,
+          "rhs": 15.716273465724958,
+          "rhs_exact": "8847475415486467/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 146,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              4,
+              13,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 55,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 2,
+          "phase": "private_coarse",
+          "delta": 3.4255897864125626,
+          "rhs": 14.574410203587437,
+          "rhs_exact": "4102331772626321/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 93,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              4,
+              13,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 42,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 3,
+          "phase": "private_coarse",
+          "delta": 4.5674530485500835,
+          "rhs": 13.432546941449916,
+          "rhs_exact": "7561851675018817/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 51,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              13,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 19,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 4,
+          "phase": "private_coarse",
+          "delta": 5.709316310687604,
+          "rhs": 12.290683679312394,
+          "rhs_exact": "216219993899531/17592186044416",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 28,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              13,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 13,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 5,
+          "phase": "private_coarse",
+          "delta": 6.851179572825125,
+          "rhs": 11.148820417174875,
+          "rhs_exact": "49033030738681/4398046511104",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 9,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 4,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 6,
+          "phase": "private_coarse",
+          "delta": 7.993042834962646,
+          "rhs": 10.006957155037354,
+          "rhs_exact": "5633416064317343/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 4,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": true,
+          "reference_cost_rank": 2,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 7,
+          "phase": "private_coarse",
+          "delta": 9.134906097100167,
+          "rhs": 8.865093892899832,
+          "rhs_exact": "2495302097041759/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": false,
+          "feasible_combinations": 0,
+          "retained": 0,
+          "row_rejected": 0,
+          "solver_status": null,
+          "returned_selections": [],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 8,
+          "phase": "private_bisection",
+          "delta": 8.563974466031405,
+          "rhs": 9.436025523968592,
+          "rhs_exact": "2656005064600215/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 9,
+          "phase": "private_bisection",
+          "delta": 8.849440281565787,
+          "rhs": 9.150559708434212,
+          "rhs_exact": "2575653580820987/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 10,
+          "phase": "private_bisection",
+          "delta": 8.992173189332977,
+          "rhs": 9.007826800667022,
+          "rhs_exact": "2535477838931373/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 11,
+          "phase": "private_bisection",
+          "delta": 9.063539643216572,
+          "rhs": 8.936460346783427,
+          "rhs_exact": "1257694983993283/140737488355328",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 12,
+          "phase": "private_bisection",
+          "delta": 9.09922287015837,
+          "rhs": 8.90077711984163,
+          "rhs_exact": "5010692065028325/562949953421312",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 13,
+          "phase": "private_bisection",
+          "delta": 9.117064483629267,
+          "rhs": 8.882935506370732,
+          "rhs_exact": "2500324064777961/281474976710656",
+          "pool_requested": 1,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 14,
+          "phase": "critical_pool",
+          "delta": 8.860858914187162,
+          "rhs": 9.139141075812837,
+          "rhs_exact": "1286219760734909/140737488355328",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 15,
+          "phase": "critical_pool",
+          "delta": 9.043557036129165,
+          "rhs": 8.956442953870834,
+          "rhs_exact": "315126821481389/35184372088832",
+          "pool_requested": 50,
+          "array_feasible": true,
+          "feasible_combinations": 1,
+          "retained": 1,
+          "row_rejected": 0,
+          "solver_status": 2,
+          "returned_selections": [
+            [
+              0,
+              9,
+              2,
+              7
+            ]
+          ],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 16,
+          "phase": "critical_pool",
+          "delta": 9.134906097100167,
+          "rhs": 8.865093892899832,
+          "rhs_exact": "2495302097041759/281474976710656",
+          "pool_requested": 50,
+          "array_feasible": false,
+          "feasible_combinations": 0,
+          "retained": 0,
+          "row_rejected": 0,
+          "solver_status": null,
+          "returned_selections": [],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        },
+        {
+          "index": 17,
+          "phase": "escape_pool",
+          "delta": 9.134906097100167,
+          "rhs": 8.865093892899832,
+          "rhs_exact": "2495302097041759/281474976710656",
+          "pool_requested": 50,
+          "array_feasible": false,
+          "feasible_combinations": 0,
+          "retained": 0,
+          "row_rejected": 0,
+          "solver_status": null,
+          "returned_selections": [],
+          "reference_allowed": false,
+          "reference_cost_rank": null,
+          "actual_cost_optimal": true
+        }
+      ],
+      "coarse_reference_allowed_points": 7,
+      "critical_row_max_feasible_combinations": 1,
+      "all_coarse_top1_below_screen": true,
+      "coarse_r_star": 8,
+      "epsilon_final": 0.0003,
+      "archive_size": 3,
+      "archive_max_private_probability": 0.9653962962962963,
+      "native_calls": 0,
+      "certified_pool_size": 0,
+      "escape_rounds": 1,
+      "escape_no_good_counts": [
+        0
+      ],
+      "escape_duplicates_previous_query": true,
+      "ordinary_failure_duration_range": [
+        0.07071897992864251,
+        0.11987599916756153
+      ]
+    }
+  ]
+}
