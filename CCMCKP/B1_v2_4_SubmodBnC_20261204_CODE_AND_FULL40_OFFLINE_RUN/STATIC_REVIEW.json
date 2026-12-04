@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "parent": "B1_v2_4_A3",
+  "changed_existing_files": [
+    "be_ro_search.cpp",
+    "CMakeLists.txt",
+    "main.cpp"
+  ],
+  "new_files": [
+    "submod_bnc.cpp",
+    "submod_bnc.hpp"
+  ],
+  "unchanged_parent_files": 96,
+  "original_native_certification_block_text_identical": true,
+  "original_final_shortlist_body_text_identical": true,
+  "main_change_only_metadata_fields": true,
+  "LSS_and_native_evaluation_sources_unchanged": true,
+  "all_L_sample_index_policy_unchanged": true,
+  "no_external_MIPstarts": true,
+  "model_scope": "fixed-radius conservative floating representation of compact convex box-ellipsoid MISOCP; integer candidates independently208-bit checked",
+  "corrections_to_design": [
+    "monotone submodular, not necessarily strictly submodular",
+    "208-bit interval lower marginals and binary64-down cuts",
+    "callback exceptions abort and retain diagnostics",
+    "zero-radius nominal model retained",
+    "three probe radius is witnessed lower bound, not exact global maximum"
+  ],
+  "preparation_errors_retained": [
+    "BUILD_ERROR.json: old box helper name resolved to unchanged parent BELinearMath",
+    "tiny math driver synthetic dimensions initialized after loading raw witness; fixed before trials"
+  ],
+  "strict_global_CCMCKP_optimality_claim": false,
+  "true_probability_extra_sampling": false
+}

@@ -1,0 +1,154 @@
+{
+  "utc": "2026-12-04T09:58:27.496342+00:00",
+  "stage": "CODE_AND_OFFLINE_RUN",
+  "algorithm_version": "B1_v2_4_SubmodBnC",
+  "full_runs_registered": 1200,
+  "cases": 40,
+  "repetitions": 30,
+  "max_workers": 60,
+  "controller_pid": 1691913,
+  "offline_verified": true,
+  "state_at_collection": {
+    "utc": "2026-12-04T09:56:10.959721+00:00",
+    "controller_pid": 1691913,
+    "phase": "pilot_independent_audit",
+    "completed": 40,
+    "pending": 1160,
+    "active": 0
+  },
+  "controller_error": null,
+  "initial_tests": [
+    {
+      "fixture": "LAB_3_5_30_",
+      "rep": 1,
+      "seed": 1354901,
+      "capacity": "11",
+      "whole_seconds": 1.3034785320051014,
+      "cost": 18.630804987102678,
+      "LSS": 0.9994814814814815,
+      "archive": 8,
+      "certified": 2,
+      "independent": {
+        "archive": 8,
+        "native_calls": 2,
+        "certified": 2,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 733,
+      "user_cuts": 554
+    },
+    {
+      "fixture": "LAB_3_5_30_",
+      "rep": 2,
+      "seed": 1354902,
+      "capacity": "11",
+      "whole_seconds": 1.2910075199324638,
+      "cost": 18.630804987102678,
+      "LSS": 0.9994814814814815,
+      "archive": 8,
+      "certified": 2,
+      "independent": {
+        "archive": 8,
+        "native_calls": 2,
+        "certified": 2,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 707,
+      "user_cuts": 532
+    },
+    {
+      "fixture": "LAB_3_5_30_",
+      "rep": 3,
+      "seed": 1354903,
+      "capacity": "11",
+      "whole_seconds": 1.2221740290988237,
+      "cost": 18.630804987102678,
+      "LSS": 0.9994814814814815,
+      "archive": 8,
+      "certified": 2,
+      "independent": {
+        "archive": 8,
+        "native_calls": 2,
+        "certified": 2,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 700,
+      "user_cuts": 552
+    },
+    {
+      "fixture": "LAB_4_5_30_",
+      "rep": 1,
+      "seed": 1354901,
+      "capacity": "18",
+      "whole_seconds": 0.971603489946574,
+      "cost": 19.414900463526205,
+      "LSS": 0.9999975308641975,
+      "archive": 13,
+      "certified": 5,
+      "independent": {
+        "archive": 13,
+        "native_calls": 5,
+        "certified": 5,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 451,
+      "user_cuts": 345
+    },
+    {
+      "fixture": "LAB_4_5_30_",
+      "rep": 2,
+      "seed": 1354902,
+      "capacity": "18",
+      "whole_seconds": 1.0126730049960315,
+      "cost": 19.414900463526205,
+      "LSS": 0.9999975308641975,
+      "archive": 13,
+      "certified": 5,
+      "independent": {
+        "archive": 13,
+        "native_calls": 5,
+        "certified": 5,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 455,
+      "user_cuts": 350
+    },
+    {
+      "fixture": "LAB_4_5_30_",
+      "rep": 3,
+      "seed": 1354903,
+      "capacity": "18",
+      "whole_seconds": 0.9640061208046973,
+      "cost": 19.414900463526205,
+      "LSS": 0.9999975308641975,
+      "archive": 13,
+      "certified": 5,
+      "independent": {
+        "archive": 13,
+        "native_calls": 5,
+        "certified": 5,
+        "scope": "full curve separation/cuts/pools/two metrics/208bit/clock/archive; native integer and LSS checked separately"
+      },
+      "sep_calls": 452,
+      "user_cuts": 348
+    }
+  ],
+  "unit_tests": {
+    "status": "PASS",
+    "KKT_fraction_checks": 1203,
+    "directed_chain_checks": 54,
+    "integer_cut_validity_checks": 3609,
+    "actual_MISOCP_on_off_vs_exhaustive": 36,
+    "actual_Gurobi_user_cuts": 10,
+    "zero_radius_constant_deviation_zero_variance_negative_mean_cases": true,
+    "binary_sha256": "2f61230f5dc33d272cbe221c1d154b611ed149fa465cf84fc8e8e89b31788256",
+    "no_external_solution_inputs": true,
+    "extra_MC": false
+  },
+  "protocol_sha256": "b714cfc3c4a6a9941db44f8fad6baea43383722f21ff6ab9895814841f945343",
+  "binary_sha256": "2f61230f5dc33d272cbe221c1d154b611ed149fa465cf84fc8e8e89b31788256",
+  "full_results_not_yet_claimed": true,
+  "first40_gate_passed": false,
+  "no_extra_local_delivery_or_backup": true,
+  "parent_results_untouched": true
+}
