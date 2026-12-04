@@ -1,0 +1,38 @@
+B1_v2_4_Eval_FFT_CDF：代码实现、验证及离线执行说明
+
+基线与改动
+由冻结B1_v2_4_A3的99文件独立复制；95文件字节不变，4文件作增量修改。旧源码、运行结果、公共输入均不覆盖。
+RO双度量、adaptive Nlambda、8点粗扫、6轮二分、4点紧带Pool10、盒角、208-bit见证、private8192-bin FFT、native_check与float_bounds函数体保持不变。
+Step4去安全锚点和Top5备胎：Tier1成本升序遇首个精确CDF过审解即停；Tier2只检原epsilon边缘带且比当前解便宜至少原COST_EPS=1e-6的候选，首中即停。Step5仅空认证池时最多3轮。
+Step6不构造/调用LSS评价器，不调用Search::shortlist()/report()终审，直接输出原精确整数CDF认证候选。库中其他旧搜索流的LSS函数仍保留编译，但本版be_ro_pure生产路径不可达。
+尾窗改为IO2秒；新调用截止598秒，单CDF最多90秒且受剩余时间截断；总进程599.4秒保护。记录从Popen前至实际退出，不clip；超时/空解保留失败，不重试选优。
+初始候选仅由本次原始数据和原A3 RO模型生成，不读取任何历史选择向量、解或外部MIPstarts。
+
+验证
+LAB_3_5_30_ T=11：3/3通过，成本18.630804987103，CDF下界0.999481481481，完整耗时范围0.422808–0.463056s。
+LAB_4_5_30_ T=18：3/3通过，成本19.414900463526，CDF下界1.000000000000，完整耗时范围0.481715–0.518766s。
+共6次有效记录全部由独立读者核查RO见证、行约束、FFT、Tier状态机和原精确整数CDF上下界卷积计数；LSS调用0。
+另通过5个正向Tier轨迹、3个拒绝轨迹、7项实际C++预算边界断言、16项记录篡改拒绝检查。
+准备期Python测试夹具曾误用lambda关键字；在任何求解前修复。随后首个小算例触发ordered_json嵌套迭代器失效，GDB定位于原对称分支元数据复制循环；新增日志字段触发根对象重分配。已用只读快照修复，不改搜索数值逻辑。该失败、两次GDB诊断及全部原日志保留于验证证据。修复后6次在独立integration_v3身份下执行，未覆盖失败记录；正式1200次在修复及冻结后才启动。
+
+离线任务
+北京时间2026-12-04 23:36:57启动，全40算例每例30次=1200次，最多60并发。种子1354101..1354130，与历史A3测试相同编号，仅用于匹配比较，不读取旧解。
+控制器PID=1755040；已核PPid=1、独立session、无TTY、stdin=/dev/null、stdout/stderr持久日志。关闭Codex/SSH不影响服务器任务。
+先执行登记1200中的40个首重复，通过纯技术审计和新鲜容量核算后自动执行剩余1160；不依据成本/有效率调参或跳例，首40不另算附加重复。全量自然结束后自动独立审计。
+内存派发保留5GiB可用余量并为每worker预留1GiB，单6GiB/总自身90GiB/系统可用2GiB紧急保护；上限60，资源不足等待。磁盘5GiB余量，结束记录逐文件SHA后无损压缩，压缩后逐文件回读核对才释放原临时目录，不删除历史数据，不保存百万MC/FFT数组。
+核验快照：终末32/1200，rc0=32。这是启动快照，不是全量结论；rc0不等于独立科学有效。
+服务端根目录：/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_20261204
+协议SHA256：a746e562ca40aef2c011978ae7bcba507555c0595d4b5ad50268d92a393e0fe2
+二进制SHA256：331a0320516a581561a54dc0ecc27dc0d911d2f608bf73043b2d01a7763e166d
+
+解释边界
+本次按用户文档明确更换最终验收：CDF下界>=.99代替LSS。因此本消融不再声称保持原LSS终审。证书仅涉及原始有限样本的经验边际乘积分布和严格事件sum<T，不是未知真实分布可行性的统计保证。
+确定性评价器不代表随机种子与限时MILP搜索输出必然零方差；不预先承诺40/40零Std、全局最优或必然提速。
+Tier首中只是在所检排序候选中的选择，尚有未筛选候选、数值未知证书和有限预算；不能声称全局CCMCKP最优。本次同时改变认证早停和尾窗，不把全部差异只归于取消末尾MC。
+后续统计Best、Avg、sampleStd(ddof=1)、命中30次batchBest的次数及其条件平均首次认证时间、完整耗时；不足30独立有效的官方Avg/Std置空并披露失败，不给失败假成本。
+
+源码说明
+源码包根目录SOURCE_MANIFEST_SHA256.json为本版权威校验清单。source/CHECKSUMS_SHA256.json、source/README.md等按要求保留父版历史内容，不能用来覆盖本版根级清单与说明。
+Linux编译：cmake -S source -B build -DCMAKE_BUILD_TYPE=Release -DS10_GUROBI_INCLUDE=<SDK/include> -DS10_GUROBI_LIBRARY=<libgurobi.so>；cmake --build build --target ccmckp_s10 -j2。需GMP/Gurobi，保持默认-ffp-contract=off。
+单次：build/ccmckp_s10 --instance <原始算例目录> --capacity <T> --seed <种子> --rep <重复号> --seconds 600 --out <新目录> --search-flow be_ro_pure --manifest source/BENCHMARK_MANIFEST.json。
+生产完整进程计时由controller传入CCMCKP_LAUNCH_MONOTONIC并设置599.4秒保护；不能用内部runtime_before_save冒充完整耗时。
