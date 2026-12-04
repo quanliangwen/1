@@ -1,0 +1,42 @@
+B1_v2_4_Eval_LSS_Only：实现与两个小算例验证说明
+验证完成时间（北京时间）：2026-12-05 00:01:37
+
+当前状态：代码已修改、Release编译和6次小算例测试通过。未创建full40目录、未创建全量launcher、没有本版残留求解器或controller，不会自动扩展40×30。之前另行授权的FFT_CDF版本任务不因本次请求被修改或停止。
+
+实现范围
+从冻结B1_v2_4_A3独立复制99文件，原有95文件逐字节不变，修改be_ro_search.cpp、be_ro_time_budget.hpp、search.cpp、main.cpp四文件，新增lss_once_cache.hpp。父版源与结果不覆盖。
+RO建模、sym+sumfwd、原偏差/方差、adaptive Nlambda、资源数组可行性、8点粗扫、6轮二分、紧带4点Pool10与盒角、208-bit KKT见证均继承。移除本版生产路径的私有FFT对象/预计算/打分、native_check、精确整数CDF验收、锚点/Top5/FFT分层及末尾shortlist/report重抽。
+原evaluation.cpp/.hpp、rng.cpp/.hpp、RO数学与求解器源码字节完全不变。其他历史搜索流仍编译在统一二进制中，但LSS-only的be_ro_pure路径不执行其FFT/CDF方法；运行时断言oracle.calls==0且精确认证pool为空。
+每run一个LssEvaluator和登记seed的持续私有随机流；OnceLssCache在调用前预留选择向量键，完成后永久缓存原结果。低概率、预算中断、异常记录均不重抽；中断结果无概率，不作为通过。Pass1/2每Omega跨lambda只评成本最低#1，最多28个请求，命中缓存时不调用评价器；紧带入档不评价，Step4按精确成本升序请求缓存/新LSS，首个>=.99即停，空解才最多3轮对称分支扩展。
+不会在终审再次重抽，也不会用旧版本解/外部MIPstarts。本次所有候选来自当前原始样本及本次RO模型。
+延续总600s动态预算，598s停止新调用与LSS工作，尾窗2s用于保存/fsync/退出；外部599.4s保护。完整耗时从Popen前至实际退出，不clip。算法外审计/同随机流复现及后验CDF复核不计入算法时间，分别留证。
+
+两小算例结果（每例只有3次，非正式30次性能结论）
+LAB_3_5_30_ T=11：3/3通过；Best=Avg=18.630804987103，sampleStd=0.000000000000；命中Best3次的首次LSS通过均时0.117954s；完整耗时均值0.454227s（范围0.382964–0.595608s）；每次独立LSS调用8、缓存命中28。
+LAB_5_5_30_ T=11：3/3通过；Best=Avg=21.421782432684，sampleStd=0.000000000000；命中Best3次的首次LSS通过均时0.257935s；完整耗时均值0.883418s（范围0.773251–0.940935s）；每次独立LSS调用4、缓存命中27。
+6/6算法完成并通过独立来源/RO行约束/208-bit见证/半径网格/缓存轨迹/原LSS登记随机流复现核验；16项篡改均被拒绝；8项缓存场景与4项实际C++预算边界断言通过。
+LAB_3_5_30 T11走原LSS自带的小规模分支（30^3<1e7），不是强制百万MC；LAB_5_5_30 T11走原蒙特卡洛分支，共实际完成9次百万抽样调用，另有原快速拒绝。独立Python读者从相同登记seed按相同顺序复现已使用的随机流，概率逐次相等；没有新seed或额外概率抽样人群，复现不影响求解器输出。
+
+文档实施边界和必要解释
+1. 原LSS保留其快速拒绝和小组合分支，未为名称“纯MC”而改写原评价器。exact_cdf_used=false专指未调用原native_check/整数CDF模块；不能把LSS自身历史小规模分支误说为native整数CDF。
+2. 原零半径与0.05紧带下限/裁剪几何继续保留，没有套用示例中omega<=1e-6一律跳过的伪代码。这样避免悄然删掉A3本有的零半径候选。
+3. ordered_json原对称元数据复制循环使用已验证的只读快照，防新增日志字段触发嵌套迭代器失效；数学/候选/搜索决策不变。
+4. 首次核验脚本误把运行实际读取的cost/node/sample输入清单与含未读取dist元数据的完整manifest作整体相等比较而停止。该算法重复已经成功，不是算法失败，原日志保留。只新增校正验证器，核对完整实际文件集合及每文件SHA，同时维持冻结完整输入pins检查；原验证器及小测试协议不修改，原i01_r01输出与完整耗时复用，没有重跑/重抽。其余5次按原登记seed继续。校正有独立SHA收据。
+5. 本次复现只覆盖所测3/5组，独立LSS复现工具明确拒绝>=8组，不能冒称已验证全40例。后续全量前须将独立八路求和复现推广并验证；该限制不影响原C++评价器本身的全规模实现。本次未授权全量，保持未启动。
+
+算法外经验CDF复核（不回写LSS结果、不当验收门槛）
+按文档要求另备posthoc_empirical_cdf.py，使用独立整数多项式计数，给原有限样本边际乘积分布的严格sum<T概率上下界；已对6个输出（2个独立选择向量，重复共享证书）完成测试。6/6经验分布下界>=.99，0个被证实经验概率上界<.99，0个未知。算法原结果逐文件SHA保持不变。审计用时另计，不属于算法运行或额外MC。
+这不是未知真实分布的概率/统计置信保证，不能把经验乘积分布CDF称为“真实精确概率”。后续必须保留通过/确定低于阈值/未决三类，不能把未决算作通过或违反。6次容易算例中的0经验假阳性不代表总体违约率0。
+
+结论边界
+本轮是实现与技术冒烟，不认定已改善全部算例的Avg、Std或速度。取消FFT/CDF、改校准评价、惰性缓存、认证首停、备胎和尾窗共同构成文档要求的评价策略消融，不能将全部差异只归因于“末尾去LSS”单项；更不能称全局最优或未知真实分布可行性已保证。
+后续如用户授权再做40×30，需新登记冻结协议和必要的全规模独立LSS复现验证，不直接复用本次3次统计为30次正式结果。没有本版自动任务/自动全量代码。
+
+复现和交付
+权威本版源码校验清单为包根SOURCE_MANIFEST_SHA256.json。source/README.md、source/CHECKSUMS_SHA256.json等保留父版历史内容，本版优先遵循根说明和清单。
+Linux：cmake -S source -B build -DCMAKE_BUILD_TYPE=Release -DS10_GUROBI_INCLUDE=<SDK/include> -DS10_GUROBI_LIBRARY=<libgurobi.so>；cmake --build build --target ccmckp_s10 -j2；依赖GMP/Gurobi。
+运行：build/ccmckp_s10 --instance <原数据目录> --capacity <T> --seed <seed> --rep <rep> --seconds 600 --out <新目录> --search-flow be_ro_pure --manifest source/BENCHMARK_MANIFEST.json。
+测试脚本把CCMCKP_LAUNCH_MONOTONIC设为Popen前时钟，并设599.4秒外部保护；不能用内部runtime_before_save替代完整耗时。
+服务器根目录：/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_lss_only_20261204
+小测试协议SHA256：706c6dad11b5681fcd32fd663d9644f1bdf8aa8e7773ce7c65d3dbb95516ab0f
+二进制SHA256：bbad3a9a8807445f57ecac875e6e2d52de4da580261934251dade15b07244848
