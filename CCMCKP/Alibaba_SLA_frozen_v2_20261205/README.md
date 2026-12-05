@@ -15,10 +15,10 @@
 
 以下分卷组成完整 tar.gz，包含 13 个原始文件、全部处理后数据、脚本及审计材料。必须下载全部分卷，并校验 ARCHIVE_PARTS_SHA256.json。
 
-- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part001](https://github.com/quanliangwen/1/releases/download/untagged-48016a0ecfe1dd839d31/Alibaba_SLA_frozen_v2_20261205.tar.gz.part001) (1,073,741,824 bytes)
-- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part002](https://github.com/quanliangwen/1/releases/download/untagged-48016a0ecfe1dd839d31/Alibaba_SLA_frozen_v2_20261205.tar.gz.part002) (1,073,741,824 bytes)
-- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part003](https://github.com/quanliangwen/1/releases/download/untagged-48016a0ecfe1dd839d31/Alibaba_SLA_frozen_v2_20261205.tar.gz.part003) (524,400,501 bytes)
-- [ARCHIVE_PARTS_SHA256.json](https://github.com/quanliangwen/1/releases/download/untagged-48016a0ecfe1dd839d31/ARCHIVE_PARTS_SHA256.json) (851 bytes)
+- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part001](https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-sla-v2-20261205/Alibaba_SLA_frozen_v2_20261205.tar.gz.part001) (1,073,741,824 bytes)
+- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part002](https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-sla-v2-20261205/Alibaba_SLA_frozen_v2_20261205.tar.gz.part002) (1,073,741,824 bytes)
+- [Alibaba_SLA_frozen_v2_20261205.tar.gz.part003](https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-sla-v2-20261205/Alibaba_SLA_frozen_v2_20261205.tar.gz.part003) (524,400,501 bytes)
+- [ARCHIVE_PARTS_SHA256.json](https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-sla-v2-20261205/ARCHIVE_PARTS_SHA256.json) (851 bytes)
 
 Windows 合并与解压示例（在包含全部分卷的目录中运行）：
 
