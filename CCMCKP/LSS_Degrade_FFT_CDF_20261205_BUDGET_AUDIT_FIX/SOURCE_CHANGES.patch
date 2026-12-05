@@ -1,0 +1,146 @@
+--- original/worker.py
++++ fixed/worker.py
+@@ -11,11 +11,10 @@
+  args=p.parse_args();started=args.started;out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
+  # The controller supplies a monotonic origin taken BEFORE Popen.
+  deadline=started+args.limit-2.;ctx=None;result=None;failure=None;status='running';returned=None
+- from src.functions.run_budget import configure,check_budget,BudgetExpired
++ from src.functions.run_budget import configure,check_budget,BudgetExpired,arm,begin_cleanup
+  configure(deadline)
+- def expire(sig,frame):raise BudgetExpired('global wall signal')
+- signal.signal(signal.SIGALRM,expire);signal.setitimer(signal.ITIMER_REAL,max(.001,deadline-time.monotonic()))
+  try:
++  arm();check_budget()
+   import random,numpy as np
+   random.seed(args.seed);np.random.seed(args.seed)
+   from src.functions.func_solution_factor import Statistic_factor
+@@ -39,11 +38,12 @@
+    'variant_weighted':[float(values[2][0]),float(values[2][1]),[int(x) for x in values[2][2]]],
+    'original_evaluation_requests':int(values[4])}
+  except BudgetExpired:
++  begin_cleanup()
+   status='budget_return';returned=ctx.best if ctx else None
+  except Exception:
+   status='error';failure=traceback.format_exc();print(failure,flush=True)
+  finally:
+-  signal.setitimer(signal.ITIMER_REAL,0)
++  begin_cleanup()
+   if ctx:
+    ctx.close()
+   data={'algorithm':'LSS_Degrade_FFT_CDF','instance':args.instance,'capacity':args.capacity,'seed':args.seed,
+@@ -52,7 +52,8 @@
+    'valid_candidate':returned is not None and status!='error','primary_output':result,'stats':ctx.stats() if ctx else None,
+    'improvements':ctx.improvements if ctx else [],'initialization':'current raw samples; original utility constructor; lambda=5',
+    'legacy_MC_executed':False,'real_distribution_posthoc_executed':False,'historical_solutions':False,
+-   'time_limit_seconds':args.limit,'search_deadline_seconds':args.limit-2.,'worker_entry_from_controller_seconds':ENTRY-started}
++   'time_limit_seconds':args.limit,'search_deadline_seconds':args.limit-2.,'worker_entry_from_controller_seconds':ENTRY-started,
++   'budget_guard_revision':'one_shot_v1','cleanup_timer_disarmed':True,'supervisor_clock_required':True}
+   data['before_final_save_seconds']=time.monotonic()-started
+   target=out/'RESULT.json'
+   with target.open('x') as f:json.dump(data,f,separators=(',',':'));f.flush();os.fsync(f.fileno())
+--- original/cpp/CMakeLists.txt
++++ fixed/cpp/CMakeLists.txt
+@@ -5,3 +5,6 @@
+ target_compile_options(fft_cdf_adapter PRIVATE -O3 -Wall -Wextra -ffp-contract=off)
+ target_include_directories(fft_cdf_adapter PRIVATE third_party)
+ target_link_libraries(fft_cdf_adapter PRIVATE gmpxx gmp)
++add_executable(deadline_supervisor deadline_supervisor.cpp)
++target_compile_features(deadline_supervisor PRIVATE cxx_std_17)
++target_compile_options(deadline_supervisor PRIVATE -O2 -Wall -Wextra)
+--- original/src/functions/func_fft_exact_cdf.py
++++ fixed/src/functions/func_fft_exact_cdf.py
+@@ -4,7 +4,7 @@
+ """
+ import gzip,json,os,select,subprocess,time
+ from pathlib import Path
+-from src.functions.run_budget import check_budget,BudgetExpired
++from src.functions.run_budget import check_budget,BudgetExpired,commit_record
+ _context=None
+ class FftExactCdfContext:
+  def __init__(self,instance,binary,capacity,deadline,started,output,costs):
+@@ -31,19 +31,23 @@
+   if s in self.cache:self.cache_hits+=1;return self.cache[s][0]
+   self.process.stdin.write((json.dumps({'selection':s,'cap_seconds':min(90.,self.deadline-time.monotonic())})+'\n').encode())
+   z=self._read();assert tuple(z['selection'])==s
+-  z['finish_seconds']=time.monotonic()-self.started
+-  c=0.
+-  for j in s:c+=float(self.costs[j])
+-  z['cost']=c
+-  self.states[z['state']]=self.states.get(z['state'],0)+1
+-  cert=z.get('certificate')
+-  if z['state']=='accepted':
+-   assert cert and int(cert['lower_numerator'])*100>=99*int(cert['denominator'])
+-   if self.best is None or c<self.best['cost']:
+-    self.best=dict(z);self.improvements.append({'selection':list(s),'cost':c,'first_seconds':z['finish_seconds']})
+-   self.best_records[s]=z
+-  self.log.write(json.dumps(z,separators=(',',':'))+'\n')
+-  p=float(z['probability']);self.cache[s]=(p,z['state'])
++  with commit_record():
++   z['finish_seconds']=time.monotonic()-self.started
++   c=0.
++   for j in s:c+=float(self.costs[j])
++   z['cost']=c
++   cert=z.get('certificate')
++   if z['state']=='accepted':
++    assert cert and int(cert['lower_numerator'])*100>=99*int(cert['denominator'])
++   # Trace, cache and best-so-far form one compact commit. A deadline cannot
++   # leave a returned best that was never recorded in the evidence stream.
++   self.log.write(json.dumps(z,separators=(',',':'))+'\n')
++   p=float(z['probability']);self.cache[s]=(p,z['state'])
++   self.states[z['state']]=self.states.get(z['state'],0)+1
++   if z['state']=='accepted':
++    if self.best is None or c<self.best['cost']:
++     self.best=dict(z);self.improvements.append({'selection':list(s),'cost':c,'first_seconds':z['finish_seconds']})
++    self.best_records[s]=z
+   return p
+  def record(self,s):return self.best_records.get(tuple(int(x) for x in s))
+  def close(self):
+--- original/src/functions/run_budget.py
++++ fixed/src/functions/run_budget.py
+@@ -1,8 +1,41 @@
+-import time
+-_deadline=float('inf')
++"""One-shot expiration shared by cooperative checks and asynchronous signals.
++The expired flag is set BEFORE disarming/raising, so an already-delivered
++second signal cannot interrupt the exception handler. Cleanup is never armed.
++"""
++import time,signal
++from contextlib import contextmanager
++_deadline=float('inf');_expired=False;_closing=False;_depth=0;_requested=False
+ class BudgetExpired(RuntimeError):pass
+ def configure(deadline):
+- global _deadline
+- _deadline=deadline
++ global _deadline,_expired,_closing,_depth,_requested
++ _deadline=deadline;_expired=False;_closing=False;_depth=0;_requested=False
++def _raise_once(reason):
++ global _expired
++ _expired=True
++ signal.setitimer(signal.ITIMER_REAL,0)
++ raise BudgetExpired(reason)
++def _handle(signum,frame):
++ global _requested
++ if _closing or _expired:return
++ if _depth:
++  _requested=True;signal.setitimer(signal.ITIMER_REAL,0);return
++ _raise_once('one-shot global wall signal')
++def arm():
++ signal.signal(signal.SIGALRM,_handle);signal.signal(signal.SIGUSR1,_handle)
++ signal.setitimer(signal.ITIMER_REAL,max(.001,_deadline-time.monotonic()))
++def begin_cleanup():
++ global _closing
++ _closing=True
++ signal.setitimer(signal.ITIMER_REAL,0)
+ def check_budget():
+- if time.monotonic()>=_deadline:raise BudgetExpired('global search deadline')
++ if _closing:return
++ if _expired or _requested or time.monotonic()>=_deadline:_raise_once('global search deadline')
++@contextmanager
++def commit_record():
++ """Delay budget exceptions only across a single compact evidence commit."""
++ global _depth
++ _depth+=1
++ try:yield
++ finally:
++  _depth-=1
++  if not _depth and not _closing:check_budget()

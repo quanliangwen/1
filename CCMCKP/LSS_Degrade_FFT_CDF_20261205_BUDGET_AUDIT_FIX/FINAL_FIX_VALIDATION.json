@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "old_results_files_SHA_unchanged": 6054,
+  "new_regression_runs": 11,
+  "new_full600_large_runs": 1,
+  "full1200_rerun": false,
+  "source_pins": 48,
+  "modified_old_source_files": [
+    "worker.py",
+    "cpp/CMakeLists.txt",
+    "src/functions/func_fft_exact_cdf.py",
+    "src/functions/run_budget.py"
+  ],
+  "unchanged_old_source_files": 36,
+  "search_and_probability_kernels_unchanged": true,
+  "old_audit": {
+    "terminal": 1200,
+    "strict_valid": 1159,
+    "strict_invalid": 41,
+    "seconds": 135.92972408491187,
+    "error_counts": {
+      "recorded_whole_over600_not_rewritten": 27,
+      "incomplete_or_error_result_status": 4,
+      "no_original_certified_output": 4,
+      "process_exit_nonzero": 16,
+      "trace_decode:BadGzipFile('CRC check failed 0x5ec3c66c != 0x48d6e92a')": 1
+    },
+    "diagnostic_recoveries": 4
+  },
+  "complete_30_valid_cases": 30,
+  "CRC_error_records": [
+    "i20_r04"
+  ],
+  "old_exception_wall_overlap": 3,
+  "actual600_regression": {
+    "label": "original_failing_case40_rep04_600s",
+    "rc": 0,
+    "status": "budget_return",
+    "cost": 304.52466058993696,
+    "observed_wall": 598.0900333549362,
+    "native_clock": {
+      "clock": "native_MONOTONIC_no_Python_GIL",
+      "started": 1489231.613849922,
+      "child_pid": 1949215,
+      "supervisor_pid": 1949214,
+      "limit_seconds": 600,
+      "soft_seconds": 598,
+      "hard_seconds": 599,
+      "child_exit_seconds": 598.0811425878201,
+      "algorithm_complete_seconds": 598.0853420658968,
+      "includes_all_child_exit_and_log_fsync": true,
+      "descendants_reaped": 0,
+      "all_descendants_reaped": true,
+      "child_rc": 0,
+      "hard_killed": false,
+      "soft_signal_sent": true,
+      "termination_reason": "normal",
+      "within_limit": true
+    }
+  },
+  "stress_mock_concurrency": 60,
+  "real_regression_max_concurrency": 6,
+  "no_future_full_launch": true
+}
