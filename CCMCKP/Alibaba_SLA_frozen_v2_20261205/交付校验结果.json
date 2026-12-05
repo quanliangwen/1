@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-05T14:54:34.679740+00:00",
+  "all_manifest_files_SHA_verified": 4864,
+  "manifest_sha256": "a613d6854f0b6a9165eb2455dce4f533a9f9b07f5de6eb0cd8cbaae42a93dd87",
+  "parent_v1_manifest_sha256": "eb98569b2c6bf9ee3c7a11db3eafb683ede46ccdb5bc7412e1c262100b1b0169",
+  "unchanged_parent_files": 4848,
+  "intentionally_changed_parent_files": [
+    "DATASET_METADATA.json",
+    "processed/benchmarks/ALI_10_10_500_/instance_meta.json",
+    "processed/benchmarks/ALI_20_10_500_/instance_meta.json",
+    "processed/benchmarks/ALI_30_10_500_/instance_meta.json",
+    "processed/benchmarks/ALI_50_10_500_/instance_meta.json",
+    "processed/benchmarks/BENCHMARK_MANIFEST.json",
+    "processed/benchmarks/CASES.json",
+    "README_数据说明.md",
+    "验证本地数据.py"
+  ],
+  "SLA_v2_all8_pass": true,
+  "SLA_status": "PASS_EXACT_CDF_UNIFIED_INTEGER_V2",
+  "independent_exact_integer_convolution_verification": "PASS",
+  "cases": [
+    {
+      "instance": "ALI_10_10_500_",
+      "intensity": "tight",
+      "T": 211,
+      "safe_probability": 0.9977387668283083,
+      "cheap_probability": 0.9224672142706366
+    },
+    {
+      "instance": "ALI_10_10_500_",
+      "intensity": "loose",
+      "T": 242,
+      "safe_probability": 0.9979946643844263,
+      "cheap_probability": 0.9356566117698529
+    },
+    {
+      "instance": "ALI_20_10_500_",
+      "intensity": "tight",
+      "T": 245,
+      "safe_probability": 0.9977794870487472,
+      "cheap_probability": 0.9100507128699246
+    },
+    {
+      "instance": "ALI_20_10_500_",
+      "intensity": "loose",
+      "T": 284,
+      "safe_probability": 0.99882954177644,
+      "cheap_probability": 0.9292062077825892
+    },
+    {
+      "instance": "ALI_30_10_500_",
+      "intensity": "tight",
+      "T": 261,
+      "safe_probability": 0.9978458007306811,
+      "cheap_probability": 0.9041017813367849
+    },
+    {
+      "instance": "ALI_30_10_500_",
+      "intensity": "loose",
+      "T": 304,
+      "safe_probability": 0.9993205737174773,
+      "cheap_probability": 0.9267984435982631
+    },
+    {
+      "instance": "ALI_50_10_500_",
+      "intensity": "tight",
+      "T": 341,
+      "safe_probability": 0.9992784894953346,
+      "cheap_probability": 0.8107531885902596
+    },
+    {
+      "instance": "ALI_50_10_500_",
+      "intensity": "loose",
+      "T": 427,
+      "safe_probability": 0.9999834327712389,
+      "cheap_probability": 0.8867360423269076
+    }
+  ],
+  "raw_files": 13,
+  "training_options": 1100,
+  "unique_future_options": 500,
+  "unique_future_observations": 25582945,
+  "future_roundtrip_verification": "PASS",
+  "observed_future_hardlinks": 1100,
+  "byte_identical_fallback_copies": 0,
+  "v1_content_unchanged": true,
+  "v1_original_verifier_status": "FAIL_PREEXISTING_SAMEFILE_ASSERTION",
+  "baseline_exception": "Preexisting v1 physical hardlink declaration mismatch; all source content hashes pass.",
+  "solver_executed": false,
+  "elapsed_seconds": 27.062999999994645
+}

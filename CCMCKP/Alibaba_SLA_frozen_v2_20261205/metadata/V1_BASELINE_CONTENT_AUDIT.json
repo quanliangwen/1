@@ -1,0 +1,18 @@
+{
+  "status": "PASS_CONTENT_INTEGRITY_WITH_PREEXISTING_LINK_LAYOUT_DISCREPANCY",
+  "all_manifest_files_SHA_verified": 4857,
+  "manifest_sha256": "eb98569b2c6bf9ee3c7a11db3eafb683ede46ccdb5bc7412e1c262100b1b0169",
+  "declared_future_hardlinks": 1100,
+  "observed_future_hardlinks": 0,
+  "byte_identical_independent_holdout_copies": 1100,
+  "mismatch_examples": [
+    "processed/holdout/ALI_10_10_500_/0_holdout.txt",
+    "processed/holdout/ALI_10_10_500_/10_holdout.txt",
+    "processed/holdout/ALI_10_10_500_/20_holdout.txt",
+    "processed/holdout/ALI_10_10_500_/30_holdout.txt",
+    "processed/holdout/ALI_10_10_500_/40_holdout.txt"
+  ],
+  "original_verifier_status": "FAIL_PREEXISTING_SAMEFILE_ASSERTION",
+  "original_directory_modified": false,
+  "elapsed_seconds": 17.171000000002095
+}

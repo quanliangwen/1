@@ -1,0 +1,119 @@
+{
+  "schema": "Alibaba_CCMCKP_local_data_delivery_v2_SLA_frozen",
+  "utc": "2026-12-05T14:52:58.960608+00:00",
+  "raw_files": [
+    {
+      "name": "CallGraph_0.tar.gz",
+      "bytes": 223061338,
+      "sha256": "df1fff9628d9e993440b2826912aa37e71d37cbddf9b9249389b2b71afbad2f9",
+      "source": "Original read-only raw archive supplied with task"
+    },
+    {
+      "name": "fetchData_v2022.sh",
+      "bytes": 1728,
+      "sha256": "39a4c1e87e56762469221d3b58b17f4b9552cd6d1f3daba3821e7f451821c1a2",
+      "source": "Original read-only raw archive supplied with task"
+    },
+    {
+      "name": "MSMetricsUpdate_0.tar.gz",
+      "bytes": 372653302,
+      "sha256": "479e0cda9fdd8270aad077c334994e7933794b7833cddf0a4597706008558613",
+      "source": "Original read-only raw archive supplied with task"
+    },
+    {
+      "name": "README_v2022.md",
+      "bytes": 9824,
+      "sha256": "55b584d42a32acaa5e9a149c831f1cc88bf87aba475eb028b48ad10cb11b2f78",
+      "source": "Original read-only raw archive supplied with task"
+    },
+    {
+      "name": "CallGraph_1.tar.gz",
+      "bytes": 219905853,
+      "sha256": "09c1b0939b0537c6705291df13fc269230f5ff0b1e7963e13b3e5200c1b76176",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_1.tar.gz"
+    },
+    {
+      "name": "CallGraph_2.tar.gz",
+      "bytes": 217835530,
+      "sha256": "aa8e56392d8b74eb8fbccd7fdf6172b45ae081072f2902150c784cf09bd3cc11",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_2.tar.gz"
+    },
+    {
+      "name": "CallGraph_3.tar.gz",
+      "bytes": 216653803,
+      "sha256": "2c2b3af818090e735e5f455a668eb539d932ca31d8e6e33fb0534a42bb1a22ed",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_3.tar.gz"
+    },
+    {
+      "name": "CallGraph_4.tar.gz",
+      "bytes": 211912180,
+      "sha256": "3c73aa78d1c6597ab3254c883dcbd2b433af03ca8940387f0173b9f6bb3b4952",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_4.tar.gz"
+    },
+    {
+      "name": "CallGraph_5.tar.gz",
+      "bytes": 212068884,
+      "sha256": "075ef2c066ac3ff594f94d12570409cbdac8d766c88bbf860963c0cdf69cd47c",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_5.tar.gz"
+    },
+    {
+      "name": "CallGraph_6.tar.gz",
+      "bytes": 207883307,
+      "sha256": "71ba9dd30fb86ef93c1ec377fd80872c2a6a58f107fb6d4e4352ac2fee61675c",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_6.tar.gz"
+    },
+    {
+      "name": "CallGraph_7.tar.gz",
+      "bytes": 210130258,
+      "sha256": "b310128192b5bf248943ef56061ad48e3faee5da534d4ed7374034b0c04f31b6",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_7.tar.gz"
+    },
+    {
+      "name": "CallGraph_8.tar.gz",
+      "bytes": 209044530,
+      "sha256": "558a0927328b6186b897963284c4186617e1c82d6bdd8c6dd20a22162d79247e",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_8.tar.gz"
+    },
+    {
+      "name": "CallGraph_9.tar.gz",
+      "bytes": 208443418,
+      "sha256": "0f5ec27c5eb22cea830578c50e57c687ebdc769b21bcdbd3e1fa9846355a2d74",
+      "source": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2022MicroservicesTraces/CallGraph/CallGraph_9.tar.gz"
+    }
+  ],
+  "raw_bytes": 2509603955,
+  "training_scales": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "options_per_service": 10,
+  "training_samples_per_option": 500,
+  "training_input_option_files": 1100,
+  "unique_training_source_options": 500,
+  "unique_future_source_options": 500,
+  "unique_future_observations": 25582945,
+  "minimum_future_observations": 1248,
+  "training_window_ms": [
+    0,
+    90000
+  ],
+  "training_end_exclusive": true,
+  "future_window_ms": [
+    90000,
+    1800000
+  ],
+  "future_end_exclusive": true,
+  "future_text_order": "timestamp ascending, then encoded source record ID",
+  "future_text_hardlinks": 1100,
+  "future_text_physical_fallback_copies": 0,
+  "SLA_status": "PASS_EXACT_CDF_UNIFIED_INTEGER_V2",
+  "algorithm_runs_started": 0,
+  "parent_preparation_commit": "9956c36b1b5eb14388dbac7283c31b7d11bdcac6",
+  "original_sources_modified": false,
+  "parent_v1_manifest_sha256": "eb98569b2c6bf9ee3c7a11db3eafb683ede46ccdb5bc7412e1c262100b1b0169",
+  "SLA_policy": "Exact integer-CDF train-only calibration: ceil(L_safe(q995) + {0.25, 0.55} * (U_cheap(q95) - L_safe(q995))); strict event sum < T; zero holdout/solver leakage",
+  "baseline_v1_original_verifier_status": "FAIL_PREEXISTING_SAMEFILE_ASSERTION",
+  "baseline_v1_content_integrity_status": "PASS"
+}
