@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "stage": "B1_EVAL_LSS_ONLY_FULL40_RESULTS_FINAL",
+  "excel_summary_numeric_cells_verified": 320,
+  "excel_detail_cells_verified": 14400,
+  "original_files_SHA_verified": 7200,
+  "independent_valid": 1200,
+  "FFT_calls": 0,
+  "exact_CDF_calls": 0,
+  "LSS_acceptance_unchanged": true,
+  "once_only_LSS_verified": true,
+  "over_600_seconds": 0,
+  "visual_review": "PASS: summary, large cases and detail PNGs inspected; legible headers and numeric formats; no clipping",
+  "source_and_input_freeze_verified": true,
+  "full_original_records_retained": true,
+  "no_solver_or_MC_or_math_rerun": true,
+  "workbook_QA": {
+    "status": "PASS",
+    "creator": "@oai/artifact-tool",
+    "workbook_path": "E:\\codex\\CCMCKP_Eval_LSS_Only_全量结果_20261205\\outputs\\lss_only_final_results_20261205\\B1_v2_4_Eval_LSS_Only_全40例1200次_结果汇总.xlsx",
+    "sheets": 2,
+    "detail_rows": 1200,
+    "summary_numeric_cells_checked": 320,
+    "max_delta": 7.226896453227138e-14,
+    "recalculation_tests": [
+      "cost -> Avg",
+      "incomplete validity -> unavailable official Avg",
+      "missing cost exposed",
+      "missing first time exposed",
+      "conditional Best mean and nonhit exclusion",
+      "synthetic nonhit excluded; 29-hit mean verified; inputs restored",
+      "no fake failure costs or first times; failed attempt full clocks retained"
+    ],
+    "independent_valid": 1200,
+    "failed_attempts": 0
+  }
+}
