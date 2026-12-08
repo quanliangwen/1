@@ -1,0 +1,154 @@
+{
+  "utc": "2026-12-08T09:40:42.606828+00:00",
+  "state": {
+    "utc": "2026-12-08T09:40:36.298751+00:00",
+    "pid": 2461045,
+    "completed": 42,
+    "active": 4,
+    "auditing": 14,
+    "pending": 1140,
+    "valid": 42,
+    "peak_active": 60,
+    "available_GiB": 107.25347900390625,
+    "disk_free_GiB": 6.031352996826172,
+    "active_identities": [
+      "i37_r01",
+      "i38_r01",
+      "i39_r01",
+      "i40_r01"
+    ],
+    "first_wave_passed": false,
+    "stop_requested": false
+  },
+  "actors": [
+    {
+      "pid": 2461045,
+      "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/controller_custom.py ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "1"
+    },
+    {
+      "pid": 2461250,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/deadline_supervisor --started 1732182.206064178 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i38_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i38_r01 --started 1732182.206064178 --seconds 600 ",
+      "session": 2461250,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2461252,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i38_r01 --started 1732182.206064178 --seconds 600 ",
+      "session": 2461250,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461250"
+    },
+    {
+      "pid": 2461256,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/deadline_supervisor --started 1732182.217912427 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i39_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i39_r01 --started 1732182.217912427 --seconds 600 ",
+      "session": 2461256,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2461258,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i39_r01 --started 1732182.217912427 --seconds 600 ",
+      "session": 2461256,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461256"
+    },
+    {
+      "pid": 2464310,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i20_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i20_r01 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i20_r01.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464335,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i20_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i20_r02 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i20_r02.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464491,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i36_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i36_r01 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i36_r01.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464499,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i17_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i17_r01 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i17_r01.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464506,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i38_r01 --started 1732182.206064178 --seconds 600 ",
+      "session": 2461250,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461252"
+    },
+    {
+      "pid": 2464509,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i17_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i17_r02 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i17_r02.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464518,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i19_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i19_r01 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i19_r01.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464560,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i19_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i19_r02 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i19_r02.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    },
+    {
+      "pid": 2464585,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/build/ccmckp_custom_exact --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i39_r01 --started 1732182.217912427 --seconds 600 ",
+      "session": 2461256,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461258"
+    },
+    {
+      "pid": 2464586,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/audit_custom.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/outcomes/i18_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/runs/i18_r01 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/full40_20261208/clocks/i18_r01.json ",
+      "session": 2461045,
+      "tty_field": "0",
+      "stdin": "/dev/null",
+      "ppid": "2461045"
+    }
+  ],
+  "source_pins_verified": 46,
+  "outcomes": 58,
+  "audited": 46,
+  "valid": 46,
+  "audit_errors": [],
+  "whole_over600": [],
+  "disk_free_GiB": 6.030269622802734,
+  "available_GiB": 107.23155975341797,
+  "controller_log_tail": ""
+}

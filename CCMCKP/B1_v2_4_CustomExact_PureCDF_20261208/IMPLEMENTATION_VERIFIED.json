@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "stage": "PureCDF_implementation_smoke_offline",
+  "full1200_completed_claim": false,
+  "zero_FFT_symbols_verified": true,
+  "smoke_runs": 6,
+  "smoke_valid": 6,
+  "new_wrapper_checks": {
+    "pass": true,
+    "checks": 20,
+    "resume_completed_scale": 1048576,
+    "scope": "new evaluator wrapper/cache/tri-state only; inherited engine not rerun"
+  },
+  "inherited_frozen_files": 16,
+  "frozen_source_pins": 46,
+  "frozen_input_pins": 3660,
+  "protocol_sha256": "76b2b03a2c2f06444a25622b0282becfe5eeefddb4dd75dd9c38c5e0ae186db2",
+  "controller": {
+    "pid": 2461045,
+    "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_custom_exact_purecdf_20261208/controller_custom.py ",
+    "session": 2461045,
+    "tty_field": "0",
+    "stdin": "/dev/null",
+    "ppid": "1"
+  },
+  "launch_state": {
+    "utc": "2026-12-08T09:40:36.298751+00:00",
+    "pid": 2461045,
+    "completed": 42,
+    "active": 4,
+    "auditing": 14,
+    "pending": 1140,
+    "valid": 42,
+    "peak_active": 60,
+    "available_GiB": 107.25347900390625,
+    "disk_free_GiB": 6.031352996826172,
+    "active_identities": [
+      "i37_r01",
+      "i38_r01",
+      "i39_r01",
+      "i40_r01"
+    ],
+    "first_wave_passed": false,
+    "stop_requested": false
+  },
+  "audit_errors": [],
+  "whole_over600": [],
+  "version": "B1_v2_4_CustomExact_PureCDF",
+  "design_adaptations": [
+    "use inherited GMP integer CDF instead of sample double-DP pseudocode",
+    "query guided limit1.5 and leaf cap64 are explicit additional design changes; not FFT-only causal effect",
+    "no full CCMCKP or first-accepted global optimality claim",
+    "upper/lower ambiguity retained; completed scales never recomputed; interrupted scale may retry",
+    "disk headroom2GiB and double observed-record forecast; memory headroom stays5GiB"
+  ],
+  "no_new_MC": true,
+  "CDF_bound_arithmetic": "inherited exact GMP integer count; never float-DP decisions"
+}
