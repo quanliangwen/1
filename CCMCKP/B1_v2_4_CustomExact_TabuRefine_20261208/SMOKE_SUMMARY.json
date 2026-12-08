@@ -1,0 +1,514 @@
+{
+  "runs": 6,
+  "valid": 6,
+  "rows": [
+    {
+      "identity": "i01_r01",
+      "case": {
+        "index": 1,
+        "instance": "LAB_3_5_30_",
+        "tmax": 11.0
+      },
+      "rep": 1,
+      "seed": 1354101,
+      "rc": 0,
+      "whole_seconds": 0.35263016587123275,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.10018808604218066,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "faf61eb57e7d3bb6c7c94e3baca4b1e484dd12489f9a6bfb3c90e5226486a500",
+            "bytes": 192456
+          },
+          "RESULT.json": {
+            "sha256": "f813e24426915d3e2e53ac67ec7654c1817e57c95423fc5210ae46fc57b8e019",
+            "bytes": 1108
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "queries": 433,
+        "cdf_certificates_recomputed": 2,
+        "whole_seconds": 0.35263016587123275,
+        "custom_stats": {
+          "root_pruned_count": 56,
+          "avg_removed_item_ratio": 0.44311008468052376,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.047053336864337325,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.1988941258750856,
+          "finish_sec": 0.30150317400693893,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.10260979807935655,
+          "selected_seeds": [
+            [
+              12,
+              10,
+              5
+            ],
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "seeds_run": 2,
+          "iters_done": 22,
+          "fft_evals_1opt": 32,
+          "fft_evals_2opt": 10,
+          "cache_hits": 275,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 18.630804987102678,
+          "best_tabu_fft_cost": 18.630804987102678,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 0.9711322919465601
+      }
+    },
+    {
+      "identity": "i01_r02",
+      "case": {
+        "index": 1,
+        "instance": "LAB_3_5_30_",
+        "tmax": 11.0
+      },
+      "rep": 2,
+      "seed": 1354102,
+      "rc": 0,
+      "whole_seconds": 0.355927431024611,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.10120651498436928,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "b29bdba3763b7417870a46f8d9055772b88fb0bcd7c8a9847058e34f5ed2f38d",
+            "bytes": 192073
+          },
+          "RESULT.json": {
+            "sha256": "baae1ac1e519c2b66c18822f453d0cda3ac733969479aafba751dfc20c5ab568",
+            "bytes": 1106
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "queries": 433,
+        "cdf_certificates_recomputed": 2,
+        "whole_seconds": 0.355927431024611,
+        "custom_stats": {
+          "root_pruned_count": 56,
+          "avg_removed_item_ratio": 0.44311008468052376,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.045725564705207944,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.1983427859377116,
+          "finish_sec": 0.3036383450962603,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.10529700899496675,
+          "selected_seeds": [
+            [
+              12,
+              10,
+              5
+            ],
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "seeds_run": 2,
+          "iters_done": 22,
+          "fft_evals_1opt": 32,
+          "fft_evals_2opt": 10,
+          "cache_hits": 275,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 18.630804987102678,
+          "best_tabu_fft_cost": 18.630804987102678,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 0.9648331149946898
+      }
+    },
+    {
+      "identity": "i01_r03",
+      "case": {
+        "index": 1,
+        "instance": "LAB_3_5_30_",
+        "tmax": 11.0
+      },
+      "rep": 3,
+      "seed": 1354103,
+      "rc": 0,
+      "whole_seconds": 0.3583365718368441,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.0987798620481044,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "d8fb72ddcfebcad1bffdb9a7bc7a122f794dd686efd922f663a7682bda91d006",
+            "bytes": 192264
+          },
+          "RESULT.json": {
+            "sha256": "1bb15f4d7dd1f0c69720dd7386c44a3c54102535cd23727963c5ba7dd9fee15d",
+            "bytes": 1105
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "queries": 433,
+        "cdf_certificates_recomputed": 2,
+        "whole_seconds": 0.3583365718368441,
+        "custom_stats": {
+          "root_pruned_count": 56,
+          "avg_removed_item_ratio": 0.44311008468052376,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.046104642329737544,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.19608223997056484,
+          "finish_sec": 0.30180682498030365,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.10572634497657418,
+          "selected_seeds": [
+            [
+              12,
+              10,
+              5
+            ],
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "seeds_run": 2,
+          "iters_done": 22,
+          "fft_evals_1opt": 32,
+          "fft_evals_2opt": 10,
+          "cache_hits": 275,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 18.630804987102678,
+          "best_tabu_fft_cost": 18.630804987102678,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 0.9929721381049603
+      }
+    },
+    {
+      "identity": "i27_r01",
+      "case": {
+        "index": 27,
+        "instance": "APP_5_10_30_",
+        "tmax": 16.0
+      },
+      "rep": 1,
+      "seed": 1354101,
+      "rc": 0,
+      "whole_seconds": 1.1880858819931746,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 26.063997501937212,
+        "first_returned_cost_seconds": 0.3797648320905864,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "df317a7d20d42fe751f96179f295cf0cd1ca8848ccd5dc0ddeccb7d6a0608139",
+            "bytes": 343270
+          },
+          "RESULT.json": {
+            "sha256": "0a8002e89fa99c3dc7ea2a4db2c2506dc8af20ebb0d4a18a5e529b6ef84f6f87",
+            "bytes": 1094
+          }
+        },
+        "exact_cost": "58690904718754987/2251799813685248",
+        "selection": [
+          15,
+          46,
+          47,
+          3,
+          39
+        ],
+        "queries": 721,
+        "cdf_certificates_recomputed": 1,
+        "whole_seconds": 1.1880858819931746,
+        "custom_stats": {
+          "root_pruned_count": 84,
+          "avg_removed_item_ratio": 0.5759223300970864,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.39100718777626753,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.8397342660464346,
+          "finish_sec": 1.0982840780634433,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.2585516020189971,
+          "selected_seeds": [
+            [
+              15,
+              46,
+              47,
+              3,
+              39
+            ]
+          ],
+          "seeds_run": 1,
+          "iters_done": 11,
+          "fft_evals_1opt": 121,
+          "fft_evals_2opt": 35,
+          "cache_hits": 420,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 26.063997501937212,
+          "best_tabu_fft_cost": 26.063997501937212,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 3.6299547681119293
+      }
+    },
+    {
+      "identity": "i27_r02",
+      "case": {
+        "index": 27,
+        "instance": "APP_5_10_30_",
+        "tmax": 16.0
+      },
+      "rep": 2,
+      "seed": 1354102,
+      "rc": 0,
+      "whole_seconds": 1.1910704039037228,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 26.063997501937212,
+        "first_returned_cost_seconds": 0.38006893382407725,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "061ed621a2a36f8288d532cca9db936a6303a301f1ce0fe147b211037207a107",
+            "bytes": 343137
+          },
+          "RESULT.json": {
+            "sha256": "f25e2057bb372e8303f3a9678381456e78bf0eb224753c0c9270396ce73d15ab",
+            "bytes": 1094
+          }
+        },
+        "exact_cost": "58690904718754987/2251799813685248",
+        "selection": [
+          15,
+          46,
+          47,
+          3,
+          39
+        ],
+        "queries": 721,
+        "cdf_certificates_recomputed": 1,
+        "whole_seconds": 1.1910704039037228,
+        "custom_stats": {
+          "root_pruned_count": 84,
+          "avg_removed_item_ratio": 0.5759223300970864,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.3913932016585022,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.8384427069686353,
+          "finish_sec": 1.0944556428585202,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.25601475592702627,
+          "selected_seeds": [
+            [
+              15,
+              46,
+              47,
+              3,
+              39
+            ]
+          ],
+          "seeds_run": 1,
+          "iters_done": 11,
+          "fft_evals_1opt": 121,
+          "fft_evals_2opt": 35,
+          "cache_hits": 420,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 26.063997501937212,
+          "best_tabu_fft_cost": 26.063997501937212,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 3.5843903759960085
+      }
+    },
+    {
+      "identity": "i27_r03",
+      "case": {
+        "index": 27,
+        "instance": "APP_5_10_30_",
+        "tmax": 16.0
+      },
+      "rep": 3,
+      "seed": 1354103,
+      "rc": 0,
+      "whole_seconds": 1.1969375261105597,
+      "termination_reason": null,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 26.063997501937212,
+        "first_returned_cost_seconds": 0.3797837230376899,
+        "output_files": {
+          "S10_search.json.gz": {
+            "sha256": "1ad81877b8c418181e94a4aa65d62f8fb5b64abc46c3d748821726bc97166920",
+            "bytes": 343626
+          },
+          "RESULT.json": {
+            "sha256": "84f223ab5e1b358a51b388ab8a844ea97b5b7251306e8b4f4f06d31f33df70e7",
+            "bytes": 1093
+          }
+        },
+        "exact_cost": "58690904718754987/2251799813685248",
+        "selection": [
+          15,
+          46,
+          47,
+          3,
+          39
+        ],
+        "queries": 721,
+        "cdf_certificates_recomputed": 1,
+        "whole_seconds": 1.1969375261105597,
+        "custom_stats": {
+          "root_pruned_count": 84,
+          "avg_removed_item_ratio": 0.5759223300970864,
+          "fft_leaf_evals": 0,
+          "query_timeouts": 0,
+          "query_leaf_caps": 0,
+          "ro_sweep_sec": 0.3914312699344009,
+          "rational_pruning": true,
+          "commercial_solver_used": false,
+          "full_CCMCKP_optimality_claim": false,
+          "dominance_disabled_in_guided": true,
+          "rejected_leaves_compactly_retained": true
+        },
+        "tabu_stats": {
+          "solver_mode": "custom_exact_ro_warmstart_tabu_refine",
+          "strict_ro_witness": false,
+          "start_sec": 0.8392846989445388,
+          "finish_sec": 1.0974535760469735,
+          "cap_seconds": 4.0,
+          "elapsed_sec": 0.2581709970254451,
+          "selected_seeds": [
+            [
+              15,
+              46,
+              47,
+              3,
+              39
+            ]
+          ],
+          "seeds_run": 1,
+          "iters_done": 11,
+          "fft_evals_1opt": 121,
+          "fft_evals_2opt": 35,
+          "cache_hits": 420,
+          "new_cands_added": 1,
+          "two_opt_hits": 0,
+          "best_ro_fft_cost": 26.063997501937212,
+          "best_tabu_fft_cost": 26.063997501937212,
+          "monotonic_scope": "current-run already CDF-certified RO incumbent retained; no cross-run time-truncated guarantee",
+          "zero_std_guarantee": false
+        },
+        "winner_source": "ro_exact",
+        "tabu_cost_gain": 0.0,
+        "audit_seconds": 3.6906425021588802
+      }
+    }
+  ],
+  "pass": true
+}
