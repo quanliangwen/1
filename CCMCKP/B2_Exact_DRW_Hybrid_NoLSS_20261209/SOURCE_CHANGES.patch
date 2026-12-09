@@ -1,0 +1,202 @@
+--- DRW_parent/be_ro_search.cpp
++++ DRW_NoLSS/be_ro_search.cpp
+@@ -22,13 +22,13 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_Exact_DRW_Hybrid"},{"algorithm_version","B1_Exact_DRW_Hybrid"},{"subproblem_solver","DyerRihaWalker_1995_Lagrangian_ParetoDP_Hybrid"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-Exact-DRW-Hybrid-dual-dynamic-budget"},
+-  {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B2_Exact_DRW_Hybrid_NoLSS"},{"algorithm_version","B2_Exact_DRW_Hybrid_NoLSS"},{"subproblem_solver","DyerRihaWalker_1995_Lagrangian_ParetoDP_Hybrid"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B2-Exact-DRW-Hybrid-NoLSS-FFT-CDF"},
++  {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+   {"shortlist_safe_anchor_protected",false},{"global_coarse_retained",true},
+   {"top1_choice_only",true},{"local_bisection_monotonicity_guarantee",false},
+-  {"grid_resolution_is_complete",false},{"beta","19/20"},{"K",5},{"tail_count",w.tail_count},
++  {"grid_resolution_is_complete",false},{"beta","19/20"},{"K",1},{"tail_count",w.tail_count},
+   {"samples_per_item",instance.sample_count},{"items",w.items},{"radius_is_probability_guarantee",false},
+   {"radius_localization_is_heuristic",true},{"CDF_solution_probability_monotonicity_claim",false},
+   {"finite_lambda_grid_is_exact_optimizer",false},{"omega_max_is_exact_claim",false},
+@@ -86,11 +86,10 @@
+   }
+   be_ro_log["lambda_batches"][bi]["complete"]=true;return cost_order(keys);
+  };
+- // Original native_check/shortlist/LSS bodies remain unchanged.
++ // Original native_check body remains unchanged; no LSS or shortlist calls.
+  auto scores=[&](){std::map<Selection,double>p;for(const auto&q:archive)if(q.second.score>=0)p[q.first]=q.second.score;return p;};
+  auto ordered_pool=[&](){Groups v;for(const auto&q:pool)v.push_back(q.first);return b1_final_order(instance,v,scores());};
+- auto cutoff=[&](){return b1_stage_cut(instance,ordered_pool(),scores());};
+- auto has_safe=[&](){for(const auto&q:pool)if(archive.at(q.first).score>=B1_SAFE)return true;return false;};
++ auto cutoff=[&](){B1StageCut cut;auto v=ordered_pool();if(!v.empty()){cut.bounded=true;cut.reference=v.front();cut.exact=b1_exact_cost(instance,v.front());cut.value=instance.cost_of(v.front());}return cut;};
+  auto certify=[&](const Selection&s,const std::string&tier,int frame){
+   check_budget();const double begin=now(),cap=B1FinalBudget::cdf_cap(options.seconds,begin-started);
+   if(cap<=0)throw BudgetExpired();const auto&a=archive.at(s);const auto cut=cutoff();
+@@ -102,7 +101,7 @@
+   be_ro_log[counter]=be_ro_log[counter].get<int>()+1;
+   auto child=isolated_native(end,[&](){
+    // Refinement uses remaining GLOBAL budget. The unchanged native body is
+-   // independently interrupted at phase_deadline<=search_end (570s at total600).
++   // independently interrupted at phase_deadline<=search_end (598s at total600).
+    deadline=started+options.seconds;phase_deadline=end;last_save=now()+1e9;
+    bool expired=false;try{native_check(s,"BE_RO_Pure");}catch(const BudgetExpired&){expired=true;}
+    Json z={{"expired",expired},{"calls_delta",oracle.calls-oldcalls},{"seconds_delta",oracle.seconds-oldseconds},
+@@ -130,21 +129,14 @@
+  };
+  auto certify_archive=[&](int round){
+   auto p=scores();Groups all;for(const auto&q:p)all.push_back(q.first);all=b1_final_order(instance,all,p);
+-  const auto fi=be_ro_log["certification_frames"].size();Groups anchors;
+-  if(!has_safe()&&be_ro_log["stage1_anchor_calls"].get<int>()<2){
+-   Groups safe;for(const auto&s:all)if(!tried.count(s)&&!pool.count(s)&&p.at(s)>=B1_SAFE)safe.push_back(s);
+-   if(!safe.empty()){
+-    anchors.push_back(safe.front());auto high=*std::min_element(safe.begin(),safe.end(),[&](const Selection&a,const Selection&b){return p.at(a)==p.at(b)?b1_exact_cost(instance,a)<b1_exact_cost(instance,b):p.at(a)>p.at(b);});
+-    if(high!=anchors.front()&&be_ro_log["stage1_anchor_calls"].get<int>()==0)anchors.push_back(high);
+-   }
+-  }
++  const auto fi=be_ro_log["certification_frames"].size();
+   be_ro_log["certification_frames"].push_back({{"round",round},{"query_count",be_ro_log["queries"].size()},
+-   {"archive",all},{"anchor_trials",anchors},{"native_begin",be_ro_log["native_calls"].size()},{"complete",false}});
+-  for(const auto&s:anchors){certify(s,"anchor",fi);if(pool.count(s))break;}
++   {"archive",all},{"anchor_trials",Json::array()},{"native_begin",be_ro_log["native_calls"].size()},{"complete",false}});
+   for(const auto&tier:{std::string("tier1_ge_099"),std::string("tier2_band")}){
+    for(const auto&s:all){check_budget();if(tried.count(s)||pool.count(s))continue;const auto&a=archive.at(s);
+     if(tier=="tier1_ge_099"?a.score<.99:!(a.score<.99&&a.score>=.99-epsilon))continue;
+-    if(!cutoff().permits(b1_exact_cost(instance,s)))break;certify(s,tier,fi);
++    if(!cutoff().permits(b1_exact_cost(instance,s)))break;
++    certify(s,tier,fi);if(pool.count(s))break;
+    }
+   }
+   be_ro_log["certification_frames"][fi]["native_end"]=be_ro_log["native_calls"].size();be_ro_log["certification_frames"][fi]["complete"]=true;
+@@ -230,14 +222,13 @@
+   const mpq_class maximum=sym.first,star=sym.second;
+   certify_archive(0);
+   mpq_class esc=star;
+-  for(int k=0;k<3&&pool.size()<5&&B1FinalBudget::remaining(options.seconds,now()-started)>.5;++k){
++  for(int k=0;k<3&&pool.empty()&&B1FinalBudget::remaining(options.seconds,now()-started)>.5;++k){
+    check_budget();esc=k==2?maximum:mpq_class(esc+(maximum-esc)/4);esc.canonicalize();
+    auto before=pool.size();radius_query(esc,10,"escape_pool",true);certify_archive(k+1);
+    be_ro_log["escape"].push_back({{"round",k+1},{"omega",esc.get_str()},{"certified_before",before},{"certified_after",pool.size()}});
+    if(esc==maximum)break;
+   }
+  }catch(const BudgetExpired&){be_ro_log["partial"]="global_new_call_deadline";}
+- for(const auto&s:ordered_pool())if(archive.at(s).score>=B1_SAFE){be_ro_log["stage1_safe_anchor_certified"]=true;be_ro_log["stage1_safe_anchor_cost"]=instance.cost_of(s);break;}
+  be_ro_log["archive"]=Json::array();
+  for(const auto&q:archive){const auto&a=q.second;be_ro_log["archive"].push_back({{"selection",a.s},
+   {"cost",instance.cost_of(a.s)},{"omega",a.omega.get_str()},{"lambda",a.lambda.get_str()},
+@@ -255,20 +246,24 @@
+  return save("completed");
+ }
+ Json Search::be_ro_final_shortlist(){
+- std::map<Selection,double>p;for(const auto&q:be_ro_log.value("archive",Json::array()))if(!q["private_probability"].is_null())p[q["selection"].get<Selection>()]=q["private_probability"].get<double>();
+- Groups all;for(const auto&q:pool)all.push_back(q.first);all=b1_final_order(instance,all,p);bool protect=false;auto view=b1_protected_view(all,p,protect);
+- be_ro_log["shortlist_safe_anchor_protected"]=protect;be_ro_log["shortlist_input_selections"]=view;
+- if(all.size()<=5)return shortlist();
+- auto original=std::move(pool);try{for(const auto&s:view)pool.emplace(s,original.at(s));auto out=shortlist();pool=std::move(original);return out;}
+- catch(...){pool=std::move(original);throw;}
++ // No Search::shortlist(), LSS sampling, protected anchor, or backup pool.
++ Json view=Json::array();Groups keys;std::map<Selection,double>p;
++ for(const auto&q:pool)keys.push_back(q.first);
++ for(const auto&a:be_ro_log.value("archive",Json::array()))if(!a["private_probability"].is_null())p[a["selection"].get<Selection>()]=a["private_probability"];
++ keys=b1_final_order(instance,keys,p);
++ if(!keys.empty())view.push_back(pool.at(keys.front()).json());
++ be_ro_log["shortlist_safe_anchor_protected"]=false;
++ be_ro_log["shortlist_input_selections"]=Json::array();
++ if(!keys.empty())be_ro_log["shortlist_input_selections"].push_back(keys.front());
++ return view;
+ }
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_Exact_DRW_Hybrid";data["subproblem_solver"]="DyerRihaWalker_1995_Lagrangian_ParetoDP_Hybrid";
++ data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B2_Exact_DRW_Hybrid_NoLSS";data["subproblem_solver"]="DyerRihaWalker_1995_Lagrangian_ParetoDP_Hybrid";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+- for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["config"]["LSS_reserve_seconds"]=B1FinalBudget::tail(options.seconds);data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
++ for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+  data["config"]["maximum_started_native_finish_seconds"]=B1FinalBudget::search_end(options.seconds);data["config"]["native_single_call_seconds"]=90.;
+  for(const char*n:{"stage2_enabled","global_time_limit_sec","lss_tail_reserve_sec","stage1_safe_anchor_certified","stage1_safe_anchor_cost","stage1_anchor_calls","stage1_tier1_calls","stage1_tier2_calls","shortlist_safe_anchor_protected"})data[n]=be_ro_log.at(n);
+ }
+--- DRW_parent/be_ro_time_budget.hpp
++++ DRW_NoLSS/be_ro_time_budget.hpp
+@@ -2,7 +2,7 @@
+ #include <algorithm>
+ namespace s10 {
+ struct B1FinalBudget {
+- static double tail(double total){return std::min(30.,total*.3);}
++ static double tail(double total){return std::min(2.,total*.3);}
+  static double search_end(double total){return total-tail(total);}
+  static double remaining(double total,double elapsed){return std::max(0.,search_end(total)-elapsed);}
+  static double mip_cap(double total,double elapsed,double nominal){double r=remaining(total,elapsed);return r<=.05?0.:std::min(nominal,r);}
+--- DRW_parent/main.cpp
++++ DRW_NoLSS/main.cpp
+@@ -163,13 +163,13 @@
+ 
+         const double started=process_started;
+         setenv("CCMCKP_TOTAL_WALL_POLICY","launch_to_exit_600",1);
+-        phase_deadline=started+seconds-std::min(search_flow=="be_ro_pure"?30.:(search_flow=="quality_dual_gated"||search_flow=="adaptive_dual_gated")?120.:170.,seconds*.3);
++        phase_deadline=started+seconds-std::min(search_flow=="be_ro_pure"?B1FinalBudget::tail(seconds):(search_flow=="quality_dual_gated"||search_flow=="adaptive_dual_gated")?120.:170.,seconds*.3);
+         const double load_started = now();
+         Instance instance(path);
+         const double load_seconds = now() - load_started;
+         const auto input_hashes = verify_inputs(instance, manifest);
+         std::optional<LssEvaluator> lss;
+-        if (!flags.count("--search-only")) lss.emplace(instance, capacity, seed);
++        if (!flags.count("--search-only") && search_flow!="be_ro_pure") lss.emplace(instance, capacity, seed);
+         const double search_started = now();
+         check_budget();
+         Options search_options{capacity, cap, seed, seconds, local, output / "S10_search.json"};
+@@ -188,6 +188,44 @@
+         write_json(output / "S10_search.run.json", metadata);
+ 
+         if (!metadata.at("within_budget").get<bool>()) throw std::runtime_error("S10 search exceeded its wall-clock budget");
++        if(search_flow=="be_ro_pure" && !flags.count("--search-only")) {
++            if(raw.at("selected").is_null())throw std::runtime_error("No exact CDF-accepted candidate before the wall deadline");
++            const auto selected=raw.at("candidate_shortlist").at(0);
++            const auto cert=selected.at("certificate");
++            if(mpz_class(cert.at("lower_numerator").get<std::string>())*100 < mpz_class(cert.at("denominator").get<std::string>())*99)
++                throw std::logic_error("Exact CDF final invariant violated");
++            Json result={{"schema","B1_FFT_CDF_only_v1"},{"status","completed"},{"valid",true},
++                {"algorithm_version","B2_Exact_DRW_Hybrid_NoLSS"},{"subproblem_solver","DyerRihaWalker_1995_Lagrangian_ParetoDP_Hybrid"},{"backend","drw_hybrid"},{"eval_mode","fft_plus_exact_cdf_only"},
++                {"lss_called",false},{"lss_evaluation_calls",0},{"LSS_finalization_seconds",0.},
++                {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"final_lss_enforced",false},
++                {"certificate_scope","nominal_empirical_product_probability"},{"real_probability_reporting",false},
++                {"selection",selected.at("selection")},{"cost",selected.at("cost")},{"certificate",cert},
++                {"exact_cdf_lo",cert.at("lower")},{"exact_cdf_hi",cert.at("upper")},
++                {"found_seconds",selected.at("found_seconds")},{"instance",instance.name},{"capacity",capacity},
++                {"search_seed",seed},{"rep",rep},{"search_flow",search_flow},{"total_budget_seconds",seconds},
++                {"io_tail_reserve_sec",B1FinalBudget::tail(seconds)},{"search_deadline_sec",B1FinalBudget::search_end(seconds)},
++                {"clock_policy","launch_to_exit_total_wall"},{"S10_worker_search_seconds",elapsed}};
++            for(const auto&a:raw.at("BE_RO_model").at("archive"))if(a.at("selection")==result.at("selection")){
++                result["p_fft"]=a.at("private_probability");result["witness_omega"]=a.at("omega");
++                result["witness_metric"]=a.at("witness_metric");result["witness"]=a.at("witness");break;
++            }
++            const double save_started=now();write_json(output/"RESULT.json",result);
++            for(const auto&e:fs::recursive_directory_iterator(output))if(e.is_regular_file()){
++                const int fd=::open(e.path().c_str(),O_RDONLY);if(fd<0||::fsync(fd)!=0)throw std::runtime_error("Output fsync failed");::close(fd);
++            }
++            auto timing=raw.at("BE_RO_model").at("timing");timing["final_lss"]=0.;timing["save_and_fsync"]=now()-save_started;
++            double accounted=0;for(const auto&z:timing.items())accounted+=z.value().get<double>();
++            timing["unaccounted_overhead"]=now()-started-accounted;
++            write_json(output/"BE_RO_TIMING.json",{{"timing",timing},{"elapsed_before_timing_save",now()-started},{"elapsed_includes_launch",true}});
++            const int tf=::open((output/"BE_RO_TIMING.json").c_str(),O_RDONLY);if(tf<0||::fsync(tf)!=0)throw std::runtime_error("Timing fsync failed");::close(tf);
++            if(now()-started>=seconds-.5)throw std::runtime_error("Full pipeline exceeded guarded total wall allowance");
++            write_json(output/"COMPLETION.json",{{"elapsed_before_completion_save",now()-started},{"budget",seconds},
++                {"all_output_files_fsynced",true},{"start_includes_process_launch",true},{"clock_policy","launch_to_exit_total_wall"}});
++            const int fd=::open((output/"COMPLETION.json").c_str(),O_RDONLY);if(fd<0||::fsync(fd)!=0)throw std::runtime_error("Completion fsync failed");::close(fd);
++            const int df=::open(output.c_str(),O_RDONLY|O_DIRECTORY);if(df<0||::fsync(df)!=0)throw std::runtime_error("Directory fsync failed");::close(df);
++            std::cout<<Json({{"status","completed"},{"cost",result["cost"]},{"elapsed",now()-started},{"lss_called",false}}).dump()<<'\n';
++            return 0;
++        }
+         if (lss) {
+             phase_deadline=started+seconds-std::min(10.,seconds*.1);
+             const double lss_started=now();
+--- DRW_parent/search.cpp
++++ DRW_NoLSS/search.cpp
+@@ -72,7 +72,7 @@
+ 
+ Search::Search(const Instance& instance, Options options, double started)
+     : instance(instance), options(std::move(options)), started(started),
+-      deadline(started + this->options.seconds - std::min(this->options.search_flow=="be_ro_pure"?30.:(this->options.search_flow=="quality_dual_gated"||this->options.search_flow=="adaptive_dual_gated")?120.:170., this->options.seconds * .3)),
++      deadline(started + this->options.seconds - std::min(this->options.search_flow=="be_ro_pure"?B1FinalBudget::tail(this->options.seconds):(this->options.search_flow=="quality_dual_gated"||this->options.search_flow=="adaptive_dual_gated")?120.:170., this->options.seconds * .3)),
+       oracle(instance, this->options.capacity_text), model(instance, this->options.seed),
+       checks(native_checks(instance.sample_count, instance.m())) {
+     if(this->options.search_flow=="block_winf_dro"||this->options.search_flow=="block_winf_transport")dro=std::make_unique<WinfProduct>(instance,this->options.capacity_text);
