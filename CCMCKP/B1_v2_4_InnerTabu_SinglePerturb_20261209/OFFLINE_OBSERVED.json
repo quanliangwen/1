@@ -1,0 +1,451 @@
+{
+  "utc": "2026-12-09T02:41:28.422220+00:00",
+  "state": {
+    "utc": "2026-12-09T02:41:24.466383+00:00",
+    "pid": 30686,
+    "completed": 0,
+    "active": 60,
+    "auditing": 0,
+    "pending": 1140,
+    "valid": 0,
+    "peak_active": 60,
+    "available_GiB": 119.21049499511719,
+    "disk_free_GiB": 19.00396728515625,
+    "active_identities": [
+      "i01_r01",
+      "i02_r01",
+      "i03_r01",
+      "i04_r01",
+      "i05_r01",
+      "i06_r01",
+      "i07_r01",
+      "i08_r01",
+      "i09_r01",
+      "i10_r01",
+      "i11_r01",
+      "i12_r01",
+      "i13_r01",
+      "i14_r01",
+      "i15_r01",
+      "i16_r01",
+      "i17_r01",
+      "i18_r01",
+      "i19_r01",
+      "i20_r01",
+      "i21_r01",
+      "i22_r01",
+      "i23_r01",
+      "i24_r01",
+      "i25_r01",
+      "i26_r01",
+      "i27_r01",
+      "i28_r01",
+      "i29_r01",
+      "i30_r01",
+      "i31_r01",
+      "i32_r01",
+      "i33_r01",
+      "i34_r01",
+      "i35_r01",
+      "i36_r01",
+      "i37_r01",
+      "i38_r01",
+      "i39_r01",
+      "i40_r01",
+      "i01_r02",
+      "i02_r02",
+      "i03_r02",
+      "i04_r02",
+      "i05_r02",
+      "i06_r02",
+      "i07_r02",
+      "i08_r02",
+      "i09_r02",
+      "i10_r02",
+      "i11_r02",
+      "i12_r02",
+      "i13_r02",
+      "i14_r02",
+      "i15_r02",
+      "i16_r02",
+      "i17_r02",
+      "i18_r02",
+      "i19_r02",
+      "i20_r02"
+    ],
+    "first_wave_passed": false,
+    "stop_requested": false
+  },
+  "actors": [
+    {
+      "pid": 30686,
+      "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/controller_inner.py ",
+      "ppid": "1",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30729,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.533056661 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i15_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i15_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30729,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30731,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i15_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30729",
+      "session": 30729,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30732,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.54145563 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i16_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30732,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30734,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30732",
+      "session": 30732,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30735,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.549600559 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i17_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i17_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30735,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30737,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i17_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30735",
+      "session": 30735,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30738,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.557792061 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i18_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30738,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30740,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30738",
+      "session": 30738,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30741,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.566246841 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i19_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30741,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30743,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30741",
+      "session": 30741,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30744,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.574997922 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i20_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30744,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30746,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30744",
+      "session": 30744,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30793,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.735773079 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i35_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30793,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30795,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30793",
+      "session": 30793,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30796,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.748684887 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i36_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30796,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30798,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30796",
+      "session": 30796,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30799,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.757437019 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i37_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30799,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30801,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30799",
+      "session": 30799,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30802,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.769246228 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i38_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30802,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30804,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30802",
+      "session": 30802,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30805,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.780773728 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i39_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30805,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30808,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30805",
+      "session": 30805,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30809,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13859.795051616 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i40_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30809,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30811,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1354101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30809",
+      "session": 30809,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30862,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.010730784 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i15_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i15_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30862,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30864,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i15_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30862",
+      "session": 30862,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30865,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.02526713 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i16_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30865,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30867,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30865",
+      "session": 30865,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30868,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.038881284 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i17_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30868,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30870,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30868",
+      "session": 30868,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30874,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.053996072 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i18_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30874,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30876,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30874",
+      "session": 30874,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30878,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.103691808 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i19_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30878,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30880,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30878",
+      "session": 30878,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30881,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/deadline_supervisor --started 13860.119080805 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i20_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30686",
+      "session": 30881,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30883,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "30881",
+      "session": 30881,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30908,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i06_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i06_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30912,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i07_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i07_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30915,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i08_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i08_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30928,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i23_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i23_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30934,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i24_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i24_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30936,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i25_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i25_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30937,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i26_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i26_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 30947,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/outcomes/i27_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_inner_tabu_single_perturb_20261209/full40_20261209/clocks/i27_r01.json ",
+      "ppid": "30686",
+      "session": 30686,
+      "tty": "0",
+      "stdin": "/dev/null"
+    }
+  ],
+  "source_pins_verified": 121,
+  "outcomes": 40,
+  "audited": 7,
+  "valid": 7,
+  "audit_errors": [],
+  "scientific_no_solution_count": 0,
+  "whole_over600": [],
+  "disk_free_GiB": 19.007953643798828,
+  "available_GiB": 116.78218841552734,
+  "controller_log_tail": ""
+}

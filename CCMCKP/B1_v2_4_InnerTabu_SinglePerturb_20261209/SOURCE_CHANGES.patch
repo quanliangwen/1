@@ -1,0 +1,186 @@
+--- parent/be_ro_linear.cpp
++++ single_perturb/be_ro_linear.cpp
+@@ -1,62 +1,116 @@
+ #include "be_ro_linear.hpp"
+-#include "gurobi_budget.hpp"
+-#include <gurobi_c.h>
++#include <limits>
++#include <numeric>
++#include <random>
++#include <utility>
+ 
+ namespace s10 {
+ struct BELinearSolver::Impl {
+- const Instance&d;int seed;
+- struct EDel{void operator()(GRBenv*p)const{GRBfreeenv(p);}};
+- struct MDel{void operator()(GRBmodel*p)const{GRBfreemodel(p);}};
+- std::unique_ptr<GRBenv,EDel>env;
+- static void check(int rc,GRBenv*e){if(rc)throw std::runtime_error("BE linear Gurobi "+std::to_string(rc)+":"+(e?GRBgeterrormsg(e):"env"));}
++ const Instance&d;int seed;std::mt19937_64 rng;
++ Impl(const Instance&data,int s):d(data),seed(s),rng(static_cast<std::uint64_t>(s)^0x9e3779b97f4a7c15ULL){}
+  Groups solve(const BELinearRow&r,double seconds,int count,const std::set<Selection>&excluded,double cutoff,Json&log){
+-  const double begin=now();check_budget();
+-  log={{"model","BE_Linear_MCKP"},{"radius",r.omega.get_str()},{"lambda",r.lambda.get_str()},
+-   {"kind",r.kind},{"PoolSearchMode",count>1?2:0},{"PoolSolutions",count},{"time_limit",seconds},
+-   {"external_MIPstarts",false},{"no_good_count",excluded.size()},
+-   {"cost_cutoff",std::isfinite(cutoff)?Json(cutoff):Json(nullptr)},
+-   {"array_feasible",r.feasible},{"minimum_rounded_sum",r.minimum_rounded_sum.get_str()},
+-   {"rounded_rhs",mpq_class(r.rounded_rhs).get_str()},{"returned_rows",Json::array()}};
++  const double begin=now();check_budget();const int m=d.m(),k=std::max(1,count);
++  log={{"model","BE_Linear_MCKP"},{"solver_backend","tabu_1opt_single_perturb_mckp"},{"radius",r.omega.get_str()},{"lambda",r.lambda.get_str()},
++   {"kind",r.kind},{"PoolSearchMode",k>1?2:0},{"PoolSolutions",k},{"time_limit",seconds},{"external_MIPstarts",false},{"no_good_count",excluded.size()},
++   {"cost_cutoff",std::isfinite(cutoff)?Json(cutoff):Json(nullptr)},{"array_feasible",r.feasible},{"minimum_rounded_sum",r.minimum_rounded_sum.get_str()},
++   {"rounded_rhs",mpq_class(r.rounded_rhs).get_str()},{"returned_rows",Json::array()},{"optimal_status",false},{"proven_row_infeasible",false},{"objective_bound",nullptr},
++   {"FFT_information_used",false},{"random_numbers_used",true},{"random_seed",seed},{"heuristic_search",true}};
+   if(!r.feasible){log["skipped"]="row_array_infeasible";return {};}
+-  if(!env){GRBenv*p=nullptr;int rc=GRBemptyenv(&p);env.reset(p);check(rc,p);check(GRBsetintparam(p,"OutputFlag",0),p);check(GRBstartenv(p),p);}
+-  const int n=d.n();Vector lb(n,0),ub(n,1),objective=d.costs;std::vector<char>type(n,GRB_BINARY);
+-  GRBmodel*m=nullptr;int rc=GRBnewmodel(env.get(),&m,"BE_Linear_MCKP",n,objective.data(),lb.data(),ub.data(),type.data(),nullptr);
+-  std::unique_ptr<GRBmodel,MDel>model(m);check(rc,env.get());auto*e=GRBgetenv(m);auto ck=[&](int z){check(z,e);};
+-  ck(GRBsetcallbackfunc(m,budget_callback,nullptr));ck(GRBsetintparam(e,"Threads",1));ck(GRBsetintparam(e,"Seed",seed));
+-  ck(GRBsetdblparam(e,"MIPGap",0));ck(GRBsetdblparam(e,"MIPGapAbs",0));
+-  ck(GRBsetdblparam(e,"FeasibilityTol",1e-9));ck(GRBsetdblparam(e,"IntFeasTol",1e-9));
+-  ck(GRBsetintparam(e,"PoolSearchMode",count>1?2:0));ck(GRBsetintparam(e,"PoolSolutions",count));
+-  ck(GRBsetdblparam(e,"PoolGap",GRB_INFINITY));
+-  auto add=[&](Selection ids,Vector v,char sense,double rhs){ck(GRBaddconstr(m,ids.size(),ids.data(),v.data(),sense,rhs,nullptr));};
+-  for(const auto&g:d.groups)add(g,Vector(g.size(),1),GRB_EQUAL,1);
+-  Selection ids(n);std::iota(ids.begin(),ids.end(),0);add(ids,r.rounded,GRB_LESS_EQUAL,r.rounded_rhs);
+-  for(const auto&s:excluded)add(s,Vector(s.size(),1),GRB_LESS_EQUAL,d.m()-1);
+-  if(std::isfinite(cutoff))add(ids,d.costs,GRB_LESS_EQUAL,cutoff);
+-  Groups result;int status=0,solutions=0,rejected=0;double bound=0;bool has_bound=false;
+-  double left=std::min(seconds-(now()-begin),budget_left());
+-  if(left>.001){
+-   ck(GRBsetdblparam(e,"TimeLimit",left));ck(GRBoptimize(m));
+-   ck(GRBgetintattr(m,"Status",&status));ck(GRBgetintattr(m,"SolCount",&solutions));
+-   has_bound=GRBgetdblattr(m,"ObjBound",&bound)==0&&std::isfinite(bound);
+-   for(int k=0;k<solutions;++k){
+-    ck(GRBsetintparam(e,"SolutionNumber",k));Vector x(n);ck(GRBgetdblattrarray(m,"Xn",0,n,x.data()));Selection s;
+-    for(const auto&g:d.groups)s.push_back(*std::max_element(g.begin(),g.end(),[&](int a,int b){return x[a]<x[b];}));
+-    d.validate(s);auto p=r.proof(s);p["selection"]=s;
+-    bool clean=p["row_feasible"].get<bool>()&&!excluded.count(s)&&(!std::isfinite(cutoff)||d.cost_of(s)<=cutoff);
+-    p["kept"]=clean;log["returned_rows"].push_back(p);
+-    if(clean)result.push_back(s);else ++rejected;
++  const double end=std::min(begin+seconds,phase_deadline);
++  bool timed=false;auto expired=[&](){if(now()>=end){timed=true;return true;}return false;};
++  int cycles=0,greedy=0,moves=0,perturbs=0,changes=0,rejected=0,stall=0,aspirations=0,blocks=0;
++  long long neighbors=0;std::string stop="cycle_limit";
++  std::vector<mpq_class>w;for(double v:r.rounded)w.emplace_back(v);const mpq_class rhs(r.rounded_rhs);
++  auto weight=[&](const Selection&s){mpq_class q=0;for(int j:s)q+=w.at(j);q.canonicalize();return q;};
++  using Key=std::pair<double,Selection>;std::set<Key>pool;std::set<Selection>in_pool;
++  auto record=[&](const Selection&s,double c){
++   if(excluded.count(s)||in_pool.count(s)||(std::isfinite(cutoff)&&c>cutoff))return false;
++   if(int(pool.size())>=k&&Key(c,s)>=*std::prev(pool.end()))return false;
++   if(!r.proof(s)["row_feasible"].get<bool>()){++rejected;return false;}
++   pool.emplace(c,s);in_pool.insert(s);if(int(pool.size())>k){auto it=std::prev(pool.end());in_pool.erase(it->second);pool.erase(it);}++changes;return true;
++  };
++  Selection cur=r.minimum_selection;d.validate(cur);mpq_class cur_w=weight(cur);double cur_c=d.cost_of(cur);
++  if(cur_w>rhs||!r.proof(cur)["row_feasible"].get<bool>())throw std::logic_error("Invalid self-generated minimum-weight start");
++  const int tenure=std::max(5,std::min(15,m/4)),max_cycles=std::max(80,4*m),max_stall=std::max(25,m);
++  std::vector<int>tabu(d.n(),0),order(m);std::iota(order.begin(),order.end(),0);
++  const bool tiny=d.n()<=9;Json trace=Json::array(),orders=Json::array();
++  auto note=[&](const char*phase,int cycle,int g,int old,int j,bool aspiration){
++   if(cur_w>rhs)throw std::logic_error("Infeasible single perturb trajectory");
++   if(tiny)trace.push_back({{"phase",phase},{"cycle",cycle},{"selection",cur},{"group",g},{"old_item",old},{"new_item",j},
++    {"aspiration",aspiration},{"rounded_lhs",cur_w.get_str()},{"tabu_until",old<0?0:tabu[old]}});
++  };
++  if(!expired()){
++   record(cur,cur_c);note("initial",0,-1,-1,-1,false);
++   for(int step=0;step<4*m&&!expired();++step){
++    int bg=-1,bj=-1;double ratio=-1,bdc=0;
++    for(int g=0;g<m&&!timed;++g)for(int j:d.groups[g]){
++     if(expired())break;int old=cur[g];if(j==old)continue;++neighbors;
++     if(cur_w+w[j]-w[old]>rhs)continue;
++     double dc=d.costs[j]-d.costs[old];if(dc>=-1e-12)continue;
++     double q=(-dc)/std::max(r.rounded[j]-r.rounded[old],1e-12);
++     if(q>ratio+1e-12||(std::fabs(q-ratio)<=1e-12&&dc<bdc-1e-12)){bg=g;bj=j;ratio=q;bdc=dc;}
++    }
++    if(timed||bg<0)break;
++    int old=cur[bg];cur_w+=w[bj]-w[old];cur[bg]=bj;cur_c=d.cost_of(cur);++greedy;record(cur,cur_c);note("greedy",0,bg,old,bj,false);
++   }
++   for(int cycle=1;cycle<=max_cycles&&!expired();++cycle){
++    ++cycles;bool improved=false;std::shuffle(order.begin(),order.end(),rng);if(tiny)orders.push_back({{"phase","descent"},{"cycle",cycle},{"order",order}});
++    for(int g:order){
++     if(expired())break;
++     int old=cur[g],bj=-1;double bc=cur_c;bool move_asp=false;
++     const double incumbent=pool.empty()?std::numeric_limits<double>::infinity():pool.begin()->first;
++     for(int j:d.groups[g]){
++      if(expired())break;if(j==old)continue;++neighbors;
++      if(cur_w+w[j]-w[old]>rhs)continue;
++      auto s=cur;s[g]=j;const double nc=d.cost_of(s);
++      improved=record(s,nc)||improved;
++      if(nc>=cur_c-1e-12)continue;
++      const bool blocked=cycle<=tabu[j],asp=nc<incumbent-1e-12;
++      if(blocked&&!asp){++blocks;continue;}
++      if(bj<0||nc<bc-1e-12){bj=j;bc=nc;move_asp=blocked&&asp;}
++     }
++     if(timed)break;
++     if(bj>=0){
++      tabu[old]=cycle+tenure;cur_w+=w[bj]-w[old];cur[g]=bj;cur_c=d.cost_of(cur);++moves;aspirations+=move_asp;
++      improved=record(cur,cur_c)||improved;note("descent",cycle,g,old,bj,move_asp);
++     }
++    }
++    if(expired())break;
++    // Exactly one feasible single-class change per completed sweep when possible.
++    std::shuffle(order.begin(),order.end(),rng);if(tiny)orders.push_back({{"phase","perturb"},{"cycle",cycle},{"order",order}});
++    bool moved=false;
++    for(int g:order){
++     if(expired())break;int old=cur[g];std::vector<int>alts;
++     for(int j:d.groups[g])if(j!=old)alts.push_back(j);
++     std::shuffle(alts.begin(),alts.end(),rng);
++     std::stable_sort(alts.begin(),alts.end(),[&](int a,int b){return std::fabs(d.costs[a]-d.costs[old])<std::fabs(d.costs[b]-d.costs[old]);});
++     for(int j:alts){
++      if(expired())break;++neighbors;if(cur_w+w[j]-w[old]>rhs)continue;
++      tabu[old]=cycle+tenure;cur_w+=w[j]-w[old];cur[g]=j;cur_c=d.cost_of(cur);++perturbs;moved=true;
++      improved=record(cur,cur_c)||improved;note("perturb",cycle,g,old,j,false);break;
++     }
++     if(moved||timed)break;
++    }
++    if(timed)break;if(improved)stall=0;else ++stall;
++    if(stall>=max_stall&&!pool.empty()){stop="stall_limit";break;}
+    }
+   }
+-  std::sort(result.begin(),result.end(),[&](const Selection&a,const Selection&b){return std::make_pair(d.cost_of(a),a)<std::make_pair(d.cost_of(b),b);});
+-  result.erase(std::unique(result.begin(),result.end()),result.end());
+-  log["start_absolute"]=begin;log["whole_subproblem_seconds"]=now()-begin;
+-  log["solver_status"]=status;log["solutions_retained"]=solutions;log["distinct_returned"]=result.size();
+-  log["row_rejected"]=rejected;log["proven_row_infeasible"]=status==GRB_INFEASIBLE;
+-  log["optimal_status"]=status==GRB_OPTIMAL;log["objective_bound"]=has_bound?Json(bound):Json(nullptr);
++  Groups result;for(const auto&p:pool){auto pf=r.proof(p.second);pf["selection"]=p.second;
++   bool clean=pf["row_feasible"].get<bool>()&&!excluded.count(p.second)&&(!std::isfinite(cutoff)||d.cost_of(p.second)<=cutoff);
++   pf["kept"]=clean;log["returned_rows"].push_back(pf);if(clean)result.push_back(p.second);else ++rejected;
++  }
++  log["start_absolute"]=begin;log["whole_subproblem_seconds"]=now()-begin;log["tabu_cycles"]=cycles;log["tabu_greedy_steps"]=greedy;
++  log["tabu_moves"]=moves;log["tabu_perturbations"]=perturbs;log["tabu_neighbors_evaluated"]=neighbors;log["tabu_tenure"]=tenure;
++  log["tabu_max_cycles"]=max_cycles;log["tabu_max_stall"]=max_stall;log["tabu_pool_changes"]=changes;log["tabu_aspiration_moves"]=aspirations;log["tabu_blocked_moves"]=blocks;
++  log["tabu_initial_selection"]=r.minimum_selection;log["tabu_trajectory_max_violation_exact"]="0";
++  log["timed_out"]=timed;log["stop_reason"]=timed?"query_or_global_budget":stop;
++  log["solver_status"]=timed?9:13;log["solver_status_label"]=timed?"heuristic_time_limit":"heuristic_finished_without_optimality_proof";
++  log["solutions_retained"]=pool.size();log["distinct_returned"]=result.size();log["row_rejected"]=rejected;
++  if(tiny){log["tiny_move_trace"]=trace;log["tiny_class_orders"]=orders;}
+   return result;
+  }
+ };
+-BELinearSolver::BELinearSolver(const Instance&d,int seed):impl(new Impl{d,seed,{}}){}
++BELinearSolver::BELinearSolver(const Instance&d,int seed):impl(new Impl(d,seed)){}
+ BELinearSolver::~BELinearSolver()=default;
+ Groups BELinearSolver::solve(const BELinearRow&r,double t,int k,const std::set<Selection>&e,double c,Json&l){return impl->solve(r,t,k,e,c,l);}
+ }
+--- parent/be_ro_search.cpp
++++ single_perturb/be_ro_search.cpp
+@@ -22,7 +22,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_Eval_FFT_CDF"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-only"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_Eval_FFT_CDF"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-InnerTabu-SinglePerturb"},{"implementation_version","B1_v2_4_InnerTabu_SinglePerturb"},{"inner_solver_backend","tabu_1opt_single_perturb_mckp"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -261,6 +261,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
++ data["implementation_version"]="B1_v2_4_InnerTabu_SinglePerturb";data["inner_solver_backend"]="tabu_1opt_single_perturb_mckp";
+  data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
