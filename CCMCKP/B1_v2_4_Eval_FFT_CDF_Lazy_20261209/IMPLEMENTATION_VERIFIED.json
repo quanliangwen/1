@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "stage": "FFT_CDF_LAZY_implementation_smoke_offline",
+  "full1200_completed_claim": false,
+  "version": "B1_v2_4_Eval_FFT_CDF_Lazy",
+  "changed_algorithm_files": [
+    "be_ro_search.cpp",
+    "polish_fft.hpp"
+  ],
+  "smoke_valid": 6,
+  "checks": {
+    "pass": true,
+    "polish": {
+      "status": "PASS",
+      "checks": 453,
+      "actual_tiny_MIP": 12,
+      "max_FFT_direct_lattice_absolute_error": 2.220446049250313e-16,
+      "FFT_is_acceptance": false
+    },
+    "be_ro": {
+      "pass": true,
+      "tests": 5,
+      "previous_degenerate_fixture_failure_retained": "be_ro_math_test.log",
+      "unchanged_misocp_core": true
+    },
+    "lazy": {
+      "pass": true,
+      "checks": 541,
+      "real_cases": 40,
+      "real_selection_score_bitwise_comparisons": 160,
+      "frozen_eager_vs_new_eager_and_lazy": true,
+      "default_marginal_compatibility": true,
+      "input_domain_validation": true,
+      "no_probability_samples_drawn": true
+    },
+    "changed_algorithm_files": [
+      "be_ro_search.cpp",
+      "polish_fft.hpp"
+    ]
+  },
+  "fixed_archive_replay_cases": 40,
+  "strict_time_truncated_bitwise_guarantee": false,
+  "protocol_sha256": "6489e2160eaf73a42bb43af0d6708020a9b3617513c567bf0c41460286552b18",
+  "offline_controller": {
+    "pid": 10842,
+    "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/controller_lazy.py ",
+    "ppid": "1",
+    "session": 10842,
+    "tty": "0",
+    "stdin": "/dev/null"
+  },
+  "actual_observation": {
+    "utc": "2026-12-09T00:28:23.658088+00:00",
+    "state": {
+      "utc": "2026-12-09T00:28:22.174135+00:00",
+      "pid": 10842,
+      "completed": 53,
+      "active": 0,
+      "auditing": 7,
+      "pending": 1140,
+      "valid": 53,
+      "peak_active": 60,
+      "available_GiB": 119.1029167175293,
+      "disk_free_GiB": 21.53839111328125,
+      "active_identities": [],
+      "first_wave_passed": false,
+      "stop_requested": false
+    },
+    "actors": [
+      {
+        "pid": 10842,
+        "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/controller_lazy.py ",
+        "ppid": "1",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11286,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i20_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i20_r02.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11292,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i18_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i18_r02.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11294,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i40_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i40_r01.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11296,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i37_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i37_r01.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11298,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i39_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i39_r01.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 11300,
+        "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/audit_lazy.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/outcomes/i38_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209 /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_lazy_20261209/full40_20261209/clocks/i38_r01.json ",
+        "ppid": "10842",
+        "session": 10842,
+        "tty": "0",
+        "stdin": "/dev/null"
+      }
+    ],
+    "source_pins_verified": 125,
+    "outcomes": 60,
+    "audited": 54,
+    "valid": 54,
+    "audit_errors": [],
+    "alignment_mismatches": [],
+    "whole_over600": [],
+    "disk_free_GiB": 21.53839111328125,
+    "available_GiB": 119.35169219970703,
+    "controller_log_tail": ""
+  },
+  "frozen_source_pins": 125,
+  "frozen_input_pins": 7280
+}

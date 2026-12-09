@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "polish": {
+    "status": "PASS",
+    "checks": 453,
+    "actual_tiny_MIP": 12,
+    "max_FFT_direct_lattice_absolute_error": 2.220446049250313e-16,
+    "FFT_is_acceptance": false
+  },
+  "be_ro": {
+    "pass": true,
+    "tests": 5,
+    "previous_degenerate_fixture_failure_retained": "be_ro_math_test.log",
+    "unchanged_misocp_core": true
+  },
+  "lazy": {
+    "pass": true,
+    "checks": 541,
+    "real_cases": 40,
+    "real_selection_score_bitwise_comparisons": 160,
+    "frozen_eager_vs_new_eager_and_lazy": true,
+    "default_marginal_compatibility": true,
+    "input_domain_validation": true,
+    "no_probability_samples_drawn": true
+  },
+  "changed_algorithm_files": [
+    "be_ro_search.cpp",
+    "polish_fft.hpp"
+  ]
+}

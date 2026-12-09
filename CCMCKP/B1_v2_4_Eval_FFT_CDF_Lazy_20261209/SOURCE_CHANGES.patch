@@ -1,0 +1,221 @@
+--- parent/be_ro_search.cpp
++++ lazy/be_ro_search.cpp
+@@ -14,7 +14,7 @@
+  BELinearMath math(instance,w),math_fwd(instance,w_fwd);BELinearSolver solver(instance,options.seed);
+  const BEROWitness*active_w=&w;const BELinearMath*active_math=&math;
+  std::string active_metric="sym";
+- PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12);
++ PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12,/*lazy_items=*/true);
+  const double fft_setup_seconds=fft.seconds;
+  const AdaptiveLambdaConfig lam_cfg(math.sigma_min,math.sigma_max),lam_fwd(math_fwd.sigma_min,math_fwd.sigma_max);
+  const AdaptiveLambdaConfig*active_cfg=&lam_cfg;
+@@ -22,7 +22,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_Eval_FFT_CDF"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-only"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_Eval_FFT_CDF"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-lazy"},{"fft_lazy_eval",true},{"implementation_version","B1_v2_4_Eval_FFT_CDF_Lazy"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -70,7 +70,6 @@
+     archive.emplace(s,Entry{s,row.omega,row.lambda,row.kind,active_metric,new_proofs.at(s),-1,Json::array({origin})});
+    }else it->second.origins.push_back(origin);
+   }
+-  for(const auto&s:good){auto&a=archive.at(s);if(a.score<0){check_budget();a.score=fft.probability(s);}}
+   be_ro_log["queries"][qi]["archive_processing_complete"]=true;return good;
+  };
+  auto radius_query=[&](const mpq_class&omega,int count,const std::string&phase,bool exclude,double seconds=1.){
+@@ -87,6 +86,9 @@
+   be_ro_log["lambda_batches"][bi]["complete"]=true;return cost_order(keys);
+  };
+  // Original native_check body remains unchanged; no LSS or shortlist calls.
++ auto ensure_fft=[&](const Selection&s)->double{
++  auto&a=archive.at(s);if(a.score<0){check_budget();a.score=fft.probability(s);}return a.score;
++ };
+  auto scores=[&](){std::map<Selection,double>p;for(const auto&q:archive)if(q.second.score>=0)p[q.first]=q.second.score;return p;};
+  auto ordered_pool=[&](){Groups v;for(const auto&q:pool)v.push_back(q.first);return b1_final_order(instance,v,scores());};
+  auto cutoff=[&](){B1StageCut cut;auto v=ordered_pool();if(!v.empty()){cut.bounded=true;cut.reference=v.front();cut.exact=b1_exact_cost(instance,v.front());cut.value=instance.cost_of(v.front());}return cut;};
+@@ -95,6 +97,7 @@
+   check_budget();const double begin=now(),cap=B1FinalBudget::cdf_cap(options.seconds,begin-started);
+   if(cap<=0)throw BudgetExpired();const auto&a=archive.at(s);const auto cut=cutoff();
+   if(tried.count(s)||pool.count(s)||(tier!="anchor"&&!cut.permits(b1_exact_cost(instance,s))))throw std::logic_error("Unscheduled B1 certification");
++  if(a.score<0)throw std::logic_error("Missing lazy FFT score before certification");
+   if(!a.proof["robust_feasible"].get<bool>())throw std::logic_error("Missing RO witness");
+   tried.insert(s);const auto end=begin+cap;const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
+   const double before_eps=epsilon;
+@@ -129,19 +132,53 @@
+   be_ro_log["native_calls"].push_back(c);be_ro_log["candidates"].push_back(c);
+  };
+  auto certify_archive=[&](int round){
+-  auto p=scores();Groups all;for(const auto&q:p)all.push_back(q.first);all=b1_final_order(instance,all,p);
++  // 1. 仅按精确成本升序排列全部归档候选（零 FFT 调用）
++  Groups all;all.reserve(archive.size());
++  for(const auto&q:archive)all.push_back(q.first);
++  std::sort(all.begin(),all.end(),[&](const Selection&a,const Selection&b){
++   const auto ca=b1_exact_cost(instance,a),cb=b1_exact_cost(instance,b);
++   return ca!=cb?ca<cb:a<b;
++  });
+   const auto fi=be_ro_log["certification_frames"].size();
+   be_ro_log["certification_frames"].push_back({{"round",round},{"query_count",be_ro_log["queries"].size()},
+    {"archive",all},{"anchor_trials",Json::array()},{"native_begin",be_ro_log["native_calls"].size()},{"complete",false}});
++
++  // 2. 按等成本块推进：仅在 cutoff().permits(block_cost) 成立时才按需计算该块的 FFT 分数
+   for(const auto&tier:{std::string("tier1_ge_099"),std::string("tier2_band")}){
+-   for(const auto&s:all){check_budget();if(tried.count(s)||pool.count(s))continue;const auto&a=archive.at(s);
+-    if(tier=="tier1_ge_099"?a.score<.99:!(a.score<.99&&a.score>=.99-epsilon))continue;
+-    if(!cutoff().permits(b1_exact_cost(instance,s)))break;
+-    certify(s,tier,fi);if(pool.count(s))break;
++   bool tier_done=false;
++   for(std::size_t i=0;i<all.size()&&!tier_done;){
++    check_budget();
++    const mpq_class block_cost=b1_exact_cost(instance,all[i]);
++    if(!cutoff().permits(block_cost))break; // 核心省时点：高于当前已认证最优解的候选 0 次 FFT！
++
++    std::size_t j=i+1;
++    while(j<all.size()&&b1_exact_cost(instance,all[j])==block_cost)++j;
++
++    // 若存在极少数完全等成本的平局候选，对本等成本小块做惰性 FFT 并按 p_fft 降序排序（100% 严格等价 b1_final_order）
++    if(j-i>1){
++     for(std::size_t k=i;k<j;++k)ensure_fft(all[k]);
++     std::sort(all.begin()+i,all.begin()+j,[&](const Selection&a,const Selection&b){
++      const double pa=archive.at(a).score,pb=archive.at(b).score;
++      return pa!=pb?pa>pb:a<b;
++     });
++    }
++
++    for(std::size_t k=i;k<j;++k){
++     check_budget();
++     const Selection&s=all[k];
++     if(tried.count(s)||pool.count(s))continue;
++     const double sc=ensure_fft(s);
++     if(tier=="tier1_ge_099"?sc<.99:!(sc<.99&&sc>=.99-epsilon))continue;
++     if(!cutoff().permits(block_cost)){tier_done=true;break;}
++     certify(s,tier,fi);
++     if(pool.count(s)){tier_done=true;break;}
++    }
++    i=j;
+    }
+   }
+   be_ro_log["certification_frames"][fi]["native_end"]=be_ro_log["native_calls"].size();be_ro_log["certification_frames"][fi]["complete"]=true;
+  };
++
+  try{
+   auto run_ro_sweep_for_dispersion=[&](const std::string&metric,const BEROWitness&sweep_w,const BELinearMath&sweep_math,const AdaptiveLambdaConfig&sweep_cfg,bool include_box_corner){
+    check_budget();active_metric=metric;active_w=&sweep_w;active_math=&sweep_math;active_cfg=&sweep_cfg;
+@@ -176,9 +213,9 @@
+     {"query_end",be_ro_log["queries"].size()},{"original_CDF_calls",0},{"top1_cost",nullptr},
+     {"top1_private_feasible",false},{"no_returned_candidate",found.empty()}};
+    if(!found.empty()){
+-    const auto&s=found.front();log["selection"]=s;log["private_probability"]=archive.at(s).score;
+-    log["top1_cost"]=instance.cost_of(s);log["top1_private_feasible"]=archive.at(s).score>=.99;
+-    if(archive.at(s).score>=.99)grid_cost=std::min(grid_cost,instance.cost_of(s));
++    const auto&s=found.front();const double sc=ensure_fft(s);log["selection"]=s;log["private_probability"]=sc;
++    log["top1_cost"]=instance.cost_of(s);log["top1_private_feasible"]=sc>=.99;
++    if(sc>=.99)grid_cost=std::min(grid_cost,instance.cost_of(s));
+    }
+    state["calibration"].push_back(log);return log;
+   };
+@@ -243,6 +280,8 @@
+  be_ro_log["timing"]["bero_linear_mckp"]=mipseconds;be_ro_log["timing"]["bero_native_cdf"]=nativeseconds;
+  // FFT setup was already included in load_and_model; count scoring only here.
+  be_ro_log["timing"]["bero_private_fft"]=fft.seconds-fft_setup_seconds;
++ be_ro_log["private_fft_scores"]=fft.scores;be_ro_log["private_fft_items_built"]=fft.items_built;
++ be_ro_log["private_fft_items_total"]=instance.samples.size();be_ro_log["archive_size"]=archive.size();
+  be_ro_log["private_fft_seconds"]=fft.seconds;be_ro_log["stop_seconds"]=now()-started;model_seconds=mipseconds;
+  return save("completed");
+ }
+@@ -261,6 +300,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
++ data["implementation_version"]="B1_v2_4_Eval_FFT_CDF_Lazy";data["fft_lazy_eval"]=true;
+  data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+--- parent/polish_fft.hpp
++++ lazy/polish_fft.hpp
+@@ -10,32 +10,32 @@
+ public:
+  using Real=long double;
+  using Row=std::vector<Real>;
+- int bins; Real damping; double seconds=0;std::size_t scores=0,marginal_tables=0;
++ int bins; Real damping; double seconds=0;std::size_t scores=0,marginal_tables=0,items_built=0;
+  const Groups groups;
+  std::vector<Row> hist;
+  std::vector<Freq<Real>> freq;
+  Row undo;
+- PolishFFT(const std::vector<Vector>& samples,const Groups& g,double capacity,int b=8192,Real a=12)
+- :bins(b),damping(a),groups(g),hist(samples.size(),Row(b)),undo(b){
++ PolishFFT(const std::vector<Vector>& samples,const Groups& g,double capacity,int b=8192,Real a=12,bool lazy_items=false)
++ :bins(b),damping(a),groups(g),hist(samples.size()),freq(samples.size()),undo(b),
++  samples_ref_(samples),capacity_(capacity),built_(samples.size(),false){
+   const double begin=now();
+   if(b<2||(b&(b-1))||!(capacity>0)||!(a>0))throw std::invalid_argument("Private FFT geometry");
+   for(int k=0;k<b;++k)undo[k]=std::exp(a*Real(k)/b);
++  // 输入合法性快速校验（<0.1ms，保持与原构造异常语义完全一致，兼容 polish_test.cpp）
+   for(std::size_t j=0;j<samples.size();++j){
+    check_budget();if(samples[j].empty())throw std::invalid_argument("Empty FFT marginal");
+    for(double v:samples[j]){
+     if(!std::isfinite(v)||v<0)throw std::invalid_argument("Private FFT requires nonnegative finite resources");
+-    Real position=Real(v)*b/capacity;
+-    if(position>=b-.5L)continue; // Do not renormalize mass outside this lattice.
+-    int k=static_cast<int>(std::floor(position+.5L));hist[j][k]+=Real(1)/samples[j].size();
+    }
+-   Row damped=hist[j];for(int k=0;k<b;++k)damped[k]/=undo[k];
+-   freq.push_back(forward(damped));
++  }
++  if(!lazy_items){
++   for(std::size_t j=0;j<samples.size();++j)ensure_item_locked(j);
+   }
+   seconds+=now()-begin;
+  }
+  double probability(const Selection& s){
+   const double begin=now();Freq<Real> product(bins+1,Real(1));
+-  for(int j:s){check_budget();multiply(product,freq.at(j));}
++  for(int j:s){check_budget();ensure_item_locked(static_cast<std::size_t>(j));multiply(product,freq.at(j));}
+   auto p=inverse(product,false);Real total=0;
+   for(int k=0;k<bins;++k)total+=std::max(Real(0),p[k])*undo[k];
+   ++scores;seconds+=now()-begin;return clipped(total);
+@@ -44,18 +44,38 @@
+   if(s.size()!=groups.size())throw std::invalid_argument("FFT selection groups");
+   double base=probability(s);const double begin=now();const std::size_t m=s.size();
+   std::vector<Freq<Real>> left(m+1,Freq<Real>(bins+1,Real(1))),right=left;
+-  for(std::size_t g=0;g<m;++g){check_budget();left[g+1]=left[g];multiply(left[g+1],freq.at(s[g]));}
+-  for(std::size_t g=m;g>0;--g){check_budget();right[g-1]=right[g];multiply(right[g-1],freq.at(s[g-1]));}
++  for(std::size_t g=0;g<m;++g){check_budget();ensure_item_locked(static_cast<std::size_t>(s[g]));left[g+1]=left[g];multiply(left[g+1],freq.at(s[g]));}
++  for(std::size_t g=m;g>0;--g){check_budget();ensure_item_locked(static_cast<std::size_t>(s[g-1]));right[g-1]=right[g];multiply(right[g-1],freq.at(s[g-1]));}
+   Vector result(hist.size());
+   for(std::size_t g=0;g<m;++g){
+    check_budget();auto product=left[g];multiply(product,right[g+1]);auto p=inverse(product,false);Row cdf(bins);Real running=0;
+    for(int k=0;k<bins;++k){running+=std::max(Real(0),p[k])*undo[k];cdf[k]=running;}
+-   for(int j:groups[g]){Real value=0;for(int k=0;k<bins;++k)value+=hist[j][k]*cdf[bins-1-k];result[j]=clipped(value);}
++   for(int j:groups[g]){
++    ensure_item_locked(static_cast<std::size_t>(j));
++    Real value=0;for(int k=0;k<bins;++k)value+=hist[j][k]*cdf[bins-1-k];result[j]=clipped(value);
++   }
+    result[s[g]]=base; // This option is the unchanged center, not a move.
+   }
+   ++marginal_tables;seconds+=now()-begin;return {base,result};
+  }
+ private:
++ const std::vector<Vector>& samples_ref_;
++ double capacity_;
++ std::vector<bool> built_;
++ void ensure_item_locked(std::size_t j){
++  if(built_.at(j))return;
++  check_budget();
++  hist[j].assign(bins,Real(0));
++  const auto& row=samples_ref_.at(j);
++  for(double v:row){
++   Real position=Real(v)*bins/capacity_;
++   if(position>=bins-.5L)continue; // Do not renormalize mass outside this lattice.
++   int k=static_cast<int>(std::floor(position+.5L));hist[j][k]+=Real(1)/row.size();
++  }
++  Row damped=hist[j];for(int k=0;k<bins;++k)damped[k]/=undo[k];
++  freq[j]=forward(damped);
++  built_[j]=true;++items_built;
++ }
+  static double clipped(Real p){return static_cast<double>(std::max(Real(0),std::min(Real(1),p)));}
+ };
+ }
