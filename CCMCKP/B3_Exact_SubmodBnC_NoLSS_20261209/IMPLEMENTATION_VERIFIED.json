@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "stage": "SUBMOD_NOLSS_implementation_smoke_offline",
+  "full1200_completed_claim": false,
+  "version": "B3_Exact_SubmodBnC_NoLSS",
+  "four_changed_policy_files": [
+    "be_ro_search.cpp",
+    "be_ro_time_budget.hpp",
+    "main.cpp",
+    "search.cpp"
+  ],
+  "unchanged_source_files": 97,
+  "smoke_valid": 6,
+  "new_reader_tamper_checks": 34,
+  "protocol_sha256": "5a642df6b8397ed053cc665f34653e6553f2bd28f6925fae23613e0035eb1c4c",
+  "offline_controller": {
+    "pid": 105536,
+    "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/controller_inner.py ",
+    "ppid": "1",
+    "session": 105536,
+    "tty": "0",
+    "stdin": "/dev/null"
+  },
+  "actual_observation": {
+    "utc": "2026-12-09T14:00:46.783640+00:00",
+    "state": {
+      "utc": "2026-12-09T14:00:44.863827+00:00",
+      "pid": 105536,
+      "completed": 39,
+      "active": 21,
+      "auditing": 0,
+      "pending": 1140,
+      "valid": 39,
+      "peak_active": 60,
+      "available_GiB": 112.71727752685547,
+      "disk_free_GiB": 14.229427337646484,
+      "active_identities": [
+        "i15_r01",
+        "i16_r01",
+        "i17_r01",
+        "i18_r01",
+        "i19_r01",
+        "i20_r01",
+        "i30_r01",
+        "i33_r01",
+        "i34_r01",
+        "i35_r01",
+        "i36_r01",
+        "i37_r01",
+        "i38_r01",
+        "i39_r01",
+        "i40_r01",
+        "i15_r02",
+        "i16_r02",
+        "i17_r02",
+        "i18_r02",
+        "i19_r02",
+        "i20_r02"
+      ],
+      "first_wave_passed": false,
+      "stop_requested": false
+    },
+    "actors": [
+      {
+        "pid": 105536,
+        "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/controller_inner.py ",
+        "ppid": "1",
+        "session": 105536,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105579,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.035345757 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i15_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i15_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105579,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105581,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i15_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105579",
+        "session": 105579,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105582,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.044516706 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i16_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105582,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105584,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105582",
+        "session": 105582,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105585,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.053453915 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i17_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i17_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105585,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105587,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i17_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105585",
+        "session": 105585,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105588,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.062882387 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i18_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105588,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105590,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105588",
+        "session": 105588,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105591,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.072651974 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i19_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105591,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105593,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105591",
+        "session": 105591,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105594,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.082313856 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i20_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105594,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105596,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105594",
+        "session": 105594,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105624,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.191084744 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i30_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 37.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i30_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105624,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105626,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 37.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i30_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105624",
+        "session": 105624,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105633,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.22707151 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i33_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i33_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105633,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105635,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i33_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105633",
+        "session": 105633,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105636,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.240571548 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i34_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 48.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i34_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105636,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105638,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 48.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i34_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105636",
+        "session": 105636,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105639,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.252457252 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i35_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105639,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105641,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105639",
+        "session": 105639,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105642,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.266015103 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i36_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105642,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105644,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105642",
+        "session": 105642,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105645,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.280845621 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i37_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105645,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105647,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105645",
+        "session": 105645,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105648,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.294315878 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i38_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105648,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105650,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105648",
+        "session": 105648,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105651,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.308862703 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i39_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105651,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105653,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105651",
+        "session": 105651,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105654,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.322015005 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i40_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105654,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105656,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1368101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105654",
+        "session": 105654,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105701,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.563485116 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i15_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i15_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105701,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105703,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i15_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105701",
+        "session": 105701,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105704,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.579064489 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i16_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105704,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105706,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105704",
+        "session": 105704,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105707,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.595976372 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i17_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105707,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105709,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105707",
+        "session": 105707,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105710,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.613449862 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i18_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105710,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105712,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105710",
+        "session": 105710,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105713,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.696465411 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i19_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105713,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105715,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105713",
+        "session": 105713,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105716,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/deadline_supervisor --started 54549.711972091 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/clocks/i20_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105536",
+        "session": 105716,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 105718,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1368102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/full40_20261209/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b3_exact_submodbnc_nolss_20261209/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "105716",
+        "session": 105716,
+        "tty": "0",
+        "stdin": "/dev/null"
+      }
+    ],
+    "source_pins_verified": 127,
+    "outcomes": 39,
+    "audited": 39,
+    "valid": 39,
+    "audit_errors": [],
+    "scientific_no_solution_count": 0,
+    "whole_over600": [],
+    "disk_free_GiB": 14.229412078857422,
+    "available_GiB": 112.44986343383789,
+    "controller_log_tail": ""
+  },
+  "frozen_source_pins": 127,
+  "frozen_input_pins": 7280
+}

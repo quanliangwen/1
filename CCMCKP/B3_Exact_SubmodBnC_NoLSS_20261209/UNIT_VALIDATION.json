@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "new_budget_boundary_checks": 0,
+  "budget_boundary_checks_passed": 44,
+  "identical_SHA_budget_checks_reused": true,
+  "parent_validation_continuity_sha256": "64b8b544e0ea018e9a54e8058e8ee4e8de2e5fea6d054f06276df47f96b2582c",
+  "unchanged_Submod_math_tests_reused": {
+    "status": "PASS",
+    "KKT_fraction_checks": 1203,
+    "directed_chain_checks": 54,
+    "integer_cut_validity_checks": 3609,
+    "actual_MISOCP_on_off_vs_exhaustive": 36,
+    "actual_Gurobi_user_cuts": 10,
+    "zero_radius_constant_deviation_zero_variance_negative_mean_cases": true,
+    "binary_sha256": "2f61230f5dc33d272cbe221c1d154b611ed149fa465cf84fc8e8e89b31788256",
+    "no_external_solution_inputs": true,
+    "extra_MC": false
+  },
+  "Gurobi_MISOCP_backend_preserved": true,
+  "fast_Fraction_reader_evidence": {
+    "status": "PASS",
+    "exact_same_endpoint_checks": 6144,
+    "exact_same_chain_coefficient_and_interval_checks": 288,
+    "covers_zero_variance_zero_deviation_empty_sets_negative_means_zero_radius_and_exact_box_boundaries": true,
+    "frozen_reader_sha256": "a24b5400e7425531b5f88ce6ff8d623b6aecf4a8f7edec946dc14c994be05736",
+    "fast_oracle_sha256": "a7c771a8df2cc2e2244ab62a93380298863eced6ebc7bac6848240497336c580",
+    "algorithm_or_MC_invoked": false,
+    "cache": {
+      "hits": 3072,
+      "misses": 3072,
+      "maxsize": 12000,
+      "currsize": 3072
+    }
+  }
+}
