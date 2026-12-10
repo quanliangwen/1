@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-10T02:01:10.035324+00:00",
+  "type": "post-run supplemental timestamp-accounting review",
+  "frozen_protocol_sha256": "96ce53e523261cba198b1105f3286517fcfdab8a0f639f2946d9ac666c74fa07",
+  "original_reader_sha256": "ceb4d08ad039d40a0a158d67440399a816a4b1a5bee0be3a4de27e90d57759aa",
+  "supplemental_reader_sha256": "055f769f1374fb71ff196791b46153225af998dfeefc85b99c0cdeaca9ae5204",
+  "writer_sha256": "9db1c117fe5660be337d80751e4531530b1fb4fbf608df1e544d7227d9a42892",
+  "writer_order": "elapsed_sec=now()-sweep_begin; finish_sec=now()-started; two consecutive monotonic reads, no upper bound on scheduling gap",
+  "scope": "only elapsed/finish accounting assertion replaced by chronological bracketing; source/identity/model/FFT/CDF/selection/cost/query budgets/native600s tests unchanged",
+  "clock_examples_passed": 7,
+  "original_records_unchanged": true,
+  "new_optimizer_runs": 0,
+  "new_MC_draws": 0,
+  "reviews": {
+    "i28_r21": {
+      "identity": "i28_r21",
+      "original_outcome_sha256": "987871c92b2a7b271e161dace014da10e4a5fa29ccafe7d0c7ac7b3a3d177d13",
+      "supplemental_reader_sha256": "055f769f1374fb71ff196791b46153225af998dfeefc85b99c0cdeaca9ae5204",
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 16.42362684765965,
+        "first_returned_cost_seconds": 0.9889774680050323,
+        "reader_stats": {
+          "archive": 118,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "drw_stats": {
+          "nodes_visited": 0,
+          "LP_solves": 513,
+          "bound_prunes": 2988,
+          "weight_prunes": 92662,
+          "excluded_leaves": 0,
+          "pegged_groups": 492,
+          "pegged_items": 9572,
+          "dp_generated": 151461,
+          "dominance_prunes": 28477,
+          "peak_dp_states": 277,
+          "bnb_handoffs": 0,
+          "queries": 721,
+          "query_time_limits": 0
+        },
+        "exact_cost": "147930879502384169/9007199254740992",
+        "selection": [
+          15,
+          46,
+          42,
+          18,
+          39
+        ],
+        "whole_seconds": 1.17905514400627,
+        "audit_seconds": 6.650845739000943
+      },
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_drw_nosubcap_20261210/audit_inner.py\", line 24, in verify\n    exact=lambda s:sum((F(costs[j]) for j in s),F());stats=verify_a3(raw,groups,costs,samples,c['tmax'])\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_drw_nosubcap_20261210/readers/a3_reader.py\", line 102, in verify_a3\n    verify_sweeps(raw,groups,contexts,capacity,archive,good_queries,costs)\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_drw_nosubcap_20261210/readers/a3_sweep_reader.py\", line 70, in verify_sweeps\n    assert abs(state['elapsed_sec']-(state['finish_sec']-state['start_sec']))<1e-4\nAssertionError\n",
+        "audit_seconds": 6.587390959000913
+      }
+    }
+  }
+}
