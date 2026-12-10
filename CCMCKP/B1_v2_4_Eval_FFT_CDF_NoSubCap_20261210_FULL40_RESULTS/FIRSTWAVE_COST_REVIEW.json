@@ -1,0 +1,5102 @@
+{
+  "status": "PASS",
+  "original_final_sha256": "94d41c0ed6058daf1f5e54a3c21ba2d1e293138131ab03ac3d3d4151c143db20",
+  "original_protocol_sha256": "1fea3f989b03b777c24ee2c400ecff14c472a06f5a5a72cbc4ded247d9c0724a",
+  "corrected_reader_sha256": "abf910f16a67bf3cddc4b99c398f5798201c1f24c6793cf3a79888f062c8947f",
+  "read_only_reviewed_existing_records": 60,
+  "valid": 60,
+  "arithmetic_length_tests": 13,
+  "one_ULP_cost_changes_rejected": 60,
+  "solver_or_probability_reruns": 0,
+  "audit_parallelism": "eight isolated reader processes, not one Python GIL-bound thread pool",
+  "original_issues_preserved": 22,
+  "rows": [
+    {
+      "identity": "i35_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 519,
+          "native_calls": 9,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 9,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 247,
+          "optimal_queries": 247,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 247
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 37.98005110899976
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 194.09620911316657,
+        "first_returned_cost_seconds": 7.09251108400349,
+        "reader_stats": {
+          "archive": 519,
+          "native_calls": 9,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 9,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 247,
+          "optimal_queries": 247,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 247
+          }
+        },
+        "exact_cost": "874131615036082941/4503599627370496",
+        "selection": [
+          30,
+          271,
+          32,
+          33,
+          4,
+          35,
+          126,
+          127,
+          68,
+          9,
+          100,
+          281,
+          162,
+          193,
+          254,
+          195,
+          256,
+          227,
+          18,
+          19,
+          110,
+          171,
+          22,
+          143,
+          54,
+          145,
+          116,
+          27,
+          238,
+          59
+        ],
+        "whole_seconds": 18.515369401997305,
+        "audit_seconds": 37.755539977995795
+      },
+      "original_outcome_sha256": "9e378762528c63ca72f620b731be8771629026b7aff05d68872a70c1a2106b75",
+      "arithmetic_order_cost": 194.09620911316657
+    },
+    {
+      "identity": "i25_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 16.961858369665308,
+        "first_returned_cost_seconds": 0.6978037759981817,
+        "reader_stats": {
+          "archive": 76,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 334,
+          "optimal_queries": 334,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 334
+          }
+        },
+        "exact_cost": "9548677379141975/562949953421312",
+        "selection": [
+          5,
+          1,
+          22,
+          18,
+          19
+        ],
+        "whole_seconds": 0.8386109240091173,
+        "audit_seconds": 2.5514050560013857
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 16.961858369665308,
+        "first_returned_cost_seconds": 0.6978037759981817,
+        "reader_stats": {
+          "archive": 76,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 334,
+          "optimal_queries": 334,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 334
+          }
+        },
+        "exact_cost": "9548677379141975/562949953421312",
+        "selection": [
+          5,
+          1,
+          22,
+          18,
+          19
+        ],
+        "whole_seconds": 0.8386109240091173,
+        "audit_seconds": 2.546276465000119
+      },
+      "original_outcome_sha256": "2ed1383ba62573182fa7b48b4173a3869932c1334b46e235dd73f96cfd1dd550",
+      "arithmetic_order_cost": 16.961858369665308
+    },
+    {
+      "identity": "i32_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 322,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 684,
+          "feasible_rows": 301,
+          "optimal_queries": 301,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 301
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 20.94193481199909
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 56.742881637621,
+        "first_returned_cost_seconds": 3.99056547699729,
+        "reader_stats": {
+          "archive": 322,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 684,
+          "feasible_rows": 301,
+          "optimal_queries": 301,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 301
+          }
+        },
+        "exact_cost": "63886805149779513/1125899906842624",
+        "selection": [
+          170,
+          1,
+          162,
+          3,
+          84,
+          175,
+          136,
+          147,
+          178,
+          9
+        ],
+        "whole_seconds": 4.127505887008738,
+        "audit_seconds": 21.126542459998745
+      },
+      "original_outcome_sha256": "897b1a3ff384ca5a838f41880b362469d79ff120da7b74274ad53f2b97c1c4d2",
+      "arithmetic_order_cost": 56.742881637621
+    },
+    {
+      "identity": "i16_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 556,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 362,
+          "optimal_queries": 362,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 362
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 35.44842013101152
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 90.23864274122081,
+        "first_returned_cost_seconds": 11.598607767999056,
+        "reader_stats": {
+          "archive": 556,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 362,
+          "optimal_queries": 362,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 362
+          }
+        },
+        "exact_cost": "406398717823781341/4503599627370496",
+        "selection": [
+          150,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          98,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          255,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          83,
+          114,
+          145,
+          86,
+          177,
+          208,
+          179
+        ],
+        "whole_seconds": 11.9924869069946,
+        "audit_seconds": 35.544126781998784
+      },
+      "original_outcome_sha256": "16281fc111982c4bb762d94064b60277f3b547a1070d171cba5c6071b42cf765",
+      "arithmetic_order_cost": 90.23864274122081
+    },
+    {
+      "identity": "i12_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 155,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 298,
+          "optimal_queries": 298,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 298
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 20.359057319990825
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 27.18849846589099,
+        "first_returned_cost_seconds": 2.878155365004204,
+        "reader_stats": {
+          "archive": 155,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 298,
+          "optimal_queries": 298,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 298
+          }
+        },
+        "exact_cost": "122446111559749957/4503599627370496",
+        "selection": [
+          170,
+          81,
+          62,
+          143,
+          154,
+          135,
+          86,
+          107,
+          58,
+          39
+        ],
+        "whole_seconds": 3.012284279000596,
+        "audit_seconds": 20.510475814997335
+      },
+      "original_outcome_sha256": "baad9476ea1ce5a0be88ca85965dd58bc7faa7edc0dcb588219b76e75f28249c",
+      "arithmetic_order_cost": 27.18849846589099
+    },
+    {
+      "identity": "i09_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 49.713091018323844,
+        "first_returned_cost_seconds": 1.2742321900004754,
+        "reader_stats": {
+          "archive": 74,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 243,
+          "optimal_queries": 243,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 243
+          }
+        },
+        "exact_cost": "27985982273194853/562949953421312",
+        "selection": [
+          40,
+          71,
+          52,
+          63,
+          34,
+          35,
+          76,
+          97,
+          88,
+          29
+        ],
+        "whole_seconds": 1.3811794619978173,
+        "audit_seconds": 8.641553451991058
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 49.713091018323844,
+        "first_returned_cost_seconds": 1.2742321900004754,
+        "reader_stats": {
+          "archive": 74,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 243,
+          "optimal_queries": 243,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 243
+          }
+        },
+        "exact_cost": "27985982273194853/562949953421312",
+        "selection": [
+          40,
+          71,
+          52,
+          63,
+          34,
+          35,
+          76,
+          97,
+          88,
+          29
+        ],
+        "whole_seconds": 1.3811794619978173,
+        "audit_seconds": 8.659626632987056
+      },
+      "original_outcome_sha256": "b6f4fcc7ee86a3279468072497174d39d8b65778e71837d67a4f41ff3c5b09b6",
+      "arithmetic_order_cost": 49.713091018323844
+    },
+    {
+      "identity": "i38_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 196.27706195048995,
+        "first_returned_cost_seconds": 14.777941196996835,
+        "reader_stats": {
+          "archive": 527,
+          "native_calls": 7,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 7,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "110494162882700285/562949953421312",
+        "selection": [
+          360,
+          241,
+          322,
+          123,
+          324,
+          285,
+          86,
+          207,
+          48,
+          209,
+          290,
+          331,
+          12,
+          53,
+          134,
+          255,
+          176,
+          217,
+          378,
+          99,
+          340,
+          21,
+          222,
+          223,
+          384,
+          305,
+          146,
+          347,
+          68,
+          309,
+          230,
+          351,
+          72,
+          73,
+          34,
+          395,
+          236,
+          397,
+          358,
+          39
+        ],
+        "whole_seconds": 37.6724226840015,
+        "audit_seconds": 61.46442382199166
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 196.27706195048995,
+        "first_returned_cost_seconds": 14.777941196996835,
+        "reader_stats": {
+          "archive": 527,
+          "native_calls": 7,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 7,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "110494162882700285/562949953421312",
+        "selection": [
+          360,
+          241,
+          322,
+          123,
+          324,
+          285,
+          86,
+          207,
+          48,
+          209,
+          290,
+          331,
+          12,
+          53,
+          134,
+          255,
+          176,
+          217,
+          378,
+          99,
+          340,
+          21,
+          222,
+          223,
+          384,
+          305,
+          146,
+          347,
+          68,
+          309,
+          230,
+          351,
+          72,
+          73,
+          34,
+          395,
+          236,
+          397,
+          358,
+          39
+        ],
+        "whole_seconds": 37.6724226840015,
+        "audit_seconds": 61.32277575599437
+      },
+      "original_outcome_sha256": "2e40e9825878456eab66f6b81316cc63140dfda74e2f01cf0135c7b7f659cc97",
+      "arithmetic_order_cost": 196.27706195048995
+    },
+    {
+      "identity": "i01_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.25934679100464564,
+        "reader_stats": {
+          "archive": 11,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 236,
+          "optimal_queries": 236,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 236
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "whole_seconds": 0.37292203499237075,
+        "audit_seconds": 0.8512651519995416
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.25934679100464564,
+        "reader_stats": {
+          "archive": 11,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 236,
+          "optimal_queries": 236,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 236
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "whole_seconds": 0.37292203499237075,
+        "audit_seconds": 0.8661046609922778
+      },
+      "original_outcome_sha256": "8de1dcfbb137198aac4285b6479d7ee18e85ab060a80917e704bf3cbde092f71",
+      "arithmetic_order_cost": 18.630804987102678
+    },
+    {
+      "identity": "i15_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 105.73138308571478,
+        "first_returned_cost_seconds": 7.929450071998872,
+        "reader_stats": {
+          "archive": 311,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 296,
+          "optimal_queries": 296,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 296
+          }
+        },
+        "exact_cost": "119042954366548071/1125899906842624",
+        "selection": [
+          30,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          68,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          105,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          293,
+          114,
+          145,
+          86,
+          27,
+          208,
+          179
+        ],
+        "whole_seconds": 8.292469742998946,
+        "audit_seconds": 31.75052652398881
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 105.73138308571478,
+        "first_returned_cost_seconds": 7.929450071998872,
+        "reader_stats": {
+          "archive": 311,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 296,
+          "optimal_queries": 296,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 296
+          }
+        },
+        "exact_cost": "119042954366548071/1125899906842624",
+        "selection": [
+          30,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          68,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          105,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          293,
+          114,
+          145,
+          86,
+          27,
+          208,
+          179
+        ],
+        "whole_seconds": 8.292469742998946,
+        "audit_seconds": 32.44313014799263
+      },
+      "original_outcome_sha256": "35cdfa74f1697255a55eada1d5203fb1e89d4e794c35f9f2bfb86f1b3e448af0",
+      "arithmetic_order_cost": 105.73138308571478
+    },
+    {
+      "identity": "i30_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 200,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 247,
+          "optimal_queries": 247,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 247
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 8.879367296001874
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 53.87063968470686,
+        "first_returned_cost_seconds": 1.7011860450002132,
+        "reader_stats": {
+          "archive": 200,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 247,
+          "optimal_queries": 247,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 247
+          }
+        },
+        "exact_cost": "121305896405128021/2251799813685248",
+        "selection": [
+          40,
+          41,
+          32,
+          93,
+          34,
+          35,
+          76,
+          97,
+          88,
+          9
+        ],
+        "whole_seconds": 1.8362380640028277,
+        "audit_seconds": 8.853861905998201
+      },
+      "original_outcome_sha256": "604689240a1f2e4dbacd8e01aa3c53ce8d1d24a9486a459a0443fd5c2ac173c6",
+      "arithmetic_order_cost": 53.87063968470686
+    },
+    {
+      "identity": "i08_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.185084022447434,
+        "first_returned_cost_seconds": 1.0974231440050062,
+        "reader_stats": {
+          "archive": 52,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 440,
+          "optimal_queries": 440,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 440
+          }
+        },
+        "exact_cost": "25186570117800977/2251799813685248",
+        "selection": [
+          25,
+          46,
+          17,
+          3,
+          39
+        ],
+        "whole_seconds": 1.2705993420095183,
+        "audit_seconds": 5.720294865008327
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.185084022447434,
+        "first_returned_cost_seconds": 1.0974231440050062,
+        "reader_stats": {
+          "archive": 52,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 440,
+          "optimal_queries": 440,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 440
+          }
+        },
+        "exact_cost": "25186570117800977/2251799813685248",
+        "selection": [
+          25,
+          46,
+          17,
+          3,
+          39
+        ],
+        "whole_seconds": 1.2705993420095183,
+        "audit_seconds": 5.658366260002367
+      },
+      "original_outcome_sha256": "3ba7a1356bc486bdd43e827038c30472202d41953b09002a869788a792a76ef8",
+      "arithmetic_order_cost": 11.185084022447434
+    },
+    {
+      "identity": "i02_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 39,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 344,
+          "optimal_queries": 344,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 344
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 1.6624906530050794
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.778718192832196,
+        "first_returned_cost_seconds": 0.4444464819971472,
+        "reader_stats": {
+          "archive": 39,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 344,
+          "optimal_queries": 344,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 344
+          }
+        },
+        "exact_cost": "12135757809192665/1125899906842624",
+        "selection": [
+          9,
+          10,
+          5
+        ],
+        "whole_seconds": 0.5891982000030112,
+        "audit_seconds": 1.6611737119965255
+      },
+      "original_outcome_sha256": "fd2711090c5a5f4d613708b6a0431bfaa1ae754933e9b4931757a996223c6034",
+      "arithmetic_order_cost": 10.778718192832196
+    },
+    {
+      "identity": "i17_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 172.55211392495028,
+        "first_returned_cost_seconds": 7.331842265004525,
+        "reader_stats": {
+          "archive": 372,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "777105635974397397/4503599627370496",
+        "selection": [
+          360,
+          241,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          248,
+          209,
+          290,
+          211,
+          12,
+          53,
+          134,
+          335,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          222,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          30,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          39
+        ],
+        "whole_seconds": 9.224728492001304,
+        "audit_seconds": 39.68488309699751
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 172.55211392495028,
+        "first_returned_cost_seconds": 7.331842265004525,
+        "reader_stats": {
+          "archive": 372,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "777105635974397397/4503599627370496",
+        "selection": [
+          360,
+          241,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          248,
+          209,
+          290,
+          211,
+          12,
+          53,
+          134,
+          335,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          222,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          30,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          39
+        ],
+        "whole_seconds": 9.224728492001304,
+        "audit_seconds": 39.903975705994526
+      },
+      "original_outcome_sha256": "4442caf3b41dc946ea50320b7d10fe683199c46c743972153161176db704f859",
+      "arithmetic_order_cost": 172.55211392495028
+    },
+    {
+      "identity": "i07_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 17.367967830657324,
+        "first_returned_cost_seconds": 0.5747966030030511,
+        "reader_stats": {
+          "archive": 32,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "19554593362582773/1125899906842624",
+        "selection": [
+          5,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 0.731027008005185,
+        "audit_seconds": 4.510666529997252
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 17.367967830657324,
+        "first_returned_cost_seconds": 0.5747966030030511,
+        "reader_stats": {
+          "archive": 32,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "19554593362582773/1125899906842624",
+        "selection": [
+          5,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 0.731027008005185,
+        "audit_seconds": 4.421441020007478
+      },
+      "original_outcome_sha256": "5abd4c21ae412d9706fff38a944341be88876c9137a65a9b2936aa6c67578cd9",
+      "arithmetic_order_cost": 17.367967830657324
+    },
+    {
+      "identity": "i18_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 572,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 310,
+          "optimal_queries": 310,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 310
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 51.26508432000992
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 142.27121392085706,
+        "first_returned_cost_seconds": 20.01127886600443,
+        "reader_stats": {
+          "archive": 572,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 310,
+          "optimal_queries": 310,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 310
+          }
+        },
+        "exact_cost": "640732585999520083/4503599627370496",
+        "selection": [
+          360,
+          241,
+          282,
+          123,
+          324,
+          285,
+          166,
+          367,
+          248,
+          209,
+          290,
+          211,
+          12,
+          293,
+          134,
+          255,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          62,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          230,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          159
+        ],
+        "whole_seconds": 20.34621331001108,
+        "audit_seconds": 51.20577000400226
+      },
+      "original_outcome_sha256": "853bbbe0394872452f90595694895623bf19ec73404f7e92f8652ab1142576e8",
+      "arithmetic_order_cost": 142.27121392085706
+    },
+    {
+      "identity": "i02_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 39,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 344,
+          "optimal_queries": 344,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 344
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 1.6945343289989978
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.778718192832196,
+        "first_returned_cost_seconds": 0.4752484619966708,
+        "reader_stats": {
+          "archive": 39,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 344,
+          "optimal_queries": 344,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 344
+          }
+        },
+        "exact_cost": "12135757809192665/1125899906842624",
+        "selection": [
+          9,
+          10,
+          5
+        ],
+        "whole_seconds": 0.629012502002297,
+        "audit_seconds": 1.6745357940089889
+      },
+      "original_outcome_sha256": "d84dbba28d7ab73b017e004a94bd821cea0ec27ae58c610d758ff40a28eb5052",
+      "arithmetic_order_cost": 10.778718192832196
+    },
+    {
+      "identity": "i37_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 215.17141457693504,
+        "first_returned_cost_seconds": 19.62555141298799,
+        "reader_stats": {
+          "archive": 569,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 261,
+          "optimal_queries": 261,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 261
+          }
+        },
+        "exact_cost": "242261475627366783/1125899906842624",
+        "selection": [
+          360,
+          361,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          48,
+          209,
+          290,
+          331,
+          12,
+          53,
+          134,
+          255,
+          176,
+          137,
+          378,
+          99,
+          340,
+          21,
+          222,
+          223,
+          384,
+          305,
+          146,
+          347,
+          68,
+          309,
+          110,
+          351,
+          72,
+          73,
+          34,
+          395,
+          156,
+          397,
+          318,
+          39
+        ],
+        "whole_seconds": 21.80336459299724,
+        "audit_seconds": 48.50532040701364
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 215.17141457693504,
+        "first_returned_cost_seconds": 19.62555141298799,
+        "reader_stats": {
+          "archive": 569,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 261,
+          "optimal_queries": 261,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 261
+          }
+        },
+        "exact_cost": "242261475627366783/1125899906842624",
+        "selection": [
+          360,
+          361,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          48,
+          209,
+          290,
+          331,
+          12,
+          53,
+          134,
+          255,
+          176,
+          137,
+          378,
+          99,
+          340,
+          21,
+          222,
+          223,
+          384,
+          305,
+          146,
+          347,
+          68,
+          309,
+          110,
+          351,
+          72,
+          73,
+          34,
+          395,
+          156,
+          397,
+          318,
+          39
+        ],
+        "whole_seconds": 21.80336459299724,
+        "audit_seconds": 48.307123284001136
+      },
+      "original_outcome_sha256": "7bc32db50be19220a965a7a146359ff556c6c9c1818b832db824d94e157943e8",
+      "arithmetic_order_cost": 215.17141457693504
+    },
+    {
+      "identity": "i27_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 26.063997501937212,
+        "first_returned_cost_seconds": 0.8563579979963833,
+        "reader_stats": {
+          "archive": 44,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 721,
+          "feasible_rows": 461,
+          "optimal_queries": 461,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 461
+          }
+        },
+        "exact_cost": "58690904718754987/2251799813685248",
+        "selection": [
+          15,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 1.0647785829933127,
+        "audit_seconds": 6.0952025660080835
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 26.063997501937212,
+        "first_returned_cost_seconds": 0.8563579979963833,
+        "reader_stats": {
+          "archive": 44,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 721,
+          "feasible_rows": 461,
+          "optimal_queries": 461,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 461
+          }
+        },
+        "exact_cost": "58690904718754987/2251799813685248",
+        "selection": [
+          15,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 1.0647785829933127,
+        "audit_seconds": 6.098797916987678
+      },
+      "original_outcome_sha256": "3fe464269b68d07fda187591dcf74b417ab300fddb62b3feb88f8ea408bc5c2f",
+      "arithmetic_order_cost": 26.063997501937212
+    },
+    {
+      "identity": "i21_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 9.034717299521294,
+        "first_returned_cost_seconds": 0.397648174999631,
+        "reader_stats": {
+          "archive": 40,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 469,
+          "feasible_rows": 323,
+          "optimal_queries": 323,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 323
+          }
+        },
+        "exact_cost": "20344374731760937/2251799813685248",
+        "selection": [
+          12,
+          10,
+          11
+        ],
+        "whole_seconds": 0.5821955549909035,
+        "audit_seconds": 1.647968282995862
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 9.034717299521294,
+        "first_returned_cost_seconds": 0.397648174999631,
+        "reader_stats": {
+          "archive": 40,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 469,
+          "feasible_rows": 323,
+          "optimal_queries": 323,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 323
+          }
+        },
+        "exact_cost": "20344374731760937/2251799813685248",
+        "selection": [
+          12,
+          10,
+          11
+        ],
+        "whole_seconds": 0.5821955549909035,
+        "audit_seconds": 1.645556448987918
+      },
+      "original_outcome_sha256": "d8ef3704f30fb2d49a30831c9653e7287368bfb49e3f1cdcc54506e09aec905e",
+      "arithmetic_order_cost": 9.034717299521294
+    },
+    {
+      "identity": "i36_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 159.2809942030811,
+        "first_returned_cost_seconds": 11.577239867998287,
+        "reader_stats": {
+          "archive": 596,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 276,
+          "optimal_queries": 276,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 276
+          }
+        },
+        "exact_cost": "717337826140198189/4503599627370496",
+        "selection": [
+          30,
+          61,
+          62,
+          33,
+          4,
+          125,
+          126,
+          127,
+          68,
+          159,
+          100,
+          161,
+          162,
+          283,
+          164,
+          195,
+          226,
+          227,
+          168,
+          19,
+          170,
+          171,
+          22,
+          143,
+          54,
+          145,
+          236,
+          237,
+          58,
+          59
+        ],
+        "whole_seconds": 12.273386626999127,
+        "audit_seconds": 32.80924414000765
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 159.2809942030811,
+        "first_returned_cost_seconds": 11.577239867998287,
+        "reader_stats": {
+          "archive": 596,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 276,
+          "optimal_queries": 276,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 276
+          }
+        },
+        "exact_cost": "717337826140198189/4503599627370496",
+        "selection": [
+          30,
+          61,
+          62,
+          33,
+          4,
+          125,
+          126,
+          127,
+          68,
+          159,
+          100,
+          161,
+          162,
+          283,
+          164,
+          195,
+          226,
+          227,
+          168,
+          19,
+          170,
+          171,
+          22,
+          143,
+          54,
+          145,
+          236,
+          237,
+          58,
+          59
+        ],
+        "whole_seconds": 12.273386626999127,
+        "audit_seconds": 33.02673094799684
+      },
+      "original_outcome_sha256": "045b844fc2497415f0b522df62184a204267c2138e14f1b9ace15e0a93a91f21",
+      "arithmetic_order_cost": 159.2809942030811
+    },
+    {
+      "identity": "i40_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 290.9406141506159,
+        "first_returned_cost_seconds": 18.72440877898771,
+        "reader_stats": {
+          "archive": 706,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 276,
+          "optimal_queries": 276,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 276
+          }
+        },
+        "exact_cost": "1310280041475656945/4503599627370496",
+        "selection": [
+          50,
+          401,
+          452,
+          403,
+          454,
+          405,
+          206,
+          207,
+          358,
+          59,
+          310,
+          461,
+          362,
+          413,
+          314,
+          365,
+          116,
+          467,
+          468,
+          369,
+          70,
+          371,
+          372,
+          473,
+          424,
+          425,
+          426,
+          177,
+          378,
+          379,
+          380,
+          131,
+          432,
+          333,
+          334,
+          185,
+          86,
+          137,
+          388,
+          139,
+          40,
+          241,
+          292,
+          143,
+          144,
+          495,
+          496,
+          197,
+          48,
+          349
+        ],
+        "whole_seconds": 21.405893126997398,
+        "audit_seconds": 57.51739173900569
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 290.9406141506159,
+        "first_returned_cost_seconds": 18.72440877898771,
+        "reader_stats": {
+          "archive": 706,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 276,
+          "optimal_queries": 276,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 276
+          }
+        },
+        "exact_cost": "1310280041475656945/4503599627370496",
+        "selection": [
+          50,
+          401,
+          452,
+          403,
+          454,
+          405,
+          206,
+          207,
+          358,
+          59,
+          310,
+          461,
+          362,
+          413,
+          314,
+          365,
+          116,
+          467,
+          468,
+          369,
+          70,
+          371,
+          372,
+          473,
+          424,
+          425,
+          426,
+          177,
+          378,
+          379,
+          380,
+          131,
+          432,
+          333,
+          334,
+          185,
+          86,
+          137,
+          388,
+          139,
+          40,
+          241,
+          292,
+          143,
+          144,
+          495,
+          496,
+          197,
+          48,
+          349
+        ],
+        "whole_seconds": 21.405893126997398,
+        "audit_seconds": 58.14752695799689
+      },
+      "original_outcome_sha256": "78395433bcdc470fe6f37606606fcbf761de766fad0b836443aa462d3379c3fa",
+      "arithmetic_order_cost": 290.9406141506159
+    },
+    {
+      "identity": "i08_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.185084022447434,
+        "first_returned_cost_seconds": 1.124027293000836,
+        "reader_stats": {
+          "archive": 52,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 440,
+          "optimal_queries": 440,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 440
+          }
+        },
+        "exact_cost": "25186570117800977/2251799813685248",
+        "selection": [
+          25,
+          46,
+          17,
+          3,
+          39
+        ],
+        "whole_seconds": 1.2822329719929257,
+        "audit_seconds": 5.708028130000457
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.185084022447434,
+        "first_returned_cost_seconds": 1.124027293000836,
+        "reader_stats": {
+          "archive": 52,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 440,
+          "optimal_queries": 440,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 440
+          }
+        },
+        "exact_cost": "25186570117800977/2251799813685248",
+        "selection": [
+          25,
+          46,
+          17,
+          3,
+          39
+        ],
+        "whole_seconds": 1.2822329719929257,
+        "audit_seconds": 5.639364307993674
+      },
+      "original_outcome_sha256": "44ad4a0aa0706aff5c24b6261e39d27ba93c37b95e358454ea1527288f87409b",
+      "arithmetic_order_cost": 11.185084022447434
+    },
+    {
+      "identity": "i16_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 556,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 362,
+          "optimal_queries": 362,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 362
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 35.58717373601394
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 90.23864274122081,
+        "first_returned_cost_seconds": 11.397446650007623,
+        "reader_stats": {
+          "archive": 556,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 362,
+          "optimal_queries": 362,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 362
+          }
+        },
+        "exact_cost": "406398717823781341/4503599627370496",
+        "selection": [
+          150,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          98,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          255,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          83,
+          114,
+          145,
+          86,
+          177,
+          208,
+          179
+        ],
+        "whole_seconds": 11.693637702002889,
+        "audit_seconds": 35.64700017600262
+      },
+      "original_outcome_sha256": "3c6aeee784e8f91c69f9b8d03e17e567deec085195823baee84a4beb3954bd50",
+      "arithmetic_order_cost": 90.23864274122081
+    },
+    {
+      "identity": "i10_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 32.02530285608519,
+        "first_returned_cost_seconds": 1.885763672995381,
+        "reader_stats": {
+          "archive": 131,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 297,
+          "optimal_queries": 297,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 297
+          }
+        },
+        "exact_cost": "144229142009092541/4503599627370496",
+        "selection": [
+          20,
+          71,
+          52,
+          63,
+          34,
+          75,
+          76,
+          17,
+          88,
+          29
+        ],
+        "whole_seconds": 2.015014032003819,
+        "audit_seconds": 10.255619595991448
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 32.02530285608519,
+        "first_returned_cost_seconds": 1.885763672995381,
+        "reader_stats": {
+          "archive": 131,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 297,
+          "optimal_queries": 297,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 297
+          }
+        },
+        "exact_cost": "144229142009092541/4503599627370496",
+        "selection": [
+          20,
+          71,
+          52,
+          63,
+          34,
+          75,
+          76,
+          17,
+          88,
+          29
+        ],
+        "whole_seconds": 2.015014032003819,
+        "audit_seconds": 10.287986729003023
+      },
+      "original_outcome_sha256": "a1ef67b3adaa073fada58c78b57cc64e651e382fdcbe01bbe98a1aa7da0bddcc",
+      "arithmetic_order_cost": 32.02530285608519
+    },
+    {
+      "identity": "i06_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 34,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 439,
+          "optimal_queries": 439,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 439
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 3.2406073070014827
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 12.63237670091476,
+        "first_returned_cost_seconds": 0.5982469939917792,
+        "reader_stats": {
+          "archive": 34,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 439,
+          "optimal_queries": 439,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 439
+          }
+        },
+        "exact_cost": "14222791750760863/1125899906842624",
+        "selection": [
+          10,
+          16,
+          2,
+          18,
+          4
+        ],
+        "whole_seconds": 0.7866055979975499,
+        "audit_seconds": 3.267503973998828
+      },
+      "original_outcome_sha256": "fff8d88e3dbc6606aa9f6cc92abf75c23b12df73169fcfba1194f740f8bd39cf",
+      "arithmetic_order_cost": 12.63237670091476
+    },
+    {
+      "identity": "i05_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 21.42178243268365,
+        "first_returned_cost_seconds": 0.34902415800024755,
+        "reader_stats": {
+          "archive": 21,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "24118782845361479/1125899906842624",
+        "selection": [
+          15,
+          16,
+          12,
+          18,
+          4
+        ],
+        "whole_seconds": 0.47296001500217244,
+        "audit_seconds": 2.2401177279971307
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 21.42178243268365,
+        "first_returned_cost_seconds": 0.34902415800024755,
+        "reader_stats": {
+          "archive": 21,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "24118782845361479/1125899906842624",
+        "selection": [
+          15,
+          16,
+          12,
+          18,
+          4
+        ],
+        "whole_seconds": 0.47296001500217244,
+        "audit_seconds": 2.2596802870102692
+      },
+      "original_outcome_sha256": "d89184741b5101bf7ebb007722262baf2f46137c86315c138805409acee92fe7",
+      "arithmetic_order_cost": 21.42178243268365
+    },
+    {
+      "identity": "i14_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 216,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 331,
+          "optimal_queries": 331,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 331
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 21.488869420005358
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 62.13823691160582,
+        "first_returned_cost_seconds": 5.7833485240116715,
+        "reader_stats": {
+          "archive": 216,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 331,
+          "optimal_queries": 331,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 331
+          }
+        },
+        "exact_cost": "17490358787535473/281474976710656",
+        "selection": [
+          100,
+          181,
+          182,
+          143,
+          104,
+          45,
+          186,
+          7,
+          68,
+          49,
+          130,
+          71,
+          192,
+          133,
+          154,
+          95,
+          116,
+          197,
+          58,
+          19
+        ],
+        "whole_seconds": 5.970526160002919,
+        "audit_seconds": 21.71259014500538
+      },
+      "original_outcome_sha256": "2c4f23b30c156c75a06531c78153a2d537fa45a494b3aef4add2136df6631c6a",
+      "arithmetic_order_cost": 62.13823691160582
+    },
+    {
+      "identity": "i20_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 423,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 321,
+          "optimal_queries": 321,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 321
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 58.4125933250034
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 158.94275350728734,
+        "first_returned_cost_seconds": 16.976377970000613,
+        "reader_stats": {
+          "archive": 423,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 321,
+          "optimal_queries": 321,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 321
+          }
+        },
+        "exact_cost": "715814525468659907/4503599627370496",
+        "selection": [
+          150,
+          301,
+          452,
+          453,
+          104,
+          405,
+          206,
+          7,
+          358,
+          59,
+          10,
+          211,
+          112,
+          413,
+          214,
+          365,
+          316,
+          17,
+          368,
+          269,
+          270,
+          71,
+          122,
+          123,
+          424,
+          125,
+          376,
+          177,
+          378,
+          379,
+          30,
+          81,
+          32,
+          133,
+          334,
+          185,
+          236,
+          287,
+          88,
+          439,
+          90,
+          91,
+          292,
+          143,
+          394,
+          45,
+          146,
+          197,
+          98,
+          349
+        ],
+        "whole_seconds": 17.21666839600948,
+        "audit_seconds": 58.06511148400023
+      },
+      "original_outcome_sha256": "5539cd34b05c5c491e0e828edb3832063f0b6879da4137e143b17fb01184ad7a",
+      "arithmetic_order_cost": 158.94275350728734
+    },
+    {
+      "identity": "i17_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 172.55211392495028,
+        "first_returned_cost_seconds": 7.430873603007058,
+        "reader_stats": {
+          "archive": 372,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "777105635974397397/4503599627370496",
+        "selection": [
+          360,
+          241,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          248,
+          209,
+          290,
+          211,
+          12,
+          53,
+          134,
+          335,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          222,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          30,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          39
+        ],
+        "whole_seconds": 9.247723571999813,
+        "audit_seconds": 40.020830912995734
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 172.55211392495028,
+        "first_returned_cost_seconds": 7.430873603007058,
+        "reader_stats": {
+          "archive": 372,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "777105635974397397/4503599627370496",
+        "selection": [
+          360,
+          241,
+          42,
+          123,
+          324,
+          285,
+          166,
+          207,
+          248,
+          209,
+          290,
+          211,
+          12,
+          53,
+          134,
+          335,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          222,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          30,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          39
+        ],
+        "whole_seconds": 9.247723571999813,
+        "audit_seconds": 39.99398966800072
+      },
+      "original_outcome_sha256": "3a427addaedae9e73c9199eab20cdb95c773245e85a238486685a5cd0b70322d",
+      "arithmetic_order_cost": 172.55211392495028
+    },
+    {
+      "identity": "i22_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 7.25001317010452,
+        "first_returned_cost_seconds": 0.4107151699863607,
+        "reader_stats": {
+          "archive": 41,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 469,
+          "feasible_rows": 336,
+          "optimal_queries": 336,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 336
+          }
+        },
+        "exact_cost": "32651156611313903/4503599627370496",
+        "selection": [
+          12,
+          1,
+          11
+        ],
+        "whole_seconds": 0.5693846169888275,
+        "audit_seconds": 1.6752502679883037
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 7.25001317010452,
+        "first_returned_cost_seconds": 0.4107151699863607,
+        "reader_stats": {
+          "archive": 41,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 469,
+          "feasible_rows": 336,
+          "optimal_queries": 336,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 336
+          }
+        },
+        "exact_cost": "32651156611313903/4503599627370496",
+        "selection": [
+          12,
+          1,
+          11
+        ],
+        "whole_seconds": 0.5693846169888275,
+        "audit_seconds": 1.6328118370001903
+      },
+      "original_outcome_sha256": "229bbabed7192afa769bb658b85e9304c00fdf1784104267b13366394bc94d76",
+      "arithmetic_order_cost": 7.25001317010452
+    },
+    {
+      "identity": "i05_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 21.42178243268365,
+        "first_returned_cost_seconds": 0.3548344580049161,
+        "reader_stats": {
+          "archive": 21,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "24118782845361479/1125899906842624",
+        "selection": [
+          15,
+          16,
+          12,
+          18,
+          4
+        ],
+        "whole_seconds": 0.4606520980014466,
+        "audit_seconds": 2.2978381470020395
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 21.42178243268365,
+        "first_returned_cost_seconds": 0.3548344580049161,
+        "reader_stats": {
+          "archive": 21,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 281,
+          "optimal_queries": 281,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 281
+          }
+        },
+        "exact_cost": "24118782845361479/1125899906842624",
+        "selection": [
+          15,
+          16,
+          12,
+          18,
+          4
+        ],
+        "whole_seconds": 0.4606520980014466,
+        "audit_seconds": 2.2487742209923454
+      },
+      "original_outcome_sha256": "b36a586ee1f5c41957e1ce73f9a662d4a95afab5ec1d874d6cd22f99abb8be20",
+      "arithmetic_order_cost": 21.42178243268365
+    },
+    {
+      "identity": "i19_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 297,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 49.291481375999865
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 197.9864543988054,
+        "first_returned_cost_seconds": 11.025465191007243,
+        "reader_stats": {
+          "archive": 297,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "222912930563716439/1125899906842624",
+        "selection": [
+          150,
+          301,
+          452,
+          453,
+          104,
+          405,
+          206,
+          7,
+          358,
+          59,
+          10,
+          211,
+          112,
+          413,
+          414,
+          365,
+          116,
+          17,
+          368,
+          269,
+          270,
+          171,
+          122,
+          123,
+          424,
+          125,
+          376,
+          177,
+          378,
+          379,
+          380,
+          81,
+          32,
+          333,
+          334,
+          435,
+          386,
+          287,
+          88,
+          439,
+          40,
+          91,
+          292,
+          343,
+          394,
+          495,
+          146,
+          197,
+          98,
+          349
+        ],
+        "whole_seconds": 11.284318756006542,
+        "audit_seconds": 49.38934217199858
+      },
+      "original_outcome_sha256": "2fc7884b2c71127c2122981b3edb07f58350b1a7d0aaf31aeb5dfc1970b96863",
+      "arithmetic_order_cost": 197.9864543988054
+    },
+    {
+      "identity": "i09_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 49.713091018323844,
+        "first_returned_cost_seconds": 1.2977919830009341,
+        "reader_stats": {
+          "archive": 74,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 243,
+          "optimal_queries": 243,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 243
+          }
+        },
+        "exact_cost": "27985982273194853/562949953421312",
+        "selection": [
+          40,
+          71,
+          52,
+          63,
+          34,
+          35,
+          76,
+          97,
+          88,
+          29
+        ],
+        "whole_seconds": 1.4037473869975656,
+        "audit_seconds": 8.647014317000867
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 49.713091018323844,
+        "first_returned_cost_seconds": 1.2977919830009341,
+        "reader_stats": {
+          "archive": 74,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 243,
+          "optimal_queries": 243,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 243
+          }
+        },
+        "exact_cost": "27985982273194853/562949953421312",
+        "selection": [
+          40,
+          71,
+          52,
+          63,
+          34,
+          35,
+          76,
+          97,
+          88,
+          29
+        ],
+        "whole_seconds": 1.4037473869975656,
+        "audit_seconds": 8.585063534002984
+      },
+      "original_outcome_sha256": "e22bf47107abd29399e54afb6f7e0b20758ed333c193c8f4b69f1dd6f0d9e69d",
+      "arithmetic_order_cost": 49.713091018323844
+    },
+    {
+      "identity": "i39_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 668,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 252,
+          "optimal_queries": 252,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 252
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 69.92000080300204
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 322.0997047676082,
+        "first_returned_cost_seconds": 25.24847937100276,
+        "reader_stats": {
+          "archive": 668,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 252,
+          "optimal_queries": 252,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 252
+          }
+        },
+        "exact_cost": "1450608110367547489/4503599627370496",
+        "selection": [
+          50,
+          401,
+          452,
+          403,
+          204,
+          405,
+          206,
+          7,
+          358,
+          59,
+          310,
+          461,
+          362,
+          413,
+          314,
+          65,
+          116,
+          467,
+          468,
+          369,
+          270,
+          171,
+          372,
+          473,
+          424,
+          425,
+          426,
+          177,
+          378,
+          379,
+          380,
+          381,
+          182,
+          333,
+          334,
+          35,
+          386,
+          137,
+          88,
+          139,
+          40,
+          241,
+          292,
+          343,
+          144,
+          495,
+          496,
+          197,
+          98,
+          199
+        ],
+        "whole_seconds": 37.083940498996526,
+        "audit_seconds": 70.23436953399505
+      },
+      "original_outcome_sha256": "08d07853e6bd79b548d655647ef57c63b409b0c5474aac4a7eec26c76cb80ad2",
+      "arithmetic_order_cost": 322.0997047676082
+    },
+    {
+      "identity": "i34_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 109.96322526029743,
+        "first_returned_cost_seconds": 7.765550126001472,
+        "reader_stats": {
+          "archive": 320,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 667,
+          "feasible_rows": 433,
+          "optimal_queries": 433,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 433
+          }
+        },
+        "exact_cost": "495230340306733459/4503599627370496",
+        "selection": [
+          60,
+          101,
+          102,
+          163,
+          104,
+          125,
+          26,
+          7,
+          68,
+          49,
+          130,
+          11,
+          112,
+          33,
+          14,
+          75,
+          136,
+          37,
+          58,
+          59
+        ],
+        "whole_seconds": 8.096386885008542,
+        "audit_seconds": 25.05163468500541
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 109.96322526029743,
+        "first_returned_cost_seconds": 7.765550126001472,
+        "reader_stats": {
+          "archive": 320,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 667,
+          "feasible_rows": 433,
+          "optimal_queries": 433,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 433
+          }
+        },
+        "exact_cost": "495230340306733459/4503599627370496",
+        "selection": [
+          60,
+          101,
+          102,
+          163,
+          104,
+          125,
+          26,
+          7,
+          68,
+          49,
+          130,
+          11,
+          112,
+          33,
+          14,
+          75,
+          136,
+          37,
+          58,
+          59
+        ],
+        "whole_seconds": 8.096386885008542,
+        "audit_seconds": 25.262545607998618
+      },
+      "original_outcome_sha256": "6f83bcc160ec8e12e8816e0cc5afbc5fe12fbf26aab55fe36523907abe9bc632",
+      "arithmetic_order_cost": 109.96322526029743
+    },
+    {
+      "identity": "i07_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 17.367967830657324,
+        "first_returned_cost_seconds": 0.5968070090020774,
+        "reader_stats": {
+          "archive": 32,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "19554593362582773/1125899906842624",
+        "selection": [
+          5,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 0.7344595470058266,
+        "audit_seconds": 4.530886373002431
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 17.367967830657324,
+        "first_returned_cost_seconds": 0.5968070090020774,
+        "reader_stats": {
+          "archive": 32,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 541,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "19554593362582773/1125899906842624",
+        "selection": [
+          5,
+          46,
+          47,
+          3,
+          39
+        ],
+        "whole_seconds": 0.7344595470058266,
+        "audit_seconds": 4.471858595003141
+      },
+      "original_outcome_sha256": "17650acee4a1ac3c873f8599c6cdbefe72dc0ee60d4bb7762c7f8deddf46e100",
+      "arithmetic_order_cost": 17.367967830657324
+    },
+    {
+      "identity": "i13_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 154,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 264,
+          "optimal_queries": 264,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 264
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 19.27085352499853
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 74.80664486247893,
+        "first_returned_cost_seconds": 3.0935139689972857,
+        "reader_stats": {
+          "archive": 154,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 264,
+          "optimal_queries": 264,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 264
+          }
+        },
+        "exact_cost": "10528099310234287/140737488355328",
+        "selection": [
+          100,
+          181,
+          182,
+          163,
+          104,
+          45,
+          186,
+          7,
+          68,
+          49,
+          130,
+          11,
+          192,
+          133,
+          14,
+          95,
+          116,
+          137,
+          58,
+          199
+        ],
+        "whole_seconds": 3.215896346999216,
+        "audit_seconds": 18.976907185991877
+      },
+      "original_outcome_sha256": "44400e2acc037c407cbedf8af0ba149964c45a6cff880b9b9d5f1679f8f91b66",
+      "arithmetic_order_cost": 74.80664486247893
+    },
+    {
+      "identity": "i26_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.026767534116384,
+        "first_returned_cost_seconds": 1.3690968020091532,
+        "reader_stats": {
+          "archive": 157,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 396,
+          "optimal_queries": 396,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 396
+          }
+        },
+        "exact_cost": "49660146157747631/4503599627370496",
+        "selection": [
+          5,
+          1,
+          7,
+          23,
+          9
+        ],
+        "whole_seconds": 1.5363532449991908,
+        "audit_seconds": 3.1337678940035403
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 11.026767534116384,
+        "first_returned_cost_seconds": 1.3690968020091532,
+        "reader_stats": {
+          "archive": 157,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 396,
+          "optimal_queries": 396,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 396
+          }
+        },
+        "exact_cost": "49660146157747631/4503599627370496",
+        "selection": [
+          5,
+          1,
+          7,
+          23,
+          9
+        ],
+        "whole_seconds": 1.5363532449991908,
+        "audit_seconds": 3.0539902780001285
+      },
+      "original_outcome_sha256": "d63998a1c55496a05e17007f7e65529c822714158d441bef9d782150fe384d4a",
+      "arithmetic_order_cost": 11.026767534116384
+    },
+    {
+      "identity": "i04_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.355628350838563,
+        "first_returned_cost_seconds": 0.5198634170083096,
+        "reader_stats": {
+          "archive": 35,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 363,
+          "optimal_queries": 363,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 363
+          }
+        },
+        "exact_cost": "5829700497752987/562949953421312",
+        "selection": [
+          0,
+          13,
+          2,
+          7
+        ],
+        "whole_seconds": 0.6904473360045813,
+        "audit_seconds": 2.166522232000716
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.355628350838563,
+        "first_returned_cost_seconds": 0.5198634170083096,
+        "reader_stats": {
+          "archive": 35,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 363,
+          "optimal_queries": 363,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 363
+          }
+        },
+        "exact_cost": "5829700497752987/562949953421312",
+        "selection": [
+          0,
+          13,
+          2,
+          7
+        ],
+        "whole_seconds": 0.6904473360045813,
+        "audit_seconds": 2.104141193005489
+      },
+      "original_outcome_sha256": "728b2a2639b5fac2d4d29f01c156c44336e7170b62c105956f7b9616c9929527",
+      "arithmetic_order_cost": 10.355628350838563
+    },
+    {
+      "identity": "i33_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 111.55832579278774,
+        "first_returned_cost_seconds": 7.8853054419887485,
+        "reader_stats": {
+          "archive": 385,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 667,
+          "feasible_rows": 415,
+          "optimal_queries": 415,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 415
+          }
+        },
+        "exact_cost": "125603508617618809/1125899906842624",
+        "selection": [
+          60,
+          101,
+          102,
+          163,
+          104,
+          125,
+          26,
+          7,
+          68,
+          49,
+          130,
+          11,
+          112,
+          33,
+          14,
+          75,
+          136,
+          37,
+          58,
+          139
+        ],
+        "whole_seconds": 8.194107574992813,
+        "audit_seconds": 24.727352139991126
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 111.55832579278774,
+        "first_returned_cost_seconds": 7.8853054419887485,
+        "reader_stats": {
+          "archive": 385,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 667,
+          "feasible_rows": 415,
+          "optimal_queries": 415,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 415
+          }
+        },
+        "exact_cost": "125603508617618809/1125899906842624",
+        "selection": [
+          60,
+          101,
+          102,
+          163,
+          104,
+          125,
+          26,
+          7,
+          68,
+          49,
+          130,
+          11,
+          112,
+          33,
+          14,
+          75,
+          136,
+          37,
+          58,
+          139
+        ],
+        "whole_seconds": 8.194107574992813,
+        "audit_seconds": 25.287543883998296
+      },
+      "original_outcome_sha256": "ac8d294b77216e0e1682d8ded3cfa63d83a383bc662d59eb34bce88935284c72",
+      "arithmetic_order_cost": 111.55832579278774
+    },
+    {
+      "identity": "i29_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 61.49415281623659,
+        "first_returned_cost_seconds": 1.3771945689950371,
+        "reader_stats": {
+          "archive": 120,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 231,
+          "optimal_queries": 231,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 231
+          }
+        },
+        "exact_cost": "17309065231791717/281474976710656",
+        "selection": [
+          40,
+          71,
+          32,
+          23,
+          74,
+          45,
+          76,
+          97,
+          88,
+          9
+        ],
+        "whole_seconds": 1.515893376999884,
+        "audit_seconds": 8.840420173000894
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 61.49415281623659,
+        "first_returned_cost_seconds": 1.3771945689950371,
+        "reader_stats": {
+          "archive": 120,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 231,
+          "optimal_queries": 231,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 231
+          }
+        },
+        "exact_cost": "17309065231791717/281474976710656",
+        "selection": [
+          40,
+          71,
+          32,
+          23,
+          74,
+          45,
+          76,
+          97,
+          88,
+          9
+        ],
+        "whole_seconds": 1.515893376999884,
+        "audit_seconds": 9.12684616399929
+      },
+      "original_outcome_sha256": "d58c029126626e72dfb0ac9ea09db829afcb49ea77812fd7a80f5356e630cf5d",
+      "arithmetic_order_cost": 61.49415281623659
+    },
+    {
+      "identity": "i18_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 572,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 310,
+          "optimal_queries": 310,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 310
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 51.190648752002744
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 142.27121392085706,
+        "first_returned_cost_seconds": 19.73441483300121,
+        "reader_stats": {
+          "archive": 572,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 522,
+          "feasible_rows": 310,
+          "optimal_queries": 310,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 310
+          }
+        },
+        "exact_cost": "640732585999520083/4503599627370496",
+        "selection": [
+          360,
+          241,
+          282,
+          123,
+          324,
+          285,
+          166,
+          367,
+          248,
+          209,
+          290,
+          211,
+          12,
+          293,
+          134,
+          255,
+          16,
+          97,
+          338,
+          379,
+          340,
+          141,
+          62,
+          263,
+          64,
+          185,
+          146,
+          347,
+          28,
+          229,
+          230,
+          391,
+          32,
+          73,
+          154,
+          35,
+          36,
+          317,
+          318,
+          159
+        ],
+        "whole_seconds": 20.02663420700992,
+        "audit_seconds": 51.068208290991606
+      },
+      "original_outcome_sha256": "fbc53d9c77482b689fa04a12bf834cd1c64f98199206bfc7b342947a8f712562",
+      "arithmetic_order_cost": 142.27121392085706
+    },
+    {
+      "identity": "i15_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 105.73138308571478,
+        "first_returned_cost_seconds": 7.913969333996647,
+        "reader_stats": {
+          "archive": 311,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 296,
+          "optimal_queries": 296,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 296
+          }
+        },
+        "exact_cost": "119042954366548071/1125899906842624",
+        "selection": [
+          30,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          68,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          105,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          293,
+          114,
+          145,
+          86,
+          27,
+          208,
+          179
+        ],
+        "whole_seconds": 8.224776271992596,
+        "audit_seconds": 31.837986248996458
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 105.73138308571478,
+        "first_returned_cost_seconds": 7.913969333996647,
+        "reader_stats": {
+          "archive": 311,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 296,
+          "optimal_queries": 296,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 296
+          }
+        },
+        "exact_cost": "119042954366548071/1125899906842624",
+        "selection": [
+          30,
+          271,
+          92,
+          183,
+          4,
+          125,
+          126,
+          67,
+          68,
+          159,
+          70,
+          11,
+          162,
+          193,
+          254,
+          105,
+          226,
+          287,
+          18,
+          109,
+          110,
+          171,
+          22,
+          293,
+          114,
+          145,
+          86,
+          27,
+          208,
+          179
+        ],
+        "whole_seconds": 8.224776271992596,
+        "audit_seconds": 31.77273486201011
+      },
+      "original_outcome_sha256": "b2f4a7642a4e808da7039f8440c7fff1d5f0be3f600247cf05e1a472d398c5f8",
+      "arithmetic_order_cost": 105.73138308571478
+    },
+    {
+      "identity": "i31_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 70.90135704791494,
+        "first_returned_cost_seconds": 3.4379050499992445,
+        "reader_stats": {
+          "archive": 200,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 684,
+          "feasible_rows": 257,
+          "optimal_queries": 257,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 257
+          }
+        },
+        "exact_cost": "19956957823815763/281474976710656",
+        "selection": [
+          170,
+          81,
+          162,
+          163,
+          84,
+          155,
+          136,
+          147,
+          58,
+          19
+        ],
+        "whole_seconds": 3.5656889929960016,
+        "audit_seconds": 19.394277679995866
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 70.90135704791494,
+        "first_returned_cost_seconds": 3.4379050499992445,
+        "reader_stats": {
+          "archive": 200,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 684,
+          "feasible_rows": 257,
+          "optimal_queries": 257,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 257
+          }
+        },
+        "exact_cost": "19956957823815763/281474976710656",
+        "selection": [
+          170,
+          81,
+          162,
+          163,
+          84,
+          155,
+          136,
+          147,
+          58,
+          19
+        ],
+        "whole_seconds": 3.5656889929960016,
+        "audit_seconds": 19.579456420993665
+      },
+      "original_outcome_sha256": "387de0fab79f3eb513686141d65998736ddfac41c01084e6c56401690b597a2f",
+      "arithmetic_order_cost": 70.90135704791494
+    },
+    {
+      "identity": "i19_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 297,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 48.43668013901333
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 197.9864543988054,
+        "first_returned_cost_seconds": 11.009704747004434,
+        "reader_stats": {
+          "archive": 297,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 262,
+          "optimal_queries": 262,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 262
+          }
+        },
+        "exact_cost": "222912930563716439/1125899906842624",
+        "selection": [
+          150,
+          301,
+          452,
+          453,
+          104,
+          405,
+          206,
+          7,
+          358,
+          59,
+          10,
+          211,
+          112,
+          413,
+          414,
+          365,
+          116,
+          17,
+          368,
+          269,
+          270,
+          171,
+          122,
+          123,
+          424,
+          125,
+          376,
+          177,
+          378,
+          379,
+          380,
+          81,
+          32,
+          333,
+          334,
+          435,
+          386,
+          287,
+          88,
+          439,
+          40,
+          91,
+          292,
+          343,
+          394,
+          495,
+          146,
+          197,
+          98,
+          349
+        ],
+        "whole_seconds": 11.278874441995868,
+        "audit_seconds": 48.29437541500374
+      },
+      "original_outcome_sha256": "44e1d14a78b5ad50528f1e3eb7ed67f59fe05d1a5703341b75a719e74e5088db",
+      "arithmetic_order_cost": 197.9864543988054
+    },
+    {
+      "identity": "i01_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.23242452800332103,
+        "reader_stats": {
+          "archive": 11,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 236,
+          "optimal_queries": 236,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 236
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "whole_seconds": 0.3752436229988234,
+        "audit_seconds": 0.8682667840039358
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 18.630804987102678,
+        "first_returned_cost_seconds": 0.23242452800332103,
+        "reader_stats": {
+          "archive": 11,
+          "native_calls": 2,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 2,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 236,
+          "optimal_queries": 236,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 236
+          }
+        },
+        "exact_cost": "41952843198763997/2251799813685248",
+        "selection": [
+          12,
+          10,
+          5
+        ],
+        "whole_seconds": 0.3752436229988234,
+        "audit_seconds": 0.84265109700209
+      },
+      "original_outcome_sha256": "69cc851c482c12ef5e333d369d64e73b95a8bacfb922e5f2fba1527ae1b2ffe8",
+      "arithmetic_order_cost": 18.630804987102678
+    },
+    {
+      "identity": "i20_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 423,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 321,
+          "optimal_queries": 321,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 321
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 58.176319260004675
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 158.94275350728734,
+        "first_returned_cost_seconds": 16.80328870099038,
+        "reader_stats": {
+          "archive": 423,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 540,
+          "feasible_rows": 321,
+          "optimal_queries": 321,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 321
+          }
+        },
+        "exact_cost": "715814525468659907/4503599627370496",
+        "selection": [
+          150,
+          301,
+          452,
+          453,
+          104,
+          405,
+          206,
+          7,
+          358,
+          59,
+          10,
+          211,
+          112,
+          413,
+          214,
+          365,
+          316,
+          17,
+          368,
+          269,
+          270,
+          71,
+          122,
+          123,
+          424,
+          125,
+          376,
+          177,
+          378,
+          379,
+          30,
+          81,
+          32,
+          133,
+          334,
+          185,
+          236,
+          287,
+          88,
+          439,
+          90,
+          91,
+          292,
+          143,
+          394,
+          45,
+          146,
+          197,
+          98,
+          349
+        ],
+        "whole_seconds": 17.116795544992783,
+        "audit_seconds": 59.20020507299341
+      },
+      "original_outcome_sha256": "dd0a505e01c48e49f1da0dd811b02420ce083ac91a4fd9b8a173373247984769",
+      "arithmetic_order_cost": 158.94275350728734
+    },
+    {
+      "identity": "i12_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 155,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 298,
+          "optimal_queries": 298,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 298
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 20.46867386199301
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 27.18849846589099,
+        "first_returned_cost_seconds": 2.8477134550048504,
+        "reader_stats": {
+          "archive": 155,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 298,
+          "optimal_queries": 298,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 298
+          }
+        },
+        "exact_cost": "122446111559749957/4503599627370496",
+        "selection": [
+          170,
+          81,
+          62,
+          143,
+          154,
+          135,
+          86,
+          107,
+          58,
+          39
+        ],
+        "whole_seconds": 2.9778400670038536,
+        "audit_seconds": 20.28643003999605
+      },
+      "original_outcome_sha256": "9489ea3b096510840cccf01738ec0afa5b7eb7eb87888a4fe2b555e3c4d21a8b",
+      "arithmetic_order_cost": 27.18849846589099
+    },
+    {
+      "identity": "i13_r01",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 154,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 264,
+          "optimal_queries": 264,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 264
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 19.088850164000178
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 74.80664486247893,
+        "first_returned_cost_seconds": 3.1114197930000955,
+        "reader_stats": {
+          "archive": 154,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 264,
+          "optimal_queries": 264,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 264
+          }
+        },
+        "exact_cost": "10528099310234287/140737488355328",
+        "selection": [
+          100,
+          181,
+          182,
+          163,
+          104,
+          45,
+          186,
+          7,
+          68,
+          49,
+          130,
+          11,
+          192,
+          133,
+          14,
+          95,
+          116,
+          137,
+          58,
+          199
+        ],
+        "whole_seconds": 3.2376236860000063,
+        "audit_seconds": 19.105641193993506
+      },
+      "original_outcome_sha256": "d33c41349793423b8e7693b4154f6a82e24702d0dc31515814a8a8793a9f177e",
+      "arithmetic_order_cost": 74.80664486247893
+    },
+    {
+      "identity": "i04_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.355628350838563,
+        "first_returned_cost_seconds": 0.5175174469914054,
+        "reader_stats": {
+          "archive": 35,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 363,
+          "optimal_queries": 363,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 363
+          }
+        },
+        "exact_cost": "5829700497752987/562949953421312",
+        "selection": [
+          0,
+          13,
+          2,
+          7
+        ],
+        "whole_seconds": 0.6565024360024836,
+        "audit_seconds": 2.1514583399984986
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 10.355628350838563,
+        "first_returned_cost_seconds": 0.5175174469914054,
+        "reader_stats": {
+          "archive": 35,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 363,
+          "optimal_queries": 363,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 363
+          }
+        },
+        "exact_cost": "5829700497752987/562949953421312",
+        "selection": [
+          0,
+          13,
+          2,
+          7
+        ],
+        "whole_seconds": 0.6565024360024836,
+        "audit_seconds": 2.117448831006186
+      },
+      "original_outcome_sha256": "521a18013f360509da6dbfb0ea6f7c044a766d6d9fcdbed3b59269d6f7955269",
+      "arithmetic_order_cost": 10.355628350838563
+    },
+    {
+      "identity": "i23_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 5.239883662982526,
+        "first_returned_cost_seconds": 0.6401060839998536,
+        "reader_stats": {
+          "archive": 84,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 451,
+          "feasible_rows": 323,
+          "optimal_queries": 323,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 323
+          }
+        },
+        "exact_cost": "23598338112072851/4503599627370496",
+        "selection": [
+          16,
+          1,
+          2,
+          7
+        ],
+        "whole_seconds": 0.8086578950023977,
+        "audit_seconds": 2.116051240998786
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 5.239883662982526,
+        "first_returned_cost_seconds": 0.6401060839998536,
+        "reader_stats": {
+          "archive": 84,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 451,
+          "feasible_rows": 323,
+          "optimal_queries": 323,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 323
+          }
+        },
+        "exact_cost": "23598338112072851/4503599627370496",
+        "selection": [
+          16,
+          1,
+          2,
+          7
+        ],
+        "whole_seconds": 0.8086578950023977,
+        "audit_seconds": 2.0672442380018765
+      },
+      "original_outcome_sha256": "336c8c3e27104bf6d361caf9ed8c36cd12aaa91eb0f904e5c803de3b637c4f06",
+      "arithmetic_order_cost": 5.239883662982526
+    },
+    {
+      "identity": "i24_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 5.239883662982526,
+        "first_returned_cost_seconds": 0.6422290049958974,
+        "reader_stats": {
+          "archive": 88,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 451,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "23598338112072851/4503599627370496",
+        "selection": [
+          16,
+          1,
+          2,
+          7
+        ],
+        "whole_seconds": 0.7986422949907137,
+        "audit_seconds": 2.1291927190031856
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 5.239883662982526,
+        "first_returned_cost_seconds": 0.6422290049958974,
+        "reader_stats": {
+          "archive": 88,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 451,
+          "feasible_rows": 325,
+          "optimal_queries": 325,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 325
+          }
+        },
+        "exact_cost": "23598338112072851/4503599627370496",
+        "selection": [
+          16,
+          1,
+          2,
+          7
+        ],
+        "whole_seconds": 0.7986422949907137,
+        "audit_seconds": 2.116830482991645
+      },
+      "original_outcome_sha256": "93f48b3c1a9201ef2c66c74164d28a203c0221ecce23d1fd3a11967782b8b7e3",
+      "arithmetic_order_cost": 5.239883662982526
+    },
+    {
+      "identity": "i03_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 19.414900463526205,
+        "first_returned_cost_seconds": 0.2788668430002872,
+        "reader_stats": {
+          "archive": 15,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 267,
+          "optimal_queries": 267,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 267
+          }
+        },
+        "exact_cost": "5464808655810743/281474976710656",
+        "selection": [
+          0,
+          9,
+          2,
+          15
+        ],
+        "whole_seconds": 0.3773073820048012,
+        "audit_seconds": 1.3487399649893632
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 19.414900463526205,
+        "first_returned_cost_seconds": 0.2788668430002872,
+        "reader_stats": {
+          "archive": 15,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 267,
+          "optimal_queries": 267,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 267
+          }
+        },
+        "exact_cost": "5464808655810743/281474976710656",
+        "selection": [
+          0,
+          9,
+          2,
+          15
+        ],
+        "whole_seconds": 0.3773073820048012,
+        "audit_seconds": 1.3275385799934156
+      },
+      "original_outcome_sha256": "58a571388f85316f16691452f5ca80ebc26cbfff06039a83c6078c01930befd4",
+      "arithmetic_order_cost": 19.414900463526205
+    },
+    {
+      "identity": "i10_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 32.02530285608519,
+        "first_returned_cost_seconds": 1.8541259949997766,
+        "reader_stats": {
+          "archive": 131,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 297,
+          "optimal_queries": 297,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 297
+          }
+        },
+        "exact_cost": "144229142009092541/4503599627370496",
+        "selection": [
+          20,
+          71,
+          52,
+          63,
+          34,
+          75,
+          76,
+          17,
+          88,
+          29
+        ],
+        "whole_seconds": 1.9951279600063572,
+        "audit_seconds": 10.267223978007678
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 32.02530285608519,
+        "first_returned_cost_seconds": 1.8541259949997766,
+        "reader_stats": {
+          "archive": 131,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 504,
+          "feasible_rows": 297,
+          "optimal_queries": 297,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 297
+          }
+        },
+        "exact_cost": "144229142009092541/4503599627370496",
+        "selection": [
+          20,
+          71,
+          52,
+          63,
+          34,
+          75,
+          76,
+          17,
+          88,
+          29
+        ],
+        "whole_seconds": 1.9951279600063572,
+        "audit_seconds": 10.348506668000482
+      },
+      "original_outcome_sha256": "819c2f7859bccea6ca3776ec0a87b0276c77c053e2a07024b0452a6ef1cc3545",
+      "arithmetic_order_cost": 32.02530285608519
+    },
+    {
+      "identity": "i28_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 16.42362684765965,
+        "first_returned_cost_seconds": 1.6287997259933036,
+        "reader_stats": {
+          "archive": 118,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 721,
+          "feasible_rows": 513,
+          "optimal_queries": 513,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 513
+          }
+        },
+        "exact_cost": "147930879502384169/9007199254740992",
+        "selection": [
+          15,
+          46,
+          42,
+          18,
+          39
+        ],
+        "whole_seconds": 1.8322804829949746,
+        "audit_seconds": 6.579469778997009
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 16.42362684765965,
+        "first_returned_cost_seconds": 1.6287997259933036,
+        "reader_stats": {
+          "archive": 118,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 721,
+          "feasible_rows": 513,
+          "optimal_queries": 513,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 513
+          }
+        },
+        "exact_cost": "147930879502384169/9007199254740992",
+        "selection": [
+          15,
+          46,
+          42,
+          18,
+          39
+        ],
+        "whole_seconds": 1.8322804829949746,
+        "audit_seconds": 6.619879443998798
+      },
+      "original_outcome_sha256": "6c6bc0b8c6b136f97079e6ef1fa7e302cdfd9fba49c0d22fa72528f2423d2f71",
+      "arithmetic_order_cost": 16.42362684765965
+    },
+    {
+      "identity": "i11_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 47.87017455349783,
+        "first_returned_cost_seconds": 2.384833627002081,
+        "reader_stats": {
+          "archive": 80,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 214,
+          "optimal_queries": 214,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 214
+          }
+        },
+        "exact_cost": "215588100281293433/4503599627370496",
+        "selection": [
+          170,
+          181,
+          62,
+          163,
+          124,
+          135,
+          136,
+          177,
+          18,
+          39
+        ],
+        "whole_seconds": 2.490217519007274,
+        "audit_seconds": 15.302451972995186
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 47.87017455349783,
+        "first_returned_cost_seconds": 2.384833627002081,
+        "reader_stats": {
+          "archive": 80,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 214,
+          "optimal_queries": 214,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 214
+          }
+        },
+        "exact_cost": "215588100281293433/4503599627370496",
+        "selection": [
+          170,
+          181,
+          62,
+          163,
+          124,
+          135,
+          136,
+          177,
+          18,
+          39
+        ],
+        "whole_seconds": 2.490217519007274,
+        "audit_seconds": 15.130101948001538
+      },
+      "original_outcome_sha256": "007be1a71961b1e89b82e2188ad31f25a3743691cfa2f08f2f41d8bd6bf196dc",
+      "arithmetic_order_cost": 47.87017455349783
+    },
+    {
+      "identity": "i06_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 34,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 439,
+          "optimal_queries": 439,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 439
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 3.2417442120058695
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 12.63237670091476,
+        "first_returned_cost_seconds": 0.6259731869940879,
+        "reader_stats": {
+          "archive": 34,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 505,
+          "feasible_rows": 439,
+          "optimal_queries": 439,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 439
+          }
+        },
+        "exact_cost": "14222791750760863/1125899906842624",
+        "selection": [
+          10,
+          16,
+          2,
+          18,
+          4
+        ],
+        "whole_seconds": 0.8175745939952321,
+        "audit_seconds": 3.196454849996371
+      },
+      "original_outcome_sha256": "d1104aabe3f511d689f5572c867ad9dffde1adb33ca2ff2f548c6c0609bdca6e",
+      "arithmetic_order_cost": 12.63237670091476
+    },
+    {
+      "identity": "i14_r02",
+      "original_audit": {
+        "valid": false,
+        "errors": [
+          "AssertionError()"
+        ],
+        "cost": null,
+        "first_returned_cost_seconds": null,
+        "reader_stats": {
+          "archive": 216,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 331,
+          "optimal_queries": 331,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 331
+          }
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/audit_inner.py\", line 43, in verify\n    s=res['selection'];assert exact(s)==min(exact(p['selection']) for p in m['certified_pool']) and float(exact(s))==res['cost']\nAssertionError\n",
+        "audit_seconds": 21.44840477599064
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 62.13823691160582,
+        "first_returned_cost_seconds": 5.610201160990982,
+        "reader_stats": {
+          "archive": 216,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 576,
+          "feasible_rows": 331,
+          "optimal_queries": 331,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 331
+          }
+        },
+        "exact_cost": "17490358787535473/281474976710656",
+        "selection": [
+          100,
+          181,
+          182,
+          143,
+          104,
+          45,
+          186,
+          7,
+          68,
+          49,
+          130,
+          71,
+          192,
+          133,
+          154,
+          95,
+          116,
+          197,
+          58,
+          19
+        ],
+        "whole_seconds": 5.805731956003001,
+        "audit_seconds": 21.563639867992606
+      },
+      "original_outcome_sha256": "986452b4d3f7355312e978bf96b0bacb3ceacb0b74a6c8a19f9181ddb081f79c",
+      "arithmetic_order_cost": 62.13823691160582
+    },
+    {
+      "identity": "i03_r02",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 19.414900463526205,
+        "first_returned_cost_seconds": 0.26120208100473974,
+        "reader_stats": {
+          "archive": 15,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 267,
+          "optimal_queries": 267,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 267
+          }
+        },
+        "exact_cost": "5464808655810743/281474976710656",
+        "selection": [
+          0,
+          9,
+          2,
+          15
+        ],
+        "whole_seconds": 0.37893602400436066,
+        "audit_seconds": 1.3579655209905468
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 19.414900463526205,
+        "first_returned_cost_seconds": 0.26120208100473974,
+        "reader_stats": {
+          "archive": 15,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 433,
+          "feasible_rows": 267,
+          "optimal_queries": 267,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 267
+          }
+        },
+        "exact_cost": "5464808655810743/281474976710656",
+        "selection": [
+          0,
+          9,
+          2,
+          15
+        ],
+        "whole_seconds": 0.37893602400436066,
+        "audit_seconds": 1.3518983569956617
+      },
+      "original_outcome_sha256": "2148bdf449cff316cdeab5e1e12e8c20fe4d2c17b2806f021727272ab77c083c",
+      "arithmetic_order_cost": 19.414900463526205
+    },
+    {
+      "identity": "i11_r01",
+      "original_audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 47.87017455349783,
+        "first_returned_cost_seconds": 2.3671444680076092,
+        "reader_stats": {
+          "archive": 80,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 214,
+          "optimal_queries": 214,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 214
+          }
+        },
+        "exact_cost": "215588100281293433/4503599627370496",
+        "selection": [
+          170,
+          181,
+          62,
+          163,
+          124,
+          135,
+          136,
+          177,
+          18,
+          39
+        ],
+        "whole_seconds": 2.469819606994861,
+        "audit_seconds": 15.417077036006958
+      },
+      "audit_v2": {
+        "valid": true,
+        "errors": [],
+        "cost": 47.87017455349783,
+        "first_returned_cost_seconds": 2.3671444680076092,
+        "reader_stats": {
+          "archive": 80,
+          "native_calls": 1,
+          "certified": 1,
+          "scope": "BE rows/archive/clock/provenance; native integer certificates separately checked by audit_one"
+        },
+        "cdf_certificates_recomputed": 1,
+        "gurobi_stats": {
+          "queries": 594,
+          "feasible_rows": 214,
+          "optimal_queries": 214,
+          "query_time_limits": 0,
+          "query_status_counts": {
+            "2": 214
+          }
+        },
+        "exact_cost": "215588100281293433/4503599627370496",
+        "selection": [
+          170,
+          181,
+          62,
+          163,
+          124,
+          135,
+          136,
+          177,
+          18,
+          39
+        ],
+        "whole_seconds": 2.469819606994861,
+        "audit_seconds": 15.210778530003154
+      },
+      "original_outcome_sha256": "4dc9bf49d5f99ad48bb55e36256b3da18ce27f1dd70cec11c73870239e3f0d8e",
+      "arithmetic_order_cost": 47.87017455349783
+    }
+  ],
+  "reason": "Original reader incorrectly compared a binary64 eight-lane reduction with once-rounded rational sum; source algorithm and data unchanged"
+}
