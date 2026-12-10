@@ -1,0 +1,33 @@
+{
+  "status": "BLOCKED_DOWNLOAD",
+  "started_utc": "2026-12-10T07:24:18.202346+00:00",
+  "requested": 44,
+  "verified": [],
+  "attempts": [
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 1,
+      "utc": "2026-12-10T07:24:18.202346+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 2,
+      "utc": "2026-12-10T07:24:32.574946+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 3,
+      "utc": "2026-12-10T07:24:57.018528+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    }
+  ],
+  "failure": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip"
+}

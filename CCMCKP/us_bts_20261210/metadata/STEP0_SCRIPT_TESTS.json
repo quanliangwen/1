@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic fixtures only; NOT real dataset acceptance",
+  "checks": [
+    "Missing all archives fails without creating frozen manifest",
+    "44 CRC-valid header fixtures pass case-insensitive column audit",
+    "Successful rerun does not rewrite frozen manifest",
+    "SHA256 mutation rejected and frozen manifest retained",
+    "HTML masquerading as ZIP is rejected",
+    "Streamed response is closed, ZIP verified, partial download never reported complete"
+  ]
+}
