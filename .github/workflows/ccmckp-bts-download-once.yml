@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      BTS_ROOT: ${{ runner.temp }}/bts
+      BTS_ROOT: /tmp/ccmckp-bts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,22 +16,22 @@ jobs:
           python-version: '3.10'
       - name: Install downloader
         run: python -m pip install -r CCMCKP/us_bts_20261210/requirements.txt
-      - name: Download 44 official archives sequentially
-        run: python CCMCKP/us_bts_20261210/scripts/00_download_bts.py --root "$BTS_ROOT" --timeout 180
-      - name: Verify and freeze all 44 archives
-        run: python CCMCKP/us_bts_20261210/scripts/00_verify_raw.py --root "$BTS_ROOT"
+      - name: Download 52 official archives sequentially
+        run: python CCMCKP/us_bts_20261210/retry/scripts/00_download_bts.py --root "$BTS_ROOT" --timeout 180
+      - name: Verify and freeze all 52 archives
+        run: python CCMCKP/us_bts_20261210/retry/scripts/00_verify_raw.py --root "$BTS_ROOT"
       - name: Store verified original archives in a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="ccmckp-bts-raw-${GITHUB_RUN_ID}"
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --latest=false --title "CCMCKP US BTS verified originals (run ${GITHUB_RUN_ID})" --notes "44 official BTS PREZIP archives: 36 Marketing Carrier months (2022-2024), 8 DB1BMarket quarters (2022-2023). All CRC, required headers and SHA256 verified. This is raw data only; benchmark construction and solver evaluation are pending."
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" "$BTS_ROOT"/raw/ontime/*.zip "$BTS_ROOT"/raw/db1b/*.zip "$BTS_ROOT"/metadata/RAW_SHA256SUMS.json
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --latest=false --title "CCMCKP US BTS verified originals (run ${GITHUB_RUN_ID})" --notes "52 official BTS PREZIP archives: 36 Marketing Carrier months (2022-2024), 8 DB1BMarket quarters and 8 DB1BTicket quarters (2022-2023). DollarCred belongs to Ticket and must be joined to Market by year, quarter and ItinID. All CRC, required headers and SHA256 verified. This is raw data only; benchmark construction and solver evaluation are pending."
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" "$BTS_ROOT"/raw/ontime/*.zip "$BTS_ROOT"/raw/db1b/*.zip "$BTS_ROOT"/raw/ticket/*.zip "$BTS_ROOT"/metadata/RAW_SHA256SUMS.json
       - name: Preserve execution evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bts-download-evidence
-          path: ${{ runner.temp }}/bts/metadata/*.json
+          path: /tmp/ccmckp-bts/metadata/*.json
           if-no-files-found: warn
           retention-days: 30
