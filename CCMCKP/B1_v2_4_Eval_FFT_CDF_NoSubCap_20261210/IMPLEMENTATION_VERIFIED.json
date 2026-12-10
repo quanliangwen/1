@@ -1,0 +1,677 @@
+{
+  "status": "PASS",
+  "stage": "FFT_CDF_NOSUBCAP_implementation_smoke_offline",
+  "full1200_completed_claim": false,
+  "version": "B1_v2_4_Eval_FFT_CDF_NoSubCap",
+  "core_change": "one mip_cap line,2 metadata files,96 unchanged original sources",
+  "smoke_valid": 6,
+  "new_budget_checks": 88,
+  "policy_tamper_checks": 30,
+  "firstwave_read_only_review": {
+    "valid": 60,
+    "original_issues_preserved": 22,
+    "algorithm_reruns": 0,
+    "review_sha256": "5fb6a3519166b2238c4b33c50b43b5e164c5e96b9e5cb9e0f7184d4308dabbef"
+  },
+  "protocol_sha256": "fd9eec659ce8aa0710c16710247c6a657a3356a838919351134cd51bfcf1929d",
+  "offline_controllers": [
+    {
+      "pid": 172147,
+      "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/controller_review_v2.py ",
+      "ppid": "1",
+      "session": 172147,
+      "tty": "0",
+      "stdin": "/dev/null"
+    }
+  ],
+  "actual_observation": {
+    "utc": "2026-12-10T03:19:38.406467+00:00",
+    "state": null,
+    "actors": [
+      {
+        "pid": 172147,
+        "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/controller_review_v2.py ",
+        "ppid": "1",
+        "session": 172147,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172150,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.669851188 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i21_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_3_5_30_ --capacity 21.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i21_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172150,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172152,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_3_5_30_ --capacity 21.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i21_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172150",
+        "session": 172150,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172153,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.673534861 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i22_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_3_5_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i22_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172153,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172155,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_3_5_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i22_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172153",
+        "session": 172153,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172156,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.677731682 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i23_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_4_5_30_ --capacity 47.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i23_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172156,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172158,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_4_5_30_ --capacity 47.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i23_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172156",
+        "session": 172156,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172159,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.682347665 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i24_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_4_5_30_ --capacity 49.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i24_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172159,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172161,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_4_5_30_ --capacity 49.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i24_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172159",
+        "session": 172159,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172162,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.687852494 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i25_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_5_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i25_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172162,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172164,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_5_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i25_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172162",
+        "session": 172162,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172165,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.693017635 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i26_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_5_30_ --capacity 38.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i26_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172165,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172167,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_5_30_ --capacity 38.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i26_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172165",
+        "session": 172165,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172168,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.698301253 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i27_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_10_30_ --capacity 16.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i27_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172168,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172170,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_10_30_ --capacity 16.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i27_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172168",
+        "session": 172168,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172171,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.703282425 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i28_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_10_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i28_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172171,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172173,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_5_10_30_ --capacity 27.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i28_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172171",
+        "session": 172171,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172174,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.708924381 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i29_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 32.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i29_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172174,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172176,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 32.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i29_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172174",
+        "session": 172174,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172177,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.715045053 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i30_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 37.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i30_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172177,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172179,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_10_500_ --capacity 37.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i30_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172177",
+        "session": 172177,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172180,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.721511103 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i31_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_20_500_ --capacity 13.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i31_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172180,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172182,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_20_500_ --capacity 13.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i31_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172180",
+        "session": 172180,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172183,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.728332341 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i32_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_20_500_ --capacity 16.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i32_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172183,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172185,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_10_20_500_ --capacity 16.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i32_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172183",
+        "session": 172183,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172186,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.735268436 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i33_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i33_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172186,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172188,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i33_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172186",
+        "session": 172186,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172189,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.743038524 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i34_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 48.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i34_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172189,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172192,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 48.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i34_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172189",
+        "session": 172189,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172195,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.751168402 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i35_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i35_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172195,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172200,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i35_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172195",
+        "session": 172195,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172205,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.759089968 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i36_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i36_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172205,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172211,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i36_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172205",
+        "session": 172205,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172217,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.768108682 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i37_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i37_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172217,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172219,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i37_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172217",
+        "session": 172217,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172220,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.774223623 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i38_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i38_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172220,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172222,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i38_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172220",
+        "session": 172220,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172223,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.782517609 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i39_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i39_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172223,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172225,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i39_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172223",
+        "session": 172223,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172226,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.789668275 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i40_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i40_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172226,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172228,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1354102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i40_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172226",
+        "session": 172226,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172229,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.796957498 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i01_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_3_5_30_ --capacity 11.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i01_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172229,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172232,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_3_5_30_ --capacity 11.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i01_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172229",
+        "session": 172229,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172238,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.805903598 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i02_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_3_5_30_ --capacity 14.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i02_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172238,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172242,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_3_5_30_ --capacity 14.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i02_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172238",
+        "session": 172238,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172244,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.818550263 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i03_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_4_5_30_ --capacity 18.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i03_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172244,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172246,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_4_5_30_ --capacity 18.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i03_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172244",
+        "session": 172244,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172249,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.828637093 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i04_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_4_5_30_ --capacity 26.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i04_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172249,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172252,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_4_5_30_ --capacity 26.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i04_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172249",
+        "session": 172249,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172254,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.838153203 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i05_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_5_30_ --capacity 11.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i05_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172254,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172257,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_5_30_ --capacity 11.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i05_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172254",
+        "session": 172254,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172259,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.848132227 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i06_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_5_30_ --capacity 20.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i06_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172259,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172262,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_5_30_ --capacity 20.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i06_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172259",
+        "session": 172259,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172265,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.859132885 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i07_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_10_30_ --capacity 10.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i07_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172265,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172268,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_10_30_ --capacity 10.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i07_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172265",
+        "session": 172265,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172275,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.870515633 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i08_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_10_30_ --capacity 16.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i08_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172275,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172281,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_5_10_30_ --capacity 16.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i08_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172275",
+        "session": 172275,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172285,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.880960943 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i09_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_10_500_ --capacity 19.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i09_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172285,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172288,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_10_500_ --capacity 19.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i09_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172285",
+        "session": 172285,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172289,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.891544629 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i10_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_10_500_ --capacity 23.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i10_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172289,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172291,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_10_500_ --capacity 23.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i10_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172289",
+        "session": 172289,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172292,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.903874527 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i11_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_20_500_ --capacity 12.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i11_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172292,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172294,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_20_500_ --capacity 12.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i11_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172292",
+        "session": 172292,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172295,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.913996129 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i12_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_20_500_ --capacity 15.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i12_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172295,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172297,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_10_20_500_ --capacity 15.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i12_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172295",
+        "session": 172295,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172298,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.925286172 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i13_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_20_10_500_ --capacity 25.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i13_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172298,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172300,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_20_10_500_ --capacity 25.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i13_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172298",
+        "session": 172298,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172301,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.93799599 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i14_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_20_10_500_ --capacity 32.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i14_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172301,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172303,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_20_10_500_ --capacity 32.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i14_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172301",
+        "session": 172301,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172304,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.950984823 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i15_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i15_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172304,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172306,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 43.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i15_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172304",
+        "session": 172304,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172308,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.963995457 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i16_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i16_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172308,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172310,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i16_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172308",
+        "session": 172308,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172311,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.977111526 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i17_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i17_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172311,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172313,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i17_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172311",
+        "session": 172311,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172314,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102553.990827256 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i18_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i18_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172314,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172316,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i18_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172314",
+        "session": 172314,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172317,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/deadline_supervisor --started 102554.005229903 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/clocks/i19_r03.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i19_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172147",
+        "session": 172317,
+        "tty": "0",
+        "stdin": "/dev/null"
+      },
+      {
+        "pid": 172319,
+        "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1354103 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/full40_continuation_v2_20261210/runs/i19_r03 --seconds 600 --rep 3 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/be_ro_b1_v24_eval_fft_cdf_nosubcap_20261210/source/BENCHMARK_MANIFEST.json ",
+        "ppid": "172317",
+        "session": 172317,
+        "tty": "0",
+        "stdin": "/dev/null"
+      }
+    ],
+    "source_pins_verified": 126,
+    "outcomes": 60,
+    "audited": 60,
+    "valid": 60,
+    "audit_errors": [],
+    "scientific_no_solution_count": 0,
+    "whole_over600": [],
+    "disk_free_GiB": 8.236827850341797,
+    "available_GiB": 118.25860595703125,
+    "controller_log_tail": ""
+  },
+  "frozen_source_pins": 126,
+  "frozen_input_pins": 7280
+}

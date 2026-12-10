@@ -1,0 +1,51 @@
+--- B1_v2_4_Eval_FFT_CDF/be_ro_search.cpp
++++ B1_v2_4_Eval_FFT_CDF_NoSubCap/be_ro_search.cpp
+@@ -22,7 +22,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_Eval_FFT_CDF"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-only"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"subproblem_wall_cap_policy","global_remaining_only"},{"revision","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-only"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -46,7 +46,7 @@
+  auto query=[&](const BELinearRow&row,int count,const std::string&phase,bool exclude,double seconds=1.){
+   check_budget();const double begin=now();const double cap=B1FinalBudget::mip_cap(options.seconds,begin-started,seconds);if(cap<=0)throw BudgetExpired();
+   Json log;auto found=solver.solve(row,cap,count,exclude?tried:std::set<Selection>{},kth()-1e-6,log);
+-  log["default_mip_limit_sec"]=seconds;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
++  log["default_mip_limit_sec"]=nullptr;log["effective_mip_cap_sec"]=cap;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
+   mipseconds+=now()-begin;if(row.feasible)++models;
+   log["start"]=begin-started;log["finish"]=now()-started;log["phase"]=phase;log["metric_tag"]=active_metric;
+   log["returned"]=Json::array();log["archive_processing_complete"]=false;Groups good;std::map<Selection,Json>new_proofs;
+@@ -261,7 +261,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF";
++ data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF_NoSubCap";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+--- B1_v2_4_Eval_FFT_CDF/be_ro_time_budget.hpp
++++ B1_v2_4_Eval_FFT_CDF_NoSubCap/be_ro_time_budget.hpp
+@@ -5,7 +5,7 @@
+  static double tail(double total){return std::min(2.,total*.3);}
+  static double search_end(double total){return total-tail(total);}
+  static double remaining(double total,double elapsed){return std::max(0.,search_end(total)-elapsed);}
+- static double mip_cap(double total,double elapsed,double nominal){double r=remaining(total,elapsed);return r<=.05?0.:std::min(nominal,r);}
++ static double mip_cap(double total,double elapsed,double /*nominal*/){double r=remaining(total,elapsed);return r<=.05?0.:r;}
+  static double cdf_cap(double total,double elapsed){double r=remaining(total,elapsed);return r<=.5?0.:std::min(90.,r);}
+ };
+ }
+--- B1_v2_4_Eval_FFT_CDF/main.cpp
++++ B1_v2_4_Eval_FFT_CDF_NoSubCap/main.cpp
+@@ -196,7 +196,7 @@
+             if(mpz_class(cert.at("lower_numerator").get<std::string>())*100 < mpz_class(cert.at("denominator").get<std::string>())*99)
+                 throw std::logic_error("Exact CDF final invariant violated");
+             Json result={{"schema","B1_FFT_CDF_only_v1"},{"status","completed"},{"valid",true},
+-                {"algorithm_version","B1_v2_4_Eval_FFT_CDF"},{"eval_mode","fft_plus_exact_cdf_only"},
++                {"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"subproblem_wall_cap_policy","global_remaining_only"},{"eval_mode","fft_plus_exact_cdf_only"},
+                 {"lss_called",false},{"lss_evaluation_calls",0},{"LSS_finalization_seconds",0.},
+                 {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"final_lss_enforced",false},
+                 {"certificate_scope","nominal_empirical_product_probability"},{"real_probability_reporting",false},
