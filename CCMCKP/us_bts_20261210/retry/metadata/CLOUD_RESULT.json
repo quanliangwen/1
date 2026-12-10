@@ -1,0 +1,30 @@
+{
+  "status": "BLOCKED_AT_STEP_0",
+  "date": "2026-12-10",
+  "expected_raw_archives": 52,
+  "valid_raw_archives": 0,
+  "raw_manifest_created": false,
+  "raw_release_created": false,
+  "benchmarks_created": false,
+  "solver_experiments_run": false,
+  "cloud_run_url": "https://github.com/quanliangwen/1/actions/runs/48498588264",
+  "cloud_head_commit": "2f09f6d163bae1e9ab56457f3674cc2c37a68fba",
+  "cloud_status": "completed",
+  "cloud_conclusion": "failure",
+  "reason": "First official ZIP connection reset after three retries on hosted runner",
+  "schema_correction": {
+    "field": "DollarCred",
+    "actual_table": "DB1BTicket",
+    "join_key": [
+      "Year",
+      "Quarter",
+      "ItinID"
+    ],
+    "additional_train_quarters": 8,
+    "sources": [
+      "https://transtats.bts.gov/Fields.asp?gnoyr_VQ=FHK",
+      "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FKF"
+    ]
+  },
+  "next_requirement": "Original archives or environment capable of accessing official BTS downloads"
+}

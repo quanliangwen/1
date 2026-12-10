@@ -1,0 +1,33 @@
+{
+  "status": "BLOCKED_DOWNLOAD",
+  "started_utc": "2026-12-10T07:47:02.792753+00:00",
+  "requested": 52,
+  "verified": [],
+  "attempts": [
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 1,
+      "utc": "2026-12-10T07:47:02.793230+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 2,
+      "utc": "2026-12-10T07:47:13.017217+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    {
+      "path": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "attempt": 3,
+      "utc": "2026-12-10T07:47:33.232598+00:00",
+      "status": "FAIL",
+      "error_type": "ConnectionError",
+      "error": "Failed to perform, curl: (56) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    }
+  ],
+  "failure": "raw/ontime/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip"
+}
