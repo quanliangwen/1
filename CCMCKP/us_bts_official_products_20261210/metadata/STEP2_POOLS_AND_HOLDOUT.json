@@ -1,0 +1,2785 @@
+{
+  "status": "PASS",
+  "training_years": [
+    2022,
+    2023
+  ],
+  "holdout_years": [
+    2024
+  ],
+  "options": {
+    "32457_32575_OAK_BUR_WN": {
+      "train_valid": 7541,
+      "holdout_valid": 2898
+    },
+    "32457_32575_OAK_LAX_DL": {
+      "train_valid": 2032,
+      "holdout_valid": 355
+    },
+    "32457_32575_OAK_LAX_NK": {
+      "train_valid": 789,
+      "holdout_valid": 482
+    },
+    "32457_32575_OAK_LAX_WN": {
+      "train_valid": 5923,
+      "holdout_valid": 2513
+    },
+    "32457_32575_OAK_LGB_WN": {
+      "train_valid": 3482,
+      "holdout_valid": 1773
+    },
+    "32457_32575_OAK_ONT_WN": {
+      "train_valid": 3429,
+      "holdout_valid": 1546
+    },
+    "32457_32575_OAK_SNA_NK": {
+      "train_valid": 702,
+      "holdout_valid": 328
+    },
+    "32457_32575_OAK_SNA_WN": {
+      "train_valid": 4907,
+      "holdout_valid": 2316
+    },
+    "32457_32575_SFO_BUR_UA": {
+      "train_valid": 2521,
+      "holdout_valid": 1980
+    },
+    "32457_32575_SFO_BUR_WN": {
+      "train_valid": 3296,
+      "holdout_valid": 32
+    },
+    "32457_32575_SFO_LAX_AA": {
+      "train_valid": 2313,
+      "holdout_valid": 1590
+    },
+    "32457_32575_SFO_LAX_AS": {
+      "train_valid": 5942,
+      "holdout_valid": 2542
+    },
+    "32457_32575_SFO_LAX_B6": {
+      "train_valid": 1448,
+      "holdout_valid": 165
+    },
+    "32457_32575_SFO_LAX_DL": {
+      "train_valid": 4645,
+      "holdout_valid": 2351
+    },
+    "32457_32575_SFO_LAX_UA": {
+      "train_valid": 5438,
+      "holdout_valid": 3030
+    },
+    "32457_32575_SFO_LAX_WN": {
+      "train_valid": 3107,
+      "holdout_valid": 1349
+    },
+    "32457_32575_SFO_ONT_UA": {
+      "train_valid": 2530,
+      "holdout_valid": 1122
+    },
+    "32457_32575_SFO_SNA_AS": {
+      "train_valid": 4394,
+      "holdout_valid": 2269
+    },
+    "32457_32575_SFO_SNA_UA": {
+      "train_valid": 3699,
+      "holdout_valid": 1824
+    },
+    "32457_32575_SJC_BUR_WN": {
+      "train_valid": 6441,
+      "holdout_valid": 2235
+    },
+    "32457_32575_SJC_LAX_AA": {
+      "train_valid": 942,
+      "holdout_valid": 86
+    },
+    "32457_32575_SJC_LAX_AS": {
+      "train_valid": 2953,
+      "holdout_valid": 1311
+    },
+    "32457_32575_SJC_LAX_DL": {
+      "train_valid": 3049,
+      "holdout_valid": 2191
+    },
+    "32457_32575_SJC_LAX_WN": {
+      "train_valid": 4045,
+      "holdout_valid": 1677
+    },
+    "32457_32575_SJC_LGB_WN": {
+      "train_valid": 2518,
+      "holdout_valid": 1326
+    },
+    "32457_32575_SJC_ONT_WN": {
+      "train_valid": 3011,
+      "holdout_valid": 1359
+    },
+    "32457_32575_SJC_SNA_WN": {
+      "train_valid": 5767,
+      "holdout_valid": 2679
+    },
+    "32575_32457_BUR_OAK_WN": {
+      "train_valid": 7537,
+      "holdout_valid": 2883
+    },
+    "32575_32457_BUR_SFO_UA": {
+      "train_valid": 2525,
+      "holdout_valid": 1977
+    },
+    "32575_32457_BUR_SFO_WN": {
+      "train_valid": 3255,
+      "holdout_valid": 32
+    },
+    "32575_32457_BUR_SJC_WN": {
+      "train_valid": 6334,
+      "holdout_valid": 2196
+    },
+    "32575_32457_LAX_OAK_DL": {
+      "train_valid": 2030,
+      "holdout_valid": 354
+    },
+    "32575_32457_LAX_OAK_NK": {
+      "train_valid": 788,
+      "holdout_valid": 483
+    },
+    "32575_32457_LAX_OAK_WN": {
+      "train_valid": 5913,
+      "holdout_valid": 2493
+    },
+    "32575_32457_LAX_SFO_AA": {
+      "train_valid": 2311,
+      "holdout_valid": 1593
+    },
+    "32575_32457_LAX_SFO_AS": {
+      "train_valid": 5911,
+      "holdout_valid": 2545
+    },
+    "32575_32457_LAX_SFO_B6": {
+      "train_valid": 1446,
+      "holdout_valid": 166
+    },
+    "32575_32457_LAX_SFO_DL": {
+      "train_valid": 4646,
+      "holdout_valid": 2350
+    },
+    "32575_32457_LAX_SFO_UA": {
+      "train_valid": 5436,
+      "holdout_valid": 3031
+    },
+    "32575_32457_LAX_SFO_WN": {
+      "train_valid": 3169,
+      "holdout_valid": 1346
+    },
+    "32575_32457_LAX_SJC_AA": {
+      "train_valid": 942,
+      "holdout_valid": 86
+    },
+    "32575_32457_LAX_SJC_AS": {
+      "train_valid": 2971,
+      "holdout_valid": 1290
+    },
+    "32575_32457_LAX_SJC_DL": {
+      "train_valid": 3048,
+      "holdout_valid": 2189
+    },
+    "32575_32457_LAX_SJC_WN": {
+      "train_valid": 4092,
+      "holdout_valid": 1727
+    },
+    "32575_32457_LGB_OAK_WN": {
+      "train_valid": 3477,
+      "holdout_valid": 1776
+    },
+    "32575_32457_LGB_SJC_WN": {
+      "train_valid": 2519,
+      "holdout_valid": 1327
+    },
+    "32575_32457_ONT_OAK_WN": {
+      "train_valid": 3441,
+      "holdout_valid": 1551
+    },
+    "32575_32457_ONT_SFO_UA": {
+      "train_valid": 2528,
+      "holdout_valid": 1123
+    },
+    "32575_32457_ONT_SJC_WN": {
+      "train_valid": 3037,
+      "holdout_valid": 1357
+    },
+    "32575_32457_SNA_OAK_NK": {
+      "train_valid": 706,
+      "holdout_valid": 328
+    },
+    "32575_32457_SNA_OAK_WN": {
+      "train_valid": 4910,
+      "holdout_valid": 2315
+    },
+    "32575_32457_SNA_SFO_AS": {
+      "train_valid": 4376,
+      "holdout_valid": 2279
+    },
+    "32575_32457_SNA_SFO_UA": {
+      "train_valid": 3693,
+      "holdout_valid": 1825
+    },
+    "32575_32457_SNA_SJC_WN": {
+      "train_valid": 5789,
+      "holdout_valid": 2685
+    },
+    "31703_32467_EWR_FLL_B6": {
+      "train_valid": 2260,
+      "holdout_valid": 1024
+    },
+    "31703_32467_EWR_FLL_NK": {
+      "train_valid": 2822,
+      "holdout_valid": 1532
+    },
+    "31703_32467_EWR_FLL_UA": {
+      "train_valid": 5194,
+      "holdout_valid": 2553
+    },
+    "31703_32467_EWR_MIA_AA": {
+      "train_valid": 2671,
+      "holdout_valid": 1361
+    },
+    "31703_32467_EWR_MIA_B6": {
+      "train_valid": 844,
+      "holdout_valid": 6
+    },
+    "31703_32467_EWR_MIA_NK": {
+      "train_valid": 1077,
+      "holdout_valid": 517
+    },
+    "31703_32467_EWR_MIA_UA": {
+      "train_valid": 4367,
+      "holdout_valid": 2181
+    },
+    "31703_32467_HPN_FLL_B6": {
+      "train_valid": 1704,
+      "holdout_valid": 968
+    },
+    "31703_32467_JFK_FLL_B6": {
+      "train_valid": 5111,
+      "holdout_valid": 2268
+    },
+    "31703_32467_JFK_FLL_DL": {
+      "train_valid": 2871,
+      "holdout_valid": 1536
+    },
+    "31703_32467_JFK_MIA_AA": {
+      "train_valid": 6677,
+      "holdout_valid": 2872
+    },
+    "31703_32467_JFK_MIA_B6": {
+      "train_valid": 2646,
+      "holdout_valid": 933
+    },
+    "31703_32467_JFK_MIA_DL": {
+      "train_valid": 2842,
+      "holdout_valid": 1551
+    },
+    "31703_32467_LGA_FLL_B6": {
+      "train_valid": 3602,
+      "holdout_valid": 1733
+    },
+    "31703_32467_LGA_FLL_DL": {
+      "train_valid": 2811,
+      "holdout_valid": 1574
+    },
+    "31703_32467_LGA_FLL_NK": {
+      "train_valid": 2538,
+      "holdout_valid": 1236
+    },
+    "31703_32467_LGA_MIA_AA": {
+      "train_valid": 6975,
+      "holdout_valid": 3146
+    },
+    "31703_32467_LGA_MIA_DL": {
+      "train_valid": 2774,
+      "holdout_valid": 1771
+    },
+    "31703_32467_LGA_MIA_NK": {
+      "train_valid": 1066,
+      "holdout_valid": 504
+    },
+    "32467_31703_FLL_EWR_B6": {
+      "train_valid": 2264,
+      "holdout_valid": 1032
+    },
+    "32467_31703_FLL_EWR_NK": {
+      "train_valid": 2822,
+      "holdout_valid": 1532
+    },
+    "32467_31703_FLL_EWR_UA": {
+      "train_valid": 5181,
+      "holdout_valid": 2549
+    },
+    "32467_31703_FLL_HPN_B6": {
+      "train_valid": 1706,
+      "holdout_valid": 965
+    },
+    "32467_31703_FLL_JFK_B6": {
+      "train_valid": 5098,
+      "holdout_valid": 2274
+    },
+    "32467_31703_FLL_JFK_DL": {
+      "train_valid": 2870,
+      "holdout_valid": 1538
+    },
+    "32467_31703_FLL_LGA_B6": {
+      "train_valid": 3584,
+      "holdout_valid": 1732
+    },
+    "32467_31703_FLL_LGA_DL": {
+      "train_valid": 2809,
+      "holdout_valid": 1574
+    },
+    "32467_31703_FLL_LGA_NK": {
+      "train_valid": 2545,
+      "holdout_valid": 1251
+    },
+    "32467_31703_MIA_EWR_AA": {
+      "train_valid": 2677,
+      "holdout_valid": 1355
+    },
+    "32467_31703_MIA_EWR_B6": {
+      "train_valid": 851,
+      "holdout_valid": 6
+    },
+    "32467_31703_MIA_EWR_NK": {
+      "train_valid": 1079,
+      "holdout_valid": 524
+    },
+    "32467_31703_MIA_EWR_UA": {
+      "train_valid": 4361,
+      "holdout_valid": 2164
+    },
+    "32467_31703_MIA_JFK_AA": {
+      "train_valid": 6687,
+      "holdout_valid": 2873
+    },
+    "32467_31703_MIA_JFK_B6": {
+      "train_valid": 2650,
+      "holdout_valid": 936
+    },
+    "32467_31703_MIA_JFK_DL": {
+      "train_valid": 2849,
+      "holdout_valid": 1550
+    },
+    "32467_31703_MIA_LGA_AA": {
+      "train_valid": 6975,
+      "holdout_valid": 3130
+    },
+    "32467_31703_MIA_LGA_DL": {
+      "train_valid": 2779,
+      "holdout_valid": 1763
+    },
+    "32467_31703_MIA_LGA_NK": {
+      "train_valid": 1052,
+      "holdout_valid": 498
+    },
+    "32211_32575_LAS_BUR_NK": {
+      "train_valid": 1400,
+      "holdout_valid": 1209
+    },
+    "32211_32575_LAS_BUR_WN": {
+      "train_valid": 6888,
+      "holdout_valid": 3130
+    },
+    "32211_32575_LAS_LAX_AA": {
+      "train_valid": 2541,
+      "holdout_valid": 1144
+    },
+    "32211_32575_LAS_LAX_AS": {
+      "train_valid": 1632,
+      "holdout_valid": 1051
+    },
+    "32211_32575_LAS_LAX_B6": {
+      "train_valid": 1207,
+      "holdout_valid": 165
+    },
+    "32211_32575_LAS_LAX_DL": {
+      "train_valid": 3725,
+      "holdout_valid": 1735
+    },
+    "32211_32575_LAS_LAX_NK": {
+      "train_valid": 3020,
+      "holdout_valid": 1375
+    },
+    "32211_32575_LAS_LAX_UA": {
+      "train_valid": 2656,
+      "holdout_valid": 1483
+    },
+    "32211_32575_LAS_LAX_WN": {
+      "train_valid": 6001,
+      "holdout_valid": 2644
+    },
+    "32211_32575_LAS_LGB_WN": {
+      "train_valid": 4055,
+      "holdout_valid": 2259
+    },
+    "32211_32575_LAS_ONT_F9": {
+      "train_valid": 1154,
+      "holdout_valid": 1016
+    },
+    "32211_32575_LAS_ONT_WN": {
+      "train_valid": 3661,
+      "holdout_valid": 1722
+    },
+    "32211_32575_LAS_SNA_F9": {
+      "train_valid": 1127,
+      "holdout_valid": 244
+    },
+    "32211_32575_LAS_SNA_NK": {
+      "train_valid": 2295,
+      "holdout_valid": 877
+    },
+    "32211_32575_LAS_SNA_WN": {
+      "train_valid": 5792,
+      "holdout_valid": 2538
+    },
+    "32575_32211_BUR_LAS_NK": {
+      "train_valid": 1396,
+      "holdout_valid": 1207
+    },
+    "32575_32211_BUR_LAS_WN": {
+      "train_valid": 6913,
+      "holdout_valid": 3167
+    },
+    "32575_32211_LAX_LAS_AA": {
+      "train_valid": 2544,
+      "holdout_valid": 1143
+    },
+    "32575_32211_LAX_LAS_AS": {
+      "train_valid": 1647,
+      "holdout_valid": 1055
+    },
+    "32575_32211_LAX_LAS_B6": {
+      "train_valid": 1214,
+      "holdout_valid": 167
+    },
+    "32575_32211_LAX_LAS_DL": {
+      "train_valid": 3723,
+      "holdout_valid": 1738
+    },
+    "32575_32211_LAX_LAS_NK": {
+      "train_valid": 3010,
+      "holdout_valid": 1373
+    },
+    "32575_32211_LAX_LAS_UA": {
+      "train_valid": 2655,
+      "holdout_valid": 1476
+    },
+    "32575_32211_LAX_LAS_WN": {
+      "train_valid": 6003,
+      "holdout_valid": 2685
+    },
+    "32575_32211_LGB_LAS_WN": {
+      "train_valid": 4046,
+      "holdout_valid": 2256
+    },
+    "32575_32211_ONT_LAS_F9": {
+      "train_valid": 1150,
+      "holdout_valid": 1010
+    },
+    "32575_32211_ONT_LAS_WN": {
+      "train_valid": 3639,
+      "holdout_valid": 1752
+    },
+    "32575_32211_SNA_LAS_F9": {
+      "train_valid": 1132,
+      "holdout_valid": 245
+    },
+    "32575_32211_SNA_LAS_NK": {
+      "train_valid": 2285,
+      "holdout_valid": 874
+    },
+    "32575_32211_SNA_LAS_WN": {
+      "train_valid": 5776,
+      "holdout_valid": 2532
+    },
+    "31703_30852_EWR_DCA_UA": {
+      "train_valid": 9413,
+      "holdout_valid": 3179
+    },
+    "31703_30852_EWR_IAD_UA": {
+      "train_valid": 4075,
+      "holdout_valid": 1798
+    },
+    "31703_30852_HPN_DCA_AA": {
+      "train_valid": 2894,
+      "holdout_valid": 1272
+    },
+    "31703_30852_ISP_BWI_WN": {
+      "train_valid": 2738,
+      "holdout_valid": 1250
+    },
+    "31703_30852_JFK_BWI_DL": {
+      "train_valid": 1914,
+      "holdout_valid": 566
+    },
+    "31703_30852_JFK_DCA_AA": {
+      "train_valid": 2144,
+      "holdout_valid": 1175
+    },
+    "31703_30852_JFK_DCA_DL": {
+      "train_valid": 2963,
+      "holdout_valid": 1049
+    },
+    "31703_30852_JFK_IAD_DL": {
+      "train_valid": 1999,
+      "holdout_valid": 706
+    },
+    "31703_30852_LGA_DCA_AA": {
+      "train_valid": 6477,
+      "holdout_valid": 2023
+    },
+    "31703_30852_LGA_DCA_DL": {
+      "train_valid": 6028,
+      "holdout_valid": 2206
+    },
+    "31703_30852_LGA_IAD_UA": {
+      "train_valid": 5260,
+      "holdout_valid": 1656
+    },
+    "30852_31703_BWI_ISP_WN": {
+      "train_valid": 2751,
+      "holdout_valid": 1248
+    },
+    "30852_31703_BWI_JFK_DL": {
+      "train_valid": 1915,
+      "holdout_valid": 564
+    },
+    "30852_31703_DCA_EWR_UA": {
+      "train_valid": 9236,
+      "holdout_valid": 3163
+    },
+    "30852_31703_DCA_HPN_AA": {
+      "train_valid": 2903,
+      "holdout_valid": 1270
+    },
+    "30852_31703_DCA_JFK_AA": {
+      "train_valid": 2121,
+      "holdout_valid": 1170
+    },
+    "30852_31703_DCA_JFK_DL": {
+      "train_valid": 2966,
+      "holdout_valid": 1056
+    },
+    "30852_31703_DCA_LGA_AA": {
+      "train_valid": 6465,
+      "holdout_valid": 2021
+    },
+    "30852_31703_DCA_LGA_DL": {
+      "train_valid": 6022,
+      "holdout_valid": 2204
+    },
+    "30852_31703_IAD_EWR_UA": {
+      "train_valid": 4069,
+      "holdout_valid": 1790
+    },
+    "30852_31703_IAD_JFK_DL": {
+      "train_valid": 1988,
+      "holdout_valid": 695
+    },
+    "30852_31703_IAD_LGA_UA": {
+      "train_valid": 5269,
+      "holdout_valid": 1652
+    },
+    "30852_30721_BWI_BOS_B6": {
+      "train_valid": 1318,
+      "holdout_valid": 217
+    },
+    "30852_30721_BWI_BOS_DL": {
+      "train_valid": 1264,
+      "holdout_valid": 813
+    },
+    "30852_30721_BWI_BOS_WN": {
+      "train_valid": 4564,
+      "holdout_valid": 2457
+    },
+    "30852_30721_BWI_MHT_WN": {
+      "train_valid": 3122,
+      "holdout_valid": 1587
+    },
+    "30852_30721_BWI_PVD_WN": {
+      "train_valid": 3343,
+      "holdout_valid": 1840
+    },
+    "30852_30721_DCA_BOS_AA": {
+      "train_valid": 6160,
+      "holdout_valid": 2775
+    },
+    "30852_30721_DCA_BOS_B6": {
+      "train_valid": 9251,
+      "holdout_valid": 3747
+    },
+    "30852_30721_DCA_BOS_DL": {
+      "train_valid": 4852,
+      "holdout_valid": 2965
+    },
+    "30852_30721_DCA_MHT_AA": {
+      "train_valid": 2044,
+      "holdout_valid": 1211
+    },
+    "30852_30721_DCA_PVD_AA": {
+      "train_valid": 3646,
+      "holdout_valid": 1791
+    },
+    "30852_30721_DCA_PVD_WN": {
+      "train_valid": 1204,
+      "holdout_valid": 670
+    },
+    "30852_30721_IAD_BOS_UA": {
+      "train_valid": 2773,
+      "holdout_valid": 1440
+    },
+    "30852_30721_IAD_PVD_UA": {
+      "train_valid": 1404,
+      "holdout_valid": 1061
+    },
+    "30721_30852_BOS_BWI_B6": {
+      "train_valid": 1322,
+      "holdout_valid": 217
+    },
+    "30721_30852_BOS_BWI_DL": {
+      "train_valid": 1263,
+      "holdout_valid": 814
+    },
+    "30721_30852_BOS_BWI_WN": {
+      "train_valid": 4585,
+      "holdout_valid": 2443
+    },
+    "30721_30852_BOS_DCA_AA": {
+      "train_valid": 6135,
+      "holdout_valid": 2764
+    },
+    "30721_30852_BOS_DCA_B6": {
+      "train_valid": 9266,
+      "holdout_valid": 3747
+    },
+    "30721_30852_BOS_DCA_DL": {
+      "train_valid": 4844,
+      "holdout_valid": 2969
+    },
+    "30721_30852_BOS_IAD_UA": {
+      "train_valid": 2765,
+      "holdout_valid": 1450
+    },
+    "30721_30852_MHT_BWI_WN": {
+      "train_valid": 3126,
+      "holdout_valid": 1557
+    },
+    "30721_30852_MHT_DCA_AA": {
+      "train_valid": 2041,
+      "holdout_valid": 1220
+    },
+    "30721_30852_PVD_BWI_WN": {
+      "train_valid": 3334,
+      "holdout_valid": 1840
+    },
+    "30721_30852_PVD_DCA_AA": {
+      "train_valid": 3614,
+      "holdout_valid": 1795
+    },
+    "30721_30852_PVD_DCA_WN": {
+      "train_valid": 1202,
+      "holdout_valid": 669
+    },
+    "30721_30852_PVD_IAD_UA": {
+      "train_valid": 1401,
+      "holdout_valid": 1063
+    },
+    "31703_30721_EWR_BOS_DL": {
+      "train_valid": 1578,
+      "holdout_valid": 855
+    },
+    "31703_30721_EWR_BOS_UA": {
+      "train_valid": 6090,
+      "holdout_valid": 3028
+    },
+    "31703_30721_EWR_MHT_UA": {
+      "train_valid": 1319,
+      "holdout_valid": 692
+    },
+    "31703_30721_EWR_PVD_UA": {
+      "train_valid": 1978,
+      "holdout_valid": 819
+    },
+    "31703_30721_JFK_BOS_AA": {
+      "train_valid": 2934,
+      "holdout_valid": 1170
+    },
+    "31703_30721_JFK_BOS_B6": {
+      "train_valid": 6089,
+      "holdout_valid": 2536
+    },
+    "31703_30721_JFK_BOS_DL": {
+      "train_valid": 4174,
+      "holdout_valid": 1767
+    },
+    "31703_30721_LGA_BOS_B6": {
+      "train_valid": 7012,
+      "holdout_valid": 2288
+    },
+    "31703_30721_LGA_BOS_DL": {
+      "train_valid": 9052,
+      "holdout_valid": 4255
+    },
+    "31703_30721_LGA_PVD_DL": {
+      "train_valid": 1902,
+      "holdout_valid": 399
+    },
+    "30721_31703_BOS_EWR_DL": {
+      "train_valid": 1588,
+      "holdout_valid": 855
+    },
+    "30721_31703_BOS_EWR_UA": {
+      "train_valid": 6067,
+      "holdout_valid": 3013
+    },
+    "30721_31703_BOS_JFK_AA": {
+      "train_valid": 2961,
+      "holdout_valid": 1183
+    },
+    "30721_31703_BOS_JFK_B6": {
+      "train_valid": 6084,
+      "holdout_valid": 2534
+    },
+    "30721_31703_BOS_JFK_DL": {
+      "train_valid": 4175,
+      "holdout_valid": 1751
+    },
+    "30721_31703_BOS_LGA_B6": {
+      "train_valid": 7026,
+      "holdout_valid": 2294
+    },
+    "30721_31703_BOS_LGA_DL": {
+      "train_valid": 9000,
+      "holdout_valid": 4234
+    },
+    "30721_31703_MHT_EWR_UA": {
+      "train_valid": 1343,
+      "holdout_valid": 676
+    },
+    "30721_31703_PVD_EWR_UA": {
+      "train_valid": 1954,
+      "holdout_valid": 837
+    },
+    "30721_31703_PVD_LGA_DL": {
+      "train_valid": 1903,
+      "holdout_valid": 398
+    },
+    "31454_31703_MCO_EWR_B6": {
+      "train_valid": 3088,
+      "holdout_valid": 1288
+    },
+    "31454_31703_MCO_EWR_NK": {
+      "train_valid": 2909,
+      "holdout_valid": 1375
+    },
+    "31454_31703_MCO_EWR_UA": {
+      "train_valid": 7297,
+      "holdout_valid": 3688
+    },
+    "31454_31703_MCO_HPN_B6": {
+      "train_valid": 2256,
+      "holdout_valid": 1162
+    },
+    "31454_31703_MCO_ISP_F9": {
+      "train_valid": 1452,
+      "holdout_valid": 597
+    },
+    "31454_31703_MCO_ISP_WN": {
+      "train_valid": 1066,
+      "holdout_valid": 674
+    },
+    "31454_31703_MCO_JFK_B6": {
+      "train_valid": 5966,
+      "holdout_valid": 2507
+    },
+    "31454_31703_MCO_JFK_DL": {
+      "train_valid": 3487,
+      "holdout_valid": 1893
+    },
+    "31454_31703_MCO_LGA_B6": {
+      "train_valid": 3412,
+      "holdout_valid": 1560
+    },
+    "31454_31703_MCO_LGA_DL": {
+      "train_valid": 3666,
+      "holdout_valid": 2015
+    },
+    "31454_31703_MCO_LGA_F9": {
+      "train_valid": 691,
+      "holdout_valid": 183
+    },
+    "31454_31703_MCO_LGA_NK": {
+      "train_valid": 1743,
+      "holdout_valid": 870
+    },
+    "31703_31454_EWR_MCO_B6": {
+      "train_valid": 3092,
+      "holdout_valid": 1289
+    },
+    "31703_31454_EWR_MCO_NK": {
+      "train_valid": 2890,
+      "holdout_valid": 1363
+    },
+    "31703_31454_EWR_MCO_UA": {
+      "train_valid": 7306,
+      "holdout_valid": 3702
+    },
+    "31703_31454_HPN_MCO_B6": {
+      "train_valid": 2261,
+      "holdout_valid": 1159
+    },
+    "31703_31454_ISP_MCO_F9": {
+      "train_valid": 1439,
+      "holdout_valid": 586
+    },
+    "31703_31454_ISP_MCO_WN": {
+      "train_valid": 1051,
+      "holdout_valid": 675
+    },
+    "31703_31454_JFK_MCO_B6": {
+      "train_valid": 5959,
+      "holdout_valid": 2524
+    },
+    "31703_31454_JFK_MCO_DL": {
+      "train_valid": 3475,
+      "holdout_valid": 1888
+    },
+    "31703_31454_LGA_MCO_B6": {
+      "train_valid": 3454,
+      "holdout_valid": 1569
+    },
+    "31703_31454_LGA_MCO_DL": {
+      "train_valid": 3680,
+      "holdout_valid": 2022
+    },
+    "31703_31454_LGA_MCO_F9": {
+      "train_valid": 689,
+      "holdout_valid": 182
+    },
+    "31703_31454_LGA_MCO_NK": {
+      "train_valid": 1727,
+      "holdout_valid": 872
+    },
+    "31703_30397_EWR_ATL_DL": {
+      "train_valid": 5696,
+      "holdout_valid": 2993
+    },
+    "31703_30397_EWR_ATL_NK": {
+      "train_valid": 1243,
+      "holdout_valid": 655
+    },
+    "31703_30397_EWR_ATL_UA": {
+      "train_valid": 4579,
+      "holdout_valid": 2222
+    },
+    "31703_30397_HPN_ATL_DL": {
+      "train_valid": 3655,
+      "holdout_valid": 1839
+    },
+    "31703_30397_JFK_ATL_B6": {
+      "train_valid": 2491,
+      "holdout_valid": 930
+    },
+    "31703_30397_JFK_ATL_DL": {
+      "train_valid": 5012,
+      "holdout_valid": 2448
+    },
+    "31703_30397_LGA_ATL_B6": {
+      "train_valid": 891,
+      "holdout_valid": 1037
+    },
+    "31703_30397_LGA_ATL_DL": {
+      "train_valid": 8963,
+      "holdout_valid": 4587
+    },
+    "31703_30397_LGA_ATL_F9": {
+      "train_valid": 1009,
+      "holdout_valid": 612
+    },
+    "31703_30397_LGA_ATL_WN": {
+      "train_valid": 2648,
+      "holdout_valid": 1388
+    },
+    "30397_31703_ATL_EWR_DL": {
+      "train_valid": 5689,
+      "holdout_valid": 2984
+    },
+    "30397_31703_ATL_EWR_NK": {
+      "train_valid": 1233,
+      "holdout_valid": 651
+    },
+    "30397_31703_ATL_EWR_UA": {
+      "train_valid": 4550,
+      "holdout_valid": 2214
+    },
+    "30397_31703_ATL_HPN_DL": {
+      "train_valid": 3631,
+      "holdout_valid": 1835
+    },
+    "30397_31703_ATL_JFK_B6": {
+      "train_valid": 2489,
+      "holdout_valid": 923
+    },
+    "30397_31703_ATL_JFK_DL": {
+      "train_valid": 5020,
+      "holdout_valid": 2443
+    },
+    "30397_31703_ATL_LGA_B6": {
+      "train_valid": 883,
+      "holdout_valid": 1032
+    },
+    "30397_31703_ATL_LGA_DL": {
+      "train_valid": 8928,
+      "holdout_valid": 4581
+    },
+    "30397_31703_ATL_LGA_F9": {
+      "train_valid": 1012,
+      "holdout_valid": 615
+    },
+    "30397_31703_ATL_LGA_WN": {
+      "train_valid": 2636,
+      "holdout_valid": 1387
+    },
+    "30466_32575_PHX_BUR_AA": {
+      "train_valid": 1909,
+      "holdout_valid": 980
+    },
+    "30466_32575_PHX_BUR_WN": {
+      "train_valid": 4572,
+      "holdout_valid": 2128
+    },
+    "30466_32575_PHX_LAX_AA": {
+      "train_valid": 3842,
+      "holdout_valid": 2032
+    },
+    "30466_32575_PHX_LAX_DL": {
+      "train_valid": 2938,
+      "holdout_valid": 1627
+    },
+    "30466_32575_PHX_LAX_UA": {
+      "train_valid": 1805,
+      "holdout_valid": 979
+    },
+    "30466_32575_PHX_LAX_WN": {
+      "train_valid": 4394,
+      "holdout_valid": 2080
+    },
+    "30466_32575_PHX_LGB_WN": {
+      "train_valid": 2557,
+      "holdout_valid": 1430
+    },
+    "30466_32575_PHX_ONT_AA": {
+      "train_valid": 2140,
+      "holdout_valid": 1505
+    },
+    "30466_32575_PHX_ONT_WN": {
+      "train_valid": 3189,
+      "holdout_valid": 1605
+    },
+    "30466_32575_PHX_SNA_AA": {
+      "train_valid": 3186,
+      "holdout_valid": 1743
+    },
+    "30466_32575_PHX_SNA_WN": {
+      "train_valid": 4783,
+      "holdout_valid": 2273
+    },
+    "32575_30466_BUR_PHX_AA": {
+      "train_valid": 1913,
+      "holdout_valid": 986
+    },
+    "32575_30466_BUR_PHX_WN": {
+      "train_valid": 4571,
+      "holdout_valid": 2136
+    },
+    "32575_30466_LAX_PHX_AA": {
+      "train_valid": 3836,
+      "holdout_valid": 2031
+    },
+    "32575_30466_LAX_PHX_DL": {
+      "train_valid": 2937,
+      "holdout_valid": 1626
+    },
+    "32575_30466_LAX_PHX_UA": {
+      "train_valid": 1806,
+      "holdout_valid": 977
+    },
+    "32575_30466_LAX_PHX_WN": {
+      "train_valid": 4386,
+      "holdout_valid": 2091
+    },
+    "32575_30466_LGB_PHX_WN": {
+      "train_valid": 2542,
+      "holdout_valid": 1434
+    },
+    "32575_30466_ONT_PHX_AA": {
+      "train_valid": 2140,
+      "holdout_valid": 1504
+    },
+    "32575_30466_ONT_PHX_WN": {
+      "train_valid": 3185,
+      "holdout_valid": 1612
+    },
+    "32575_30466_SNA_PHX_AA": {
+      "train_valid": 3193,
+      "holdout_valid": 1748
+    },
+    "32575_30466_SNA_PHX_WN": {
+      "train_valid": 4749,
+      "holdout_valid": 2265
+    },
+    "31703_32575_EWR_LAX_AS": {
+      "train_valid": 1910,
+      "holdout_valid": 918
+    },
+    "31703_32575_EWR_LAX_B6": {
+      "train_valid": 2426,
+      "holdout_valid": 900
+    },
+    "31703_32575_EWR_LAX_NK": {
+      "train_valid": 778,
+      "holdout_valid": 493
+    },
+    "31703_32575_EWR_LAX_UA": {
+      "train_valid": 5744,
+      "holdout_valid": 3119
+    },
+    "31703_32575_EWR_SNA_UA": {
+      "train_valid": 1993,
+      "holdout_valid": 1080
+    },
+    "31703_32575_JFK_BUR_B6": {
+      "train_valid": 839,
+      "holdout_valid": 295
+    },
+    "31703_32575_JFK_LAX_AA": {
+      "train_valid": 6399,
+      "holdout_valid": 3254
+    },
+    "31703_32575_JFK_LAX_B6": {
+      "train_valid": 6923,
+      "holdout_valid": 3284
+    },
+    "31703_32575_JFK_LAX_DL": {
+      "train_valid": 6049,
+      "holdout_valid": 3321
+    },
+    "31703_32575_JFK_ONT_B6": {
+      "train_valid": 703,
+      "holdout_valid": 295
+    },
+    "31703_32575_JFK_SNA_AA": {
+      "train_valid": 720,
+      "holdout_valid": 360
+    },
+    "32575_31703_BUR_JFK_B6": {
+      "train_valid": 803,
+      "holdout_valid": 283
+    },
+    "32575_31703_LAX_EWR_AS": {
+      "train_valid": 1915,
+      "holdout_valid": 918
+    },
+    "32575_31703_LAX_EWR_B6": {
+      "train_valid": 2407,
+      "holdout_valid": 890
+    },
+    "32575_31703_LAX_EWR_NK": {
+      "train_valid": 779,
+      "holdout_valid": 494
+    },
+    "32575_31703_LAX_EWR_UA": {
+      "train_valid": 5708,
+      "holdout_valid": 3114
+    },
+    "32575_31703_LAX_JFK_AA": {
+      "train_valid": 6388,
+      "holdout_valid": 3242
+    },
+    "32575_31703_LAX_JFK_B6": {
+      "train_valid": 6907,
+      "holdout_valid": 3266
+    },
+    "32575_31703_LAX_JFK_DL": {
+      "train_valid": 6024,
+      "holdout_valid": 3311
+    },
+    "32575_31703_ONT_JFK_B6": {
+      "train_valid": 703,
+      "holdout_valid": 294
+    },
+    "32575_31703_SNA_EWR_UA": {
+      "train_valid": 1983,
+      "holdout_valid": 1073
+    },
+    "32575_31703_SNA_JFK_AA": {
+      "train_valid": 708,
+      "holdout_valid": 350
+    },
+    "30397_30852_ATL_BWI_DL": {
+      "train_valid": 5482,
+      "holdout_valid": 2866
+    },
+    "30397_30852_ATL_BWI_F9": {
+      "train_valid": 852,
+      "holdout_valid": 626
+    },
+    "30397_30852_ATL_BWI_NK": {
+      "train_valid": 1499,
+      "holdout_valid": 427
+    },
+    "30397_30852_ATL_BWI_WN": {
+      "train_valid": 3608,
+      "holdout_valid": 2072
+    },
+    "30397_30852_ATL_DCA_AA": {
+      "train_valid": 3244,
+      "holdout_valid": 1615
+    },
+    "30397_30852_ATL_DCA_DL": {
+      "train_valid": 7429,
+      "holdout_valid": 3753
+    },
+    "30397_30852_ATL_DCA_WN": {
+      "train_valid": 2772,
+      "holdout_valid": 1396
+    },
+    "30397_30852_ATL_IAD_DL": {
+      "train_valid": 3748,
+      "holdout_valid": 2084
+    },
+    "30397_30852_ATL_IAD_UA": {
+      "train_valid": 2518,
+      "holdout_valid": 1334
+    },
+    "30397_30852_ATL_IAD_WN": {
+      "train_valid": 705,
+      "holdout_valid": 8
+    },
+    "30852_30397_BWI_ATL_DL": {
+      "train_valid": 5484,
+      "holdout_valid": 2865
+    },
+    "30852_30397_BWI_ATL_F9": {
+      "train_valid": 845,
+      "holdout_valid": 628
+    },
+    "30852_30397_BWI_ATL_NK": {
+      "train_valid": 1503,
+      "holdout_valid": 429
+    },
+    "30852_30397_BWI_ATL_WN": {
+      "train_valid": 3593,
+      "holdout_valid": 2022
+    },
+    "30852_30397_DCA_ATL_AA": {
+      "train_valid": 3231,
+      "holdout_valid": 1613
+    },
+    "30852_30397_DCA_ATL_DL": {
+      "train_valid": 7446,
+      "holdout_valid": 3766
+    },
+    "30852_30397_DCA_ATL_WN": {
+      "train_valid": 2765,
+      "holdout_valid": 1396
+    },
+    "30852_30397_IAD_ATL_DL": {
+      "train_valid": 3740,
+      "holdout_valid": 2085
+    },
+    "30852_30397_IAD_ATL_UA": {
+      "train_valid": 2509,
+      "holdout_valid": 1332
+    },
+    "30852_30397_IAD_ATL_WN": {
+      "train_valid": 705,
+      "holdout_valid": 8
+    },
+    "30325_32575_DEN_BUR_UA": {
+      "train_valid": 800,
+      "holdout_valid": 638
+    },
+    "30325_32575_DEN_BUR_WN": {
+      "train_valid": 2608,
+      "holdout_valid": 1317
+    },
+    "30325_32575_DEN_LAX_AA": {
+      "train_valid": 1466,
+      "holdout_valid": 917
+    },
+    "30325_32575_DEN_LAX_DL": {
+      "train_valid": 2162,
+      "holdout_valid": 1082
+    },
+    "30325_32575_DEN_LAX_UA": {
+      "train_valid": 5970,
+      "holdout_valid": 3149
+    },
+    "30325_32575_DEN_LAX_WN": {
+      "train_valid": 3975,
+      "holdout_valid": 2122
+    },
+    "30325_32575_DEN_LGB_WN": {
+      "train_valid": 2142,
+      "holdout_valid": 1084
+    },
+    "30325_32575_DEN_ONT_F9": {
+      "train_valid": 1156,
+      "holdout_valid": 701
+    },
+    "30325_32575_DEN_ONT_UA": {
+      "train_valid": 1325,
+      "holdout_valid": 871
+    },
+    "30325_32575_DEN_ONT_WN": {
+      "train_valid": 2496,
+      "holdout_valid": 1331
+    },
+    "30325_32575_DEN_SNA_F9": {
+      "train_valid": 718,
+      "holdout_valid": 325
+    },
+    "30325_32575_DEN_SNA_UA": {
+      "train_valid": 3227,
+      "holdout_valid": 1649
+    },
+    "30325_32575_DEN_SNA_WN": {
+      "train_valid": 3634,
+      "holdout_valid": 1607
+    },
+    "32575_30325_BUR_DEN_UA": {
+      "train_valid": 797,
+      "holdout_valid": 630
+    },
+    "32575_30325_BUR_DEN_WN": {
+      "train_valid": 2666,
+      "holdout_valid": 1353
+    },
+    "32575_30325_LAX_DEN_AA": {
+      "train_valid": 1467,
+      "holdout_valid": 917
+    },
+    "32575_30325_LAX_DEN_DL": {
+      "train_valid": 2159,
+      "holdout_valid": 1078
+    },
+    "32575_30325_LAX_DEN_UA": {
+      "train_valid": 5949,
+      "holdout_valid": 3150
+    },
+    "32575_30325_LAX_DEN_WN": {
+      "train_valid": 3920,
+      "holdout_valid": 2051
+    },
+    "32575_30325_LGB_DEN_WN": {
+      "train_valid": 2140,
+      "holdout_valid": 1079
+    },
+    "32575_30325_ONT_DEN_F9": {
+      "train_valid": 1154,
+      "holdout_valid": 697
+    },
+    "32575_30325_ONT_DEN_UA": {
+      "train_valid": 1316,
+      "holdout_valid": 866
+    },
+    "32575_30325_ONT_DEN_WN": {
+      "train_valid": 2526,
+      "holdout_valid": 1312
+    },
+    "32575_30325_SNA_DEN_F9": {
+      "train_valid": 708,
+      "holdout_valid": 324
+    },
+    "32575_30325_SNA_DEN_UA": {
+      "train_valid": 3215,
+      "holdout_valid": 1652
+    },
+    "32575_30325_SNA_DEN_WN": {
+      "train_valid": 3602,
+      "holdout_valid": 1605
+    },
+    "30977_30852_MDW_BWI_WN": {
+      "train_valid": 3612,
+      "holdout_valid": 1844
+    },
+    "30977_30852_MDW_DCA_WN": {
+      "train_valid": 4012,
+      "holdout_valid": 2065
+    },
+    "30977_30852_MDW_IAD_WN": {
+      "train_valid": 1858,
+      "holdout_valid": 12
+    },
+    "30977_30852_ORD_BWI_AA": {
+      "train_valid": 1494,
+      "holdout_valid": 712
+    },
+    "30977_30852_ORD_BWI_UA": {
+      "train_valid": 2048,
+      "holdout_valid": 1058
+    },
+    "30977_30852_ORD_BWI_WN": {
+      "train_valid": 2340,
+      "holdout_valid": 808
+    },
+    "30977_30852_ORD_DCA_AA": {
+      "train_valid": 5793,
+      "holdout_valid": 2521
+    },
+    "30977_30852_ORD_DCA_UA": {
+      "train_valid": 7069,
+      "holdout_valid": 3513
+    },
+    "30977_30852_ORD_IAD_UA": {
+      "train_valid": 3344,
+      "holdout_valid": 1669
+    },
+    "30559_32457_SEA_OAK_AS": {
+      "train_valid": 2556,
+      "holdout_valid": 1386
+    },
+    "30559_32457_SEA_OAK_WN": {
+      "train_valid": 3336,
+      "holdout_valid": 1404
+    },
+    "30559_32457_SEA_SFO_AS": {
+      "train_valid": 6446,
+      "holdout_valid": 3026
+    },
+    "30559_32457_SEA_SFO_DL": {
+      "train_valid": 3459,
+      "holdout_valid": 1724
+    },
+    "30559_32457_SEA_SFO_UA": {
+      "train_valid": 3379,
+      "holdout_valid": 1837
+    },
+    "30559_32457_SEA_SJC_AS": {
+      "train_valid": 4280,
+      "holdout_valid": 2050
+    },
+    "30559_32457_SEA_SJC_DL": {
+      "train_valid": 2742,
+      "holdout_valid": 1382
+    },
+    "30559_32457_SEA_SJC_WN": {
+      "train_valid": 2857,
+      "holdout_valid": 1118
+    },
+    "30194_32575_DAL_LAX_WN": {
+      "train_valid": 2844,
+      "holdout_valid": 1576
+    },
+    "30194_32575_DAL_LGB_WN": {
+      "train_valid": 878,
+      "holdout_valid": 631
+    },
+    "30194_32575_DAL_ONT_WN": {
+      "train_valid": 630,
+      "holdout_valid": 378
+    },
+    "30194_32575_DAL_SNA_WN": {
+      "train_valid": 708,
+      "holdout_valid": 369
+    },
+    "30194_32575_DFW_BUR_AA": {
+      "train_valid": 1409,
+      "holdout_valid": 715
+    },
+    "30194_32575_DFW_LAX_AA": {
+      "train_valid": 9019,
+      "holdout_valid": 4843
+    },
+    "30194_32575_DFW_LAX_DL": {
+      "train_valid": 1390,
+      "holdout_valid": 707
+    },
+    "30194_32575_DFW_LAX_NK": {
+      "train_valid": 2433,
+      "holdout_valid": 1119
+    },
+    "30194_32575_DFW_ONT_AA": {
+      "train_valid": 3622,
+      "holdout_valid": 1969
+    },
+    "30194_32575_DFW_SNA_AA": {
+      "train_valid": 5973,
+      "holdout_valid": 2639
+    },
+    "32575_30194_BUR_DFW_AA": {
+      "train_valid": 1409,
+      "holdout_valid": 707
+    },
+    "32575_30194_LAX_DAL_WN": {
+      "train_valid": 2814,
+      "holdout_valid": 1568
+    },
+    "32575_30194_LAX_DFW_AA": {
+      "train_valid": 8981,
+      "holdout_valid": 4830
+    },
+    "32575_30194_LAX_DFW_DL": {
+      "train_valid": 1392,
+      "holdout_valid": 706
+    },
+    "32575_30194_LAX_DFW_NK": {
+      "train_valid": 2417,
+      "holdout_valid": 1114
+    },
+    "32575_30194_LGB_DAL_WN": {
+      "train_valid": 867,
+      "holdout_valid": 630
+    },
+    "32575_30194_ONT_DAL_WN": {
+      "train_valid": 620,
+      "holdout_valid": 367
+    },
+    "32575_30194_ONT_DFW_AA": {
+      "train_valid": 3607,
+      "holdout_valid": 1955
+    },
+    "32575_30194_SNA_DAL_WN": {
+      "train_valid": 706,
+      "holdout_valid": 365
+    },
+    "32575_30194_SNA_DFW_AA": {
+      "train_valid": 5948,
+      "holdout_valid": 2631
+    },
+    "30559_32575_SEA_BUR_AS": {
+      "train_valid": 2669,
+      "holdout_valid": 1571
+    },
+    "30559_32575_SEA_LAX_AA": {
+      "train_valid": 1623,
+      "holdout_valid": 703
+    },
+    "30559_32575_SEA_LAX_AS": {
+      "train_valid": 6860,
+      "holdout_valid": 3554
+    },
+    "30559_32575_SEA_LAX_DL": {
+      "train_valid": 4355,
+      "holdout_valid": 2209
+    },
+    "30559_32575_SEA_LAX_UA": {
+      "train_valid": 949,
+      "holdout_valid": 700
+    },
+    "30559_32575_SEA_ONT_AS": {
+      "train_valid": 2410,
+      "holdout_valid": 1262
+    },
+    "30559_32575_SEA_ONT_DL": {
+      "train_valid": 2083,
+      "holdout_valid": 1112
+    },
+    "30559_32575_SEA_SNA_AS": {
+      "train_valid": 5257,
+      "holdout_valid": 2684
+    },
+    "30559_32575_SEA_SNA_DL": {
+      "train_valid": 2492,
+      "holdout_valid": 1270
+    },
+    "32575_30559_BUR_SEA_AS": {
+      "train_valid": 2631,
+      "holdout_valid": 1570
+    },
+    "32575_30559_LAX_SEA_AA": {
+      "train_valid": 1615,
+      "holdout_valid": 705
+    },
+    "32575_30559_LAX_SEA_AS": {
+      "train_valid": 6825,
+      "holdout_valid": 3543
+    },
+    "32575_30559_LAX_SEA_DL": {
+      "train_valid": 4354,
+      "holdout_valid": 2210
+    },
+    "32575_30559_LAX_SEA_UA": {
+      "train_valid": 945,
+      "holdout_valid": 702
+    },
+    "32575_30559_ONT_SEA_AS": {
+      "train_valid": 2404,
+      "holdout_valid": 1260
+    },
+    "32575_30559_ONT_SEA_DL": {
+      "train_valid": 2071,
+      "holdout_valid": 1110
+    },
+    "32575_30559_SNA_SEA_AS": {
+      "train_valid": 5247,
+      "holdout_valid": 2673
+    },
+    "32575_30559_SNA_SEA_DL": {
+      "train_valid": 2495,
+      "holdout_valid": 1270
+    },
+    "32467_30397_FLL_ATL_B6": {
+      "train_valid": 615,
+      "holdout_valid": 207
+    },
+    "32467_30397_FLL_ATL_DL": {
+      "train_valid": 7846,
+      "holdout_valid": 4142
+    },
+    "32467_30397_FLL_ATL_F9": {
+      "train_valid": 796,
+      "holdout_valid": 383
+    },
+    "32467_30397_FLL_ATL_NK": {
+      "train_valid": 3396,
+      "holdout_valid": 1788
+    },
+    "32467_30397_FLL_ATL_WN": {
+      "train_valid": 2253,
+      "holdout_valid": 1072
+    },
+    "32467_30397_MIA_ATL_AA": {
+      "train_valid": 3814,
+      "holdout_valid": 1947
+    },
+    "32467_30397_MIA_ATL_DL": {
+      "train_valid": 5881,
+      "holdout_valid": 3134
+    },
+    "32467_30397_MIA_ATL_F9": {
+      "train_valid": 872,
+      "holdout_valid": 610
+    },
+    "32467_30397_MIA_ATL_NK": {
+      "train_valid": 1105,
+      "holdout_valid": 148
+    },
+    "32467_30397_MIA_ATL_WN": {
+      "train_valid": 1527,
+      "holdout_valid": 770
+    },
+    "30397_32467_ATL_FLL_B6": {
+      "train_valid": 617,
+      "holdout_valid": 206
+    },
+    "30397_32467_ATL_FLL_DL": {
+      "train_valid": 7828,
+      "holdout_valid": 4146
+    },
+    "30397_32467_ATL_FLL_F9": {
+      "train_valid": 806,
+      "holdout_valid": 383
+    },
+    "30397_32467_ATL_FLL_NK": {
+      "train_valid": 3380,
+      "holdout_valid": 1783
+    },
+    "30397_32467_ATL_FLL_WN": {
+      "train_valid": 2261,
+      "holdout_valid": 1080
+    },
+    "30397_32467_ATL_MIA_AA": {
+      "train_valid": 3802,
+      "holdout_valid": 1939
+    },
+    "30397_32467_ATL_MIA_DL": {
+      "train_valid": 5870,
+      "holdout_valid": 3127
+    },
+    "30397_32467_ATL_MIA_F9": {
+      "train_valid": 871,
+      "holdout_valid": 619
+    },
+    "30397_32467_ATL_MIA_NK": {
+      "train_valid": 1106,
+      "holdout_valid": 148
+    },
+    "30397_32467_ATL_MIA_WN": {
+      "train_valid": 1553,
+      "holdout_valid": 770
+    },
+    "32575_33192_BUR_SMF_WN": {
+      "train_valid": 6587,
+      "holdout_valid": 2606
+    },
+    "32575_33192_LAX_SMF_AA": {
+      "train_valid": 1523,
+      "holdout_valid": 949
+    },
+    "32575_33192_LAX_SMF_DL": {
+      "train_valid": 3150,
+      "holdout_valid": 1991
+    },
+    "32575_33192_LAX_SMF_UA": {
+      "train_valid": 902,
+      "holdout_valid": 413
+    },
+    "32575_33192_LAX_SMF_WN": {
+      "train_valid": 4176,
+      "holdout_valid": 1706
+    },
+    "32575_33192_LGB_SMF_WN": {
+      "train_valid": 3286,
+      "holdout_valid": 1993
+    },
+    "32575_33192_ONT_SMF_WN": {
+      "train_valid": 3760,
+      "holdout_valid": 1774
+    },
+    "32575_33192_SNA_SMF_WN": {
+      "train_valid": 4699,
+      "holdout_valid": 2222
+    },
+    "32211_32457_LAS_OAK_NK": {
+      "train_valid": 2390,
+      "holdout_valid": 1230
+    },
+    "32211_32457_LAS_OAK_WN": {
+      "train_valid": 7174,
+      "holdout_valid": 3370
+    },
+    "32211_32457_LAS_SFO_AS": {
+      "train_valid": 2836,
+      "holdout_valid": 1347
+    },
+    "32211_32457_LAS_SFO_F9": {
+      "train_valid": 1618,
+      "holdout_valid": 1093
+    },
+    "32211_32457_LAS_SFO_UA": {
+      "train_valid": 4021,
+      "holdout_valid": 2164
+    },
+    "32211_32457_LAS_SFO_WN": {
+      "train_valid": 2589,
+      "holdout_valid": 1288
+    },
+    "32211_32457_LAS_SJC_WN": {
+      "train_valid": 7327,
+      "holdout_valid": 3308
+    },
+    "32457_32211_OAK_LAS_NK": {
+      "train_valid": 2386,
+      "holdout_valid": 1226
+    },
+    "32457_32211_OAK_LAS_WN": {
+      "train_valid": 7130,
+      "holdout_valid": 3386
+    },
+    "32457_32211_SFO_LAS_AS": {
+      "train_valid": 2842,
+      "holdout_valid": 1368
+    },
+    "32457_32211_SFO_LAS_F9": {
+      "train_valid": 1617,
+      "holdout_valid": 1093
+    },
+    "32457_32211_SFO_LAS_UA": {
+      "train_valid": 4030,
+      "holdout_valid": 2149
+    },
+    "32457_32211_SFO_LAS_WN": {
+      "train_valid": 2564,
+      "holdout_valid": 1285
+    },
+    "32457_32211_SJC_LAS_WN": {
+      "train_valid": 7253,
+      "holdout_valid": 3296
+    },
+    "31703_31057_EWR_CLT_AA": {
+      "train_valid": 4581,
+      "holdout_valid": 1958
+    },
+    "31703_31057_EWR_CLT_UA": {
+      "train_valid": 3362,
+      "holdout_valid": 1579
+    },
+    "31703_31057_HPN_CLT_AA": {
+      "train_valid": 2679,
+      "holdout_valid": 1447
+    },
+    "31703_31057_JFK_CLT_AA": {
+      "train_valid": 3696,
+      "holdout_valid": 1973
+    },
+    "31703_31057_JFK_CLT_DL": {
+      "train_valid": 3391,
+      "holdout_valid": 1539
+    },
+    "31703_31057_LGA_CLT_AA": {
+      "train_valid": 6198,
+      "holdout_valid": 3111
+    },
+    "31703_31057_LGA_CLT_DL": {
+      "train_valid": 3631,
+      "holdout_valid": 1849
+    },
+    "31057_31703_CLT_EWR_AA": {
+      "train_valid": 4575,
+      "holdout_valid": 1962
+    },
+    "31057_31703_CLT_EWR_UA": {
+      "train_valid": 3362,
+      "holdout_valid": 1555
+    },
+    "31057_31703_CLT_HPN_AA": {
+      "train_valid": 2675,
+      "holdout_valid": 1443
+    },
+    "31057_31703_CLT_JFK_AA": {
+      "train_valid": 3700,
+      "holdout_valid": 1968
+    },
+    "31057_31703_CLT_JFK_DL": {
+      "train_valid": 3377,
+      "holdout_valid": 1540
+    },
+    "31057_31703_CLT_LGA_AA": {
+      "train_valid": 6185,
+      "holdout_valid": 3106
+    },
+    "31057_31703_CLT_LGA_DL": {
+      "train_valid": 3628,
+      "holdout_valid": 1852
+    },
+    "31453_30194_HOU_DAL_WN": {
+      "train_valid": 7533,
+      "holdout_valid": 4036
+    },
+    "31453_30194_HOU_DFW_AA": {
+      "train_valid": 4005,
+      "holdout_valid": 2225
+    },
+    "31453_30194_IAH_DAL_WN": {
+      "train_valid": 3238,
+      "holdout_valid": 595
+    },
+    "31453_30194_IAH_DFW_AA": {
+      "train_valid": 5562,
+      "holdout_valid": 3341
+    },
+    "31453_30194_IAH_DFW_UA": {
+      "train_valid": 5420,
+      "holdout_valid": 2964
+    },
+    "32467_30852_FLL_BWI_NK": {
+      "train_valid": 1982,
+      "holdout_valid": 1228
+    },
+    "32467_30852_FLL_BWI_WN": {
+      "train_valid": 5472,
+      "holdout_valid": 2583
+    },
+    "32467_30852_FLL_DCA_B6": {
+      "train_valid": 3395,
+      "holdout_valid": 1577
+    },
+    "32467_30852_FLL_DCA_WN": {
+      "train_valid": 1394,
+      "holdout_valid": 442
+    },
+    "32467_30852_FLL_IAD_UA": {
+      "train_valid": 1537,
+      "holdout_valid": 792
+    },
+    "32467_30852_MIA_BWI_AA": {
+      "train_valid": 985,
+      "holdout_valid": 543
+    },
+    "32467_30852_MIA_BWI_NK": {
+      "train_valid": 777,
+      "holdout_valid": 241
+    },
+    "32467_30852_MIA_BWI_WN": {
+      "train_valid": 2672,
+      "holdout_valid": 1276
+    },
+    "32467_30852_MIA_DCA_AA": {
+      "train_valid": 6418,
+      "holdout_valid": 3460
+    },
+    "32467_30852_MIA_IAD_UA": {
+      "train_valid": 882,
+      "holdout_valid": 565
+    },
+    "30852_32467_BWI_FLL_NK": {
+      "train_valid": 1962,
+      "holdout_valid": 1219
+    },
+    "30852_32467_BWI_FLL_WN": {
+      "train_valid": 5495,
+      "holdout_valid": 2592
+    },
+    "30852_32467_BWI_MIA_AA": {
+      "train_valid": 982,
+      "holdout_valid": 544
+    },
+    "30852_32467_BWI_MIA_NK": {
+      "train_valid": 773,
+      "holdout_valid": 241
+    },
+    "30852_32467_BWI_MIA_WN": {
+      "train_valid": 2659,
+      "holdout_valid": 1269
+    },
+    "30852_32467_DCA_FLL_B6": {
+      "train_valid": 3390,
+      "holdout_valid": 1573
+    },
+    "30852_32467_DCA_FLL_WN": {
+      "train_valid": 1384,
+      "holdout_valid": 443
+    },
+    "30852_32467_DCA_MIA_AA": {
+      "train_valid": 6427,
+      "holdout_valid": 3462
+    },
+    "30852_32467_IAD_FLL_UA": {
+      "train_valid": 1539,
+      "holdout_valid": 789
+    },
+    "30852_32467_IAD_MIA_UA": {
+      "train_valid": 884,
+      "holdout_valid": 567
+    },
+    "31703_30194_EWR_DFW_AA": {
+      "train_valid": 3250,
+      "holdout_valid": 1376
+    },
+    "31703_30194_EWR_DFW_UA": {
+      "train_valid": 3380,
+      "holdout_valid": 1717
+    },
+    "31703_30194_JFK_DFW_AA": {
+      "train_valid": 2050,
+      "holdout_valid": 1113
+    },
+    "31703_30194_JFK_DFW_DL": {
+      "train_valid": 1361,
+      "holdout_valid": 714
+    },
+    "31703_30194_LGA_DAL_WN": {
+      "train_valid": 2632,
+      "holdout_valid": 1326
+    },
+    "31703_30194_LGA_DFW_AA": {
+      "train_valid": 7818,
+      "holdout_valid": 3568
+    },
+    "31703_30194_LGA_DFW_DL": {
+      "train_valid": 3146,
+      "holdout_valid": 2048
+    },
+    "31703_30194_LGA_DFW_NK": {
+      "train_valid": 678,
+      "holdout_valid": 378
+    },
+    "30194_31703_DAL_LGA_WN": {
+      "train_valid": 2637,
+      "holdout_valid": 1330
+    },
+    "30194_31703_DFW_EWR_AA": {
+      "train_valid": 3256,
+      "holdout_valid": 1377
+    },
+    "30194_31703_DFW_EWR_UA": {
+      "train_valid": 3385,
+      "holdout_valid": 1716
+    },
+    "30194_31703_DFW_JFK_AA": {
+      "train_valid": 2049,
+      "holdout_valid": 1118
+    },
+    "30194_31703_DFW_JFK_DL": {
+      "train_valid": 1361,
+      "holdout_valid": 716
+    },
+    "30194_31703_DFW_LGA_AA": {
+      "train_valid": 7806,
+      "holdout_valid": 3563
+    },
+    "30194_31703_DFW_LGA_DL": {
+      "train_valid": 3137,
+      "holdout_valid": 2041
+    },
+    "30194_31703_DFW_LGA_NK": {
+      "train_valid": 682,
+      "holdout_valid": 383
+    },
+    "34492_31703_RDU_EWR_DL": {
+      "train_valid": 1517,
+      "holdout_valid": 792
+    },
+    "34492_31703_RDU_EWR_UA": {
+      "train_valid": 3901,
+      "holdout_valid": 1785
+    },
+    "34492_31703_RDU_JFK_AA": {
+      "train_valid": 3301,
+      "holdout_valid": 1356
+    },
+    "34492_31703_RDU_JFK_B6": {
+      "train_valid": 2205,
+      "holdout_valid": 833
+    },
+    "34492_31703_RDU_JFK_DL": {
+      "train_valid": 3446,
+      "holdout_valid": 1645
+    },
+    "34492_31703_RDU_LGA_AA": {
+      "train_valid": 3672,
+      "holdout_valid": 1564
+    },
+    "34492_31703_RDU_LGA_DL": {
+      "train_valid": 4235,
+      "holdout_valid": 2186
+    },
+    "31703_34492_EWR_RDU_DL": {
+      "train_valid": 1525,
+      "holdout_valid": 789
+    },
+    "31703_34492_EWR_RDU_UA": {
+      "train_valid": 3917,
+      "holdout_valid": 1798
+    },
+    "31703_34492_JFK_RDU_AA": {
+      "train_valid": 3254,
+      "holdout_valid": 1356
+    },
+    "31703_34492_JFK_RDU_B6": {
+      "train_valid": 2211,
+      "holdout_valid": 835
+    },
+    "31703_34492_JFK_RDU_DL": {
+      "train_valid": 3452,
+      "holdout_valid": 1649
+    },
+    "31703_34492_LGA_RDU_AA": {
+      "train_valid": 3641,
+      "holdout_valid": 1568
+    },
+    "31703_34492_LGA_RDU_DL": {
+      "train_valid": 4246,
+      "holdout_valid": 2188
+    },
+    "30977_32575_MDW_LAX_WN": {
+      "train_valid": 2592,
+      "holdout_valid": 1347
+    },
+    "30977_32575_MDW_LGB_WN": {
+      "train_valid": 833,
+      "holdout_valid": 520
+    },
+    "30977_32575_MDW_ONT_WN": {
+      "train_valid": 601,
+      "holdout_valid": 362
+    },
+    "30977_32575_ORD_LAX_AA": {
+      "train_valid": 5521,
+      "holdout_valid": 2834
+    },
+    "30977_32575_ORD_LAX_NK": {
+      "train_valid": 1801,
+      "holdout_valid": 688
+    },
+    "30977_32575_ORD_LAX_UA": {
+      "train_valid": 6017,
+      "holdout_valid": 3035
+    },
+    "30977_32575_ORD_SNA_AA": {
+      "train_valid": 2071,
+      "holdout_valid": 902
+    },
+    "30977_32575_ORD_SNA_UA": {
+      "train_valid": 2535,
+      "holdout_valid": 1195
+    },
+    "31703_32457_EWR_SFO_AS": {
+      "train_valid": 1805,
+      "holdout_valid": 666
+    },
+    "31703_32457_EWR_SFO_UA": {
+      "train_valid": 6023,
+      "holdout_valid": 3250
+    },
+    "31703_32457_JFK_SFO_AA": {
+      "train_valid": 2701,
+      "holdout_valid": 1379
+    },
+    "31703_32457_JFK_SFO_AS": {
+      "train_valid": 3372,
+      "holdout_valid": 1169
+    },
+    "31703_32457_JFK_SFO_B6": {
+      "train_valid": 3803,
+      "holdout_valid": 1602
+    },
+    "31703_32457_JFK_SFO_DL": {
+      "train_valid": 3855,
+      "holdout_valid": 2235
+    },
+    "32575_30977_LAX_MDW_WN": {
+      "train_valid": 2555,
+      "holdout_valid": 1383
+    },
+    "32575_30977_LAX_ORD_AA": {
+      "train_valid": 5509,
+      "holdout_valid": 2823
+    },
+    "32575_30977_LAX_ORD_NK": {
+      "train_valid": 1790,
+      "holdout_valid": 683
+    },
+    "32575_30977_LAX_ORD_UA": {
+      "train_valid": 6000,
+      "holdout_valid": 3021
+    },
+    "32575_30977_LGB_MDW_WN": {
+      "train_valid": 836,
+      "holdout_valid": 522
+    },
+    "32575_30977_SNA_ORD_AA": {
+      "train_valid": 2058,
+      "holdout_valid": 899
+    },
+    "32575_30977_SNA_ORD_UA": {
+      "train_valid": 2522,
+      "holdout_valid": 1189
+    },
+    "31703_31295_EWR_DTW_DL": {
+      "train_valid": 3257,
+      "holdout_valid": 1566
+    },
+    "31703_31295_EWR_DTW_UA": {
+      "train_valid": 3176,
+      "holdout_valid": 1496
+    },
+    "31703_31295_HPN_DTW_DL": {
+      "train_valid": 1951,
+      "holdout_valid": 901
+    },
+    "31703_31295_JFK_DTW_B6": {
+      "train_valid": 1725,
+      "holdout_valid": 233
+    },
+    "31703_31295_JFK_DTW_DL": {
+      "train_valid": 2801,
+      "holdout_valid": 1431
+    },
+    "31703_31295_LGA_DTW_AA": {
+      "train_valid": 2530,
+      "holdout_valid": 924
+    },
+    "31703_31295_LGA_DTW_DL": {
+      "train_valid": 4003,
+      "holdout_valid": 1961
+    },
+    "31703_31295_LGA_DTW_NK": {
+      "train_valid": 1768,
+      "holdout_valid": 1228
+    },
+    "31454_30852_MCO_BWI_F9": {
+      "train_valid": 1347,
+      "holdout_valid": 579
+    },
+    "31454_30852_MCO_BWI_NK": {
+      "train_valid": 2077,
+      "holdout_valid": 1036
+    },
+    "31454_30852_MCO_BWI_WN": {
+      "train_valid": 6731,
+      "holdout_valid": 3647
+    },
+    "31454_30852_MCO_DCA_AA": {
+      "train_valid": 3593,
+      "holdout_valid": 1905
+    },
+    "31454_30852_MCO_DCA_B6": {
+      "train_valid": 2813,
+      "holdout_valid": 1306
+    },
+    "31454_30852_MCO_DCA_WN": {
+      "train_valid": 1767,
+      "holdout_valid": 1087
+    },
+    "31454_30852_MCO_IAD_UA": {
+      "train_valid": 2777,
+      "holdout_valid": 1593
+    },
+    "30852_31454_BWI_MCO_F9": {
+      "train_valid": 1350,
+      "holdout_valid": 575
+    },
+    "30852_31454_BWI_MCO_NK": {
+      "train_valid": 2071,
+      "holdout_valid": 1034
+    },
+    "30852_31454_BWI_MCO_WN": {
+      "train_valid": 6728,
+      "holdout_valid": 3650
+    },
+    "30852_31454_DCA_MCO_AA": {
+      "train_valid": 3593,
+      "holdout_valid": 1909
+    },
+    "30852_31454_DCA_MCO_B6": {
+      "train_valid": 2800,
+      "holdout_valid": 1307
+    },
+    "30852_31454_DCA_MCO_WN": {
+      "train_valid": 1769,
+      "holdout_valid": 1086
+    },
+    "30852_31454_IAD_MCO_UA": {
+      "train_valid": 2775,
+      "holdout_valid": 1587
+    }
+  },
+  "months": {
+    "train": [
+      {
+        "file": "ONTIME.TD.202201.REL03.05APR2022.zip",
+        "raw_rows": 562834,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 562817,
+        "duplicates": 17,
+        "valid": 526893,
+        "cancelled": 34748,
+        "diverted": 1176,
+        "fly_return_cancelled": 132,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 536988,
+          "FORM-2A": 25812,
+          "FORM-3A": 17
+        }
+      },
+      {
+        "file": "ONTIME.TD.202202.REL01.12APR2022.zip",
+        "raw_rows": 519975,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 519957,
+        "duplicates": 18,
+        "valid": 495650,
+        "cancelled": 23427,
+        "diverted": 880,
+        "fly_return_cancelled": 98,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 495695,
+          "FORM-2A": 24213,
+          "FORM-3A": 49
+        }
+      },
+      {
+        "file": "ONTIME.TD.202203.REL01.02MAY2022.zip",
+        "raw_rows": 590585,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 590580,
+        "duplicates": 5,
+        "valid": 579953,
+        "cancelled": 9146,
+        "diverted": 1481,
+        "fly_return_cancelled": 68,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 564848,
+          "FORM-2A": 25681,
+          "FORM-3A": 51
+        }
+      },
+      {
+        "file": "ONTIME.TD.202204.REL01.14JUN2022.zip",
+        "raw_rows": 580346,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 580313,
+        "duplicates": 33,
+        "valid": 565501,
+        "cancelled": 13420,
+        "diverted": 1392,
+        "fly_return_cancelled": 72,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 556469,
+          "FORM-2A": 23803,
+          "FORM-3A": 41
+        }
+      },
+      {
+        "file": "ONTIME.TD.202205.REL01.06JUL2022.zip",
+        "raw_rows": 602976,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 602970,
+        "duplicates": 6,
+        "valid": 589376,
+        "cancelled": 12013,
+        "diverted": 1581,
+        "fly_return_cancelled": 46,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 578813,
+          "FORM-2A": 24119,
+          "FORM-3A": 38
+        }
+      },
+      {
+        "file": "ONTIME.TD.202206.REL01.27JUL2022.ZIP",
+        "raw_rows": 602103,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 602085,
+        "duplicates": 18,
+        "valid": 581836,
+        "cancelled": 18501,
+        "diverted": 1748,
+        "fly_return_cancelled": 65,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 577265,
+          "FORM-2A": 24771,
+          "FORM-3A": 49
+        }
+      },
+      {
+        "file": "ONTIME.TD.202207.REL01.07SEP2022.zip",
+        "raw_rows": 618817,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 618798,
+        "duplicates": 19,
+        "valid": 605705,
+        "cancelled": 11141,
+        "diverted": 1952,
+        "fly_return_cancelled": 48,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 594938,
+          "FORM-2A": 23832,
+          "FORM-3A": 28
+        }
+      },
+      {
+        "file": "ONTIME.TD.202208.REL01.27SEP2022.zip",
+        "raw_rows": 613667,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 613663,
+        "duplicates": 4,
+        "valid": 596284,
+        "cancelled": 15497,
+        "diverted": 1882,
+        "fly_return_cancelled": 51,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 589806,
+          "FORM-2A": 23835,
+          "FORM-3A": 22
+        }
+      },
+      {
+        "file": "ONTIME.TD.202209.REL01.03NOV2022.zip",
+        "raw_rows": 580465,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 580444,
+        "duplicates": 21,
+        "valid": 570418,
+        "cancelled": 8911,
+        "diverted": 1115,
+        "fly_return_cancelled": 29,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 557473,
+          "FORM-2A": 22875,
+          "FORM-3A": 96
+        }
+      },
+      {
+        "file": "ONTIME.TD.202210.REL01.30NOV2022.zip",
+        "raw_rows": 595340,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 595337,
+        "duplicates": 3,
+        "valid": 589438,
+        "cancelled": 4893,
+        "diverted": 1006,
+        "fly_return_cancelled": 34,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 572284,
+          "FORM-2A": 22948,
+          "FORM-3A": 105
+        }
+      },
+      {
+        "file": "ONTIME.TD.202211.REL01.10JAN2023.zip",
+        "raw_rows": 567518,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 567516,
+        "duplicates": 2,
+        "valid": 559983,
+        "cancelled": 6449,
+        "diverted": 1084,
+        "fly_return_cancelled": 43,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 546408,
+          "FORM-2A": 21022,
+          "FORM-3A": 86
+        }
+      },
+      {
+        "file": "ONTIME.TD.202212.REL03.10MAR2023.zip",
+        "raw_rows": 578326,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 578326,
+        "duplicates": 0,
+        "valid": 545768,
+        "cancelled": 31192,
+        "diverted": 1366,
+        "fly_return_cancelled": 127,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 557095,
+          "FORM-2A": 21210,
+          "FORM-3A": 21
+        }
+      },
+      {
+        "file": "ONTIME.TD.202301.REL02.16MAR2023.zip",
+        "raw_rows": 573895,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 573891,
+        "duplicates": 4,
+        "valid": 561365,
+        "cancelled": 11046,
+        "diverted": 1480,
+        "fly_return_cancelled": 123,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 538833,
+          "FORM-2A": 34999,
+          "FORM-3A": 59
+        }
+      },
+      {
+        "file": "ONTIME.TD.202302.REL01.17APR2023.zip",
+        "raw_rows": 536229,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 536229,
+        "duplicates": 0,
+        "valid": 525485,
+        "cancelled": 9686,
+        "diverted": 1058,
+        "fly_return_cancelled": 95,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 502749,
+          "FORM-2A": 33326,
+          "FORM-3A": 154
+        }
+      },
+      {
+        "file": "ONTIME.TD.202303.REL01.03MAY2023.zip",
+        "raw_rows": 616248,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 616244,
+        "duplicates": 4,
+        "valid": 606915,
+        "cancelled": 7857,
+        "diverted": 1472,
+        "fly_return_cancelled": 96,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 580318,
+          "FORM-2A": 35780,
+          "FORM-3A": 146
+        }
+      },
+      {
+        "file": "ONTIME.TD.202304.REL01.05JUN2023.ZIP",
+        "raw_rows": 596680,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 596676,
+        "duplicates": 4,
+        "valid": 584624,
+        "cancelled": 10323,
+        "diverted": 1729,
+        "fly_return_cancelled": 69,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 561437,
+          "FORM-2A": 35189,
+          "FORM-3A": 50
+        }
+      },
+      {
+        "file": "ONTIME.TD.202305.REL01.05JUL2023.zip",
+        "raw_rows": 616636,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 616632,
+        "duplicates": 4,
+        "valid": 611465,
+        "cancelled": 3835,
+        "diverted": 1332,
+        "fly_return_cancelled": 38,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 579954,
+          "FORM-2A": 36636,
+          "FORM-3A": 42
+        }
+      },
+      {
+        "file": "ONTIME.TD.202306.REL01.03AUG2023.zip",
+        "raw_rows": 613694,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 613686,
+        "duplicates": 8,
+        "valid": 598357,
+        "cancelled": 12965,
+        "diverted": 2364,
+        "fly_return_cancelled": 90,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 577254,
+          "FORM-2A": 36243,
+          "FORM-3A": 189
+        }
+      },
+      {
+        "file": "ONTIME.TD.202307.REL01.31AUG2023.zip",
+        "raw_rows": 638998,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 638995,
+        "duplicates": 3,
+        "valid": 620780,
+        "cancelled": 15875,
+        "diverted": 2340,
+        "fly_return_cancelled": 48,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 601863,
+          "FORM-2A": 37100,
+          "FORM-3A": 32
+        }
+      },
+      {
+        "file": "ONTIME.TD.202308.REL01.02OCT2023.zip",
+        "raw_rows": 640240,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 640236,
+        "duplicates": 4,
+        "valid": 628954,
+        "cancelled": 9475,
+        "diverted": 1807,
+        "fly_return_cancelled": 38,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 602983,
+          "FORM-2A": 37163,
+          "FORM-3A": 90
+        }
+      },
+      {
+        "file": "ONTIME.TD.202309.REL01.02NOV2023.zip",
+        "raw_rows": 604717,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 604717,
+        "duplicates": 0,
+        "valid": 595744,
+        "cancelled": 7494,
+        "diverted": 1479,
+        "fly_return_cancelled": 43,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 569338,
+          "FORM-2A": 35334,
+          "FORM-3A": 45
+        }
+      },
+      {
+        "file": "ONTIME.TD.202310.REL01.06DEC2023.zip",
+        "raw_rows": 635569,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 635567,
+        "duplicates": 2,
+        "valid": 632473,
+        "cancelled": 2219,
+        "diverted": 875,
+        "fly_return_cancelled": 34,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 598966,
+          "FORM-2A": 36477,
+          "FORM-3A": 124
+        }
+      },
+      {
+        "file": "ONTIME.TD.202311.REL01.04JAN2024.zip",
+        "raw_rows": 599872,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 599870,
+        "duplicates": 2,
+        "valid": 598381,
+        "cancelled": 883,
+        "diverted": 606,
+        "fly_return_cancelled": 21,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 563775,
+          "FORM-2A": 36007,
+          "FORM-3A": 88
+        }
+      },
+      {
+        "file": "ONTIME.TD.202312.REL01.31JAN2024.zip",
+        "raw_rows": 606247,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 606244,
+        "duplicates": 3,
+        "valid": 602501,
+        "cancelled": 2488,
+        "diverted": 1255,
+        "fly_return_cancelled": 85,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 570391,
+          "FORM-2A": 35786,
+          "FORM-3A": 67
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "file": "ONTIME.TD.202401.REL01.11MAR2024.zip",
+        "raw_rows": 582430,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 582428,
+        "duplicates": 2,
+        "valid": 558714,
+        "cancelled": 22077,
+        "diverted": 1637,
+        "fly_return_cancelled": 164,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 547269,
+          "FORM-2A": 35105,
+          "FORM-3A": 54
+        }
+      },
+      {
+        "file": "ONTIME.TD.202402.REL01.01APR2024.zip",
+        "raw_rows": 552694,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 552693,
+        "duplicates": 1,
+        "valid": 548429,
+        "cancelled": 3254,
+        "diverted": 1010,
+        "fly_return_cancelled": 56,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 519220,
+          "FORM-2A": 33433,
+          "FORM-3A": 40
+        }
+      },
+      {
+        "file": "ONTIME.TD.202403.REL02.23MAY2024.zip",
+        "raw_rows": 628796,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 628790,
+        "duplicates": 6,
+        "valid": 622080,
+        "cancelled": 5381,
+        "diverted": 1329,
+        "fly_return_cancelled": 42,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 591761,
+          "FORM-2A": 36980,
+          "FORM-3A": 49
+        }
+      },
+      {
+        "file": "ONTIME.TD.202404.REL01.29MAY2024.zip",
+        "raw_rows": 619929,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 619923,
+        "duplicates": 6,
+        "valid": 614340,
+        "cancelled": 4228,
+        "diverted": 1355,
+        "fly_return_cancelled": 40,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 582179,
+          "FORM-2A": 37688,
+          "FORM-3A": 56
+        }
+      },
+      {
+        "file": "ONTIME.TD.202405.REL02.24JUL2024.zip",
+        "raw_rows": 649440,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 649437,
+        "duplicates": 3,
+        "valid": 637694,
+        "cancelled": 9300,
+        "diverted": 2443,
+        "fly_return_cancelled": 24,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 609740,
+          "FORM-2A": 39675,
+          "FORM-3A": 22
+        }
+      },
+      {
+        "file": "ONTIME.TD.202406.REL01.06AUG2024.zip",
+        "raw_rows": 651831,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 651813,
+        "duplicates": 18,
+        "valid": 641379,
+        "cancelled": 8329,
+        "diverted": 2105,
+        "fly_return_cancelled": 35,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 611114,
+          "FORM-2A": 40641,
+          "FORM-3A": 58
+        }
+      },
+      {
+        "file": "ONTIME.TD.202407.REL01.03SEP2024.zip",
+        "raw_rows": 676820,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 676814,
+        "duplicates": 6,
+        "valid": 654801,
+        "cancelled": 19581,
+        "diverted": 2432,
+        "fly_return_cancelled": 47,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 634607,
+          "FORM-2A": 42155,
+          "FORM-3A": 52
+        }
+      },
+      {
+        "file": "ONTIME.TD.202408.REL01.02OCT2024.zip",
+        "raw_rows": 660645,
+        "invalid_key_rows": 1,
+        "deduplicated_rows": 660639,
+        "duplicates": 5,
+        "valid": 645030,
+        "cancelled": 13435,
+        "diverted": 2174,
+        "fly_return_cancelled": 49,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 619019,
+          "FORM-2A": 41604,
+          "FORM-3A": 16
+        }
+      },
+      {
+        "file": "ONTIME.TD.202409.REL01.29OCT2024.zip",
+        "raw_rows": 621662,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 621649,
+        "duplicates": 13,
+        "valid": 617040,
+        "cancelled": 3670,
+        "diverted": 939,
+        "fly_return_cancelled": 26,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 582609,
+          "FORM-2A": 39022,
+          "FORM-3A": 18
+        }
+      },
+      {
+        "file": "ONTIME.TD.202410.REL01.09DEC2024.zip",
+        "raw_rows": 656297,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 656285,
+        "duplicates": 12,
+        "valid": 649222,
+        "cancelled": 6316,
+        "diverted": 747,
+        "fly_return_cancelled": 26,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 615485,
+          "FORM-2A": 40777,
+          "FORM-3A": 23
+        }
+      },
+      {
+        "file": "ONTIME.TD.202411.REL01.07JAN2025.zip",
+        "raw_rows": 614620,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 614610,
+        "duplicates": 10,
+        "valid": 610885,
+        "cancelled": 2817,
+        "diverted": 908,
+        "fly_return_cancelled": 38,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 575394,
+          "FORM-2A": 39186,
+          "FORM-3A": 30
+        }
+      },
+      {
+        "file": "ONTIME.TD.202412.REL01.10FEB2025.zip",
+        "raw_rows": 632035,
+        "invalid_key_rows": 0,
+        "deduplicated_rows": 632022,
+        "duplicates": 13,
+        "valid": 625613,
+        "cancelled": 4657,
+        "diverted": 1752,
+        "fly_return_cancelled": 130,
+        "missing_arrival_delay": 0,
+        "forms": {
+          "FORM-1": 590568,
+          "FORM-2A": 41355,
+          "FORM-3A": 99
+        }
+      }
+    ]
+  },
+  "holdout_min": 6,
+  "holdout_median": 1431.0,
+  "holdout_max": 4843,
+  "holdout_under_200": [
+    "32457_32575_SFO_BUR_WN",
+    "32457_32575_SFO_LAX_B6",
+    "32457_32575_SJC_LAX_AA",
+    "32575_32457_BUR_SFO_WN",
+    "32575_32457_LAX_SFO_B6",
+    "32575_32457_LAX_SJC_AA",
+    "31703_32467_EWR_MIA_B6",
+    "32467_31703_MIA_EWR_B6",
+    "32211_32575_LAS_LAX_B6",
+    "32575_32211_LAX_LAS_B6",
+    "31454_31703_MCO_LGA_F9",
+    "31703_31454_LGA_MCO_F9",
+    "30397_30852_ATL_IAD_WN",
+    "30852_30397_IAD_ATL_WN",
+    "30977_30852_MDW_IAD_WN",
+    "32467_30397_MIA_ATL_NK",
+    "30397_32467_ATL_MIA_NK"
+  ],
+  "policy": "No options changed in response to holdout counts"
+}
