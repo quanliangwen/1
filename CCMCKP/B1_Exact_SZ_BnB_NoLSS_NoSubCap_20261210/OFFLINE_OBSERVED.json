@@ -1,0 +1,105 @@
+{
+  "utc": "2026-12-10T00:42:14.996942+00:00",
+  "state": {
+    "utc": "2026-12-10T00:42:05.997725+00:00",
+    "pid": 131458,
+    "completed": 36,
+    "active": 2,
+    "auditing": 22,
+    "pending": 1140,
+    "valid": 36,
+    "peak_active": 60,
+    "available_GiB": 118.30176544189453,
+    "disk_free_GiB": 12.574378967285156,
+    "active_identities": [
+      "i38_r01",
+      "i39_r01"
+    ],
+    "first_wave_passed": false,
+    "stop_requested": false
+  },
+  "actors": [
+    {
+      "pid": 131458,
+      "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/controller_inner.py ",
+      "ppid": "1",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131858,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i14_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i14_r02.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131862,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i33_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i33_r01.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131864,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i17_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i17_r01.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131868,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i15_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i15_r01.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131870,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i34_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i34_r01.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131872,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i17_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i17_r02.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131876,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i15_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i15_r02.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 131880,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/outcomes/i19_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b1_exact_sz_bnb_nolss_nosubcap_20261210/full40_20261210/clocks/i19_r01.json ",
+      "ppid": "131458",
+      "session": 131458,
+      "tty": "0",
+      "stdin": "/dev/null"
+    }
+  ],
+  "source_pins_verified": 127,
+  "outcomes": 59,
+  "audited": 39,
+  "valid": 39,
+  "audit_errors": [],
+  "scientific_no_solution_count": 0,
+  "whole_over600": [],
+  "disk_free_GiB": 12.571067810058594,
+  "available_GiB": 118.87344741821289,
+  "controller_log_tail": ""
+}
