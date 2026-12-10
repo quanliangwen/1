@@ -1,0 +1,60 @@
+--- B1_v2_4_CustomExact/be_ro_time_budget.hpp
++++ B1_v2_4_CustomExact_NoSubCap/be_ro_time_budget.hpp
+@@ -5,7 +5,7 @@
+  static double tail(double total){return std::min(2.,total*.3);}
+  static double search_end(double total){return total-tail(total);}
+  static double remaining(double total,double elapsed){return std::max(0.,search_end(total)-elapsed);}
+- static double mip_cap(double total,double elapsed,double nominal){double r=remaining(total,elapsed);return r<=.05?0.:std::min(nominal,r);}
++ static double mip_cap(double total,double elapsed,double /*nominal*/){double r=remaining(total,elapsed);return r<=.05?0.:r;}
+  static double cdf_cap(double total,double elapsed){double r=remaining(total,elapsed);return r<=.5?0.:std::min(90.,r);}
+ };
+ }
+--- B1_v2_4_CustomExact/custom_flow.cpp
++++ B1_v2_4_CustomExact_NoSubCap/custom_flow.cpp
+@@ -23,7 +23,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_v2_4_CustomExact"},{"algorithm_version","B1_v2_4_CustomExact"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-CustomExact-rational"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"subproblem_wall_cap_policy","global_remaining_only"},{"revision","B1_v2_4_CustomExact_NoSubCap"},{"algorithm_version","B1_v2_4_CustomExact_NoSubCap"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-CustomExact-rational"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -62,7 +62,7 @@
+   mipseconds+=now()-begin;++models;
+   const auto&st=result.stats;Json log={{"model","CustomExact_Rational_MCKP"},{"radius",row.omega.get_str()},{"lambda",row.lambda.get_str()},{"kind",row.kind},
+    {"array_feasible",row.feasible},{"minimum_rounded_sum",row.minimum_rounded_sum.get_str()},{"rounded_rhs",mpq_class(row.rounded_rhs).get_str()},
+-   {"mode",guided?"FFT_GUIDED_TOPK":"PURE_LINEAR_MIN"},{"PoolSolutions",count},{"time_limit",cap},{"default_mip_limit_sec",seconds},
++   {"mode",guided?"FFT_GUIDED_TOPK":"PURE_LINEAR_MIN"},{"PoolSolutions",count},{"time_limit",cap},{"default_mip_limit_sec",nullptr},{"effective_mip_cap_sec",cap},
+    {"remaining_search_at_launch",B1FinalBudget::remaining(options.seconds,begin-started)},{"external_MIPstarts",false},{"external_ub",upper?Json(upper->get_str()):Json(nullptr)},
+    {"root_lp_feasible",result.root.feasible},{"root_lp_bound",result.root.feasible?Json(result.root.lb.get_str()):Json(nullptr)},
+    {"root_lp_beta",result.root.feasible?Json(result.root.beta.get_str()):Json(nullptr)},
+@@ -285,7 +285,7 @@
+ void CustomSearch::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_v2_4_CustomExact";
++ data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B1_v2_4_CustomExact_NoSubCap";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+--- B1_v2_4_CustomExact/custom_search.cpp
++++ B1_v2_4_CustomExact_NoSubCap/custom_search.cpp
+@@ -55,7 +55,7 @@
+ void sync_file(const fs::path&p){int f=open(p.c_str(),O_RDONLY);if(f<0||fsync(f)){if(f>=0)close(f);throw std::runtime_error("output fsync");}close(f);}
+ Json CustomSearch::save(const std::string&status){
+  fs::create_directories(options.output);Json view=be_ro_final_shortlist();
+- Json data={{"algorithm_version","B1_v2_4_CustomExact"},{"search_flow","be_ro_pure"},{"config",Json::object()},
++ Json data={{"algorithm_version","B1_v2_4_CustomExact_NoSubCap"},{"search_flow","be_ro_pure"},{"config",Json::object()},
+   {"status",be_ro_log.contains("partial")?"budget_return":status},{"seed",options.seed},{"capacity",options.capacity_text},
+   {"elapsed",now()-started},{"events",events},{"phase_records",phase_records},{"shortlist",view},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false}};
+  be_ro_save_fields(data);
+@@ -63,7 +63,7 @@
+  auto bytes=data.dump();gzFile f=gzopen(tmp.c_str(),"wb1");if(!f)throw std::runtime_error("gzopen");size_t offset=0;
+  while(offset<bytes.size()){size_t n=std::min(size_t(1024*1024),bytes.size()-offset);if(gzwrite(f,bytes.data()+offset,n)!=int(n)){gzclose(f);throw std::runtime_error("gzwrite");}offset+=n;}
+  if(gzclose(f)!=Z_OK)throw std::runtime_error("gzclose");sync_file(tmp);fs::rename(tmp,path);
+- Json result={{"algorithm_version","B1_v2_4_CustomExact"},{"status",data["status"]},{"seed",options.seed},{"capacity",options.capacity_text},
++ Json result={{"algorithm_version","B1_v2_4_CustomExact_NoSubCap"},{"subproblem_wall_cap_policy","global_remaining_only"},{"status",data["status"]},{"seed",options.seed},{"capacity",options.capacity_text},
+   {"valid_candidate",!view.empty()},{"best",view.empty()?Json(nullptr):view[0]},{"search_seconds",data["elapsed"]},
+   {"custom_exact_stats",be_ro_log["custom_exact_stats"]},{"lss_called",false},{"eval_mode","fft_plus_exact_cdf_only"},{"historical_solution_inputs",false}};
+  auto rpath=options.output/"RESULT.json";{std::ofstream o(rpath);o<<result.dump();o.flush();}sync_file(rpath);int dir=open(options.output.c_str(),O_RDONLY|O_DIRECTORY);if(dir>=0){fsync(dir);close(dir);}return result;
