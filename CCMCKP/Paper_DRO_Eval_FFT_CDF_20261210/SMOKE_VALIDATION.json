@@ -1,0 +1,401 @@
+{
+  "technical_pass": true,
+  "terminal": 12,
+  "valid": 6,
+  "over600": 0,
+  "rows": [
+    {
+      "identity": "ji_exact_i02_r01",
+      "rc": 0,
+      "whole": 1.2136100039933808,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 15.066148064375835,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              12,
+              4,
+              5
+            ],
+            "risk_fraction": "1080863910568919/139811964778328604",
+            "lambda_fraction": "9007199254740992/34952991194582151",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 1.2136100039933808,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "33925949404315865/2251799813685248",
+        "selection": [
+          12,
+          4,
+          5
+        ],
+        "first_returned_cost_seconds": 1.1598694720014464,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.019447755010332912
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i02_r01",
+      "rc": 1,
+      "whole": 0.17500937200384215,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_milp_infeasible",
+        "cdf_certificates_recomputed": 0,
+        "fft_recomputed": 0,
+        "dual_witnesses_verified": 0,
+        "strict_risk_evidence": [],
+        "whole_seconds": 0.17500937200384215,
+        "dro_status": "infeasible",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.01075932699313853
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "ji_exact_i22_r01",
+      "rc": 1,
+      "whole": 1.08934846399643,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_solution_exact_cdf_infeasible",
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              9,
+              13,
+              11
+            ],
+            "risk_fraction": "1080863910568919/227334663409196512",
+            "lambda_fraction": "1125899906842624/7104208231537391",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 1.08934846399643,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.014617203996749595
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i22_r01",
+      "rc": 0,
+      "whole": 0.14538530001300387,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 22.7297181618936,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              3,
+              10,
+              5
+            ],
+            "risk_fraction": "10165987397971902829977796433838389924054386781/1040888765889304889076761457802559890091818352640",
+            "lambda_fraction": "2251799813685248/27370548469793963",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.14538530001300387,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "51182775122070205/2251799813685248",
+        "selection": [
+          3,
+          10,
+          5
+        ],
+        "first_returned_cost_seconds": 0.09789662600087468,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.07030356100585777
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "ji_exact_i02_r02",
+      "rc": 0,
+      "whole": 0.8588523810030892,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 15.066148064375835,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              12,
+              4,
+              5
+            ],
+            "risk_fraction": "1080863910568919/139811964778328604",
+            "lambda_fraction": "9007199254740992/34952991194582151",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.8588523810030892,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "33925949404315865/2251799813685248",
+        "selection": [
+          12,
+          4,
+          5
+        ],
+        "first_returned_cost_seconds": 0.8119630059954943,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.01052780899044592
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i02_r02",
+      "rc": 1,
+      "whole": 0.13280379300704226,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_milp_infeasible",
+        "cdf_certificates_recomputed": 0,
+        "fft_recomputed": 0,
+        "dual_witnesses_verified": 0,
+        "strict_risk_evidence": [],
+        "whole_seconds": 0.13280379300704226,
+        "dro_status": "infeasible",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.002847734998795204
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "ji_exact_i22_r02",
+      "rc": 1,
+      "whole": 0.825024259989732,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_solution_exact_cdf_infeasible",
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              9,
+              13,
+              11
+            ],
+            "risk_fraction": "1080863910568919/227334663409196512",
+            "lambda_fraction": "1125899906842624/7104208231537391",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.825024259989732,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.011860013997647911
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i22_r02",
+      "rc": 0,
+      "whole": 0.15592512099829037,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 22.7297181618936,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              3,
+              10,
+              5
+            ],
+            "risk_fraction": "10165987397971902829977796433838389924054386781/1040888765889304889076761457802559890091818352640",
+            "lambda_fraction": "2251799813685248/27370548469793963",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.15592512099829037,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "51182775122070205/2251799813685248",
+        "selection": [
+          3,
+          10,
+          5
+        ],
+        "first_returned_cost_seconds": 0.09940728700894397,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.017724757999530993
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "ji_exact_i02_r03",
+      "rc": 0,
+      "whole": 0.8177583640062949,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 15.066148064375835,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              12,
+              4,
+              5
+            ],
+            "risk_fraction": "1080863910568919/139811964778328604",
+            "lambda_fraction": "9007199254740992/34952991194582151",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.8177583640062949,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "33925949404315865/2251799813685248",
+        "selection": [
+          12,
+          4,
+          5
+        ],
+        "first_returned_cost_seconds": 0.7824743840028532,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.01108972700603772
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i02_r03",
+      "rc": 1,
+      "whole": 0.15570972400018945,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_milp_infeasible",
+        "cdf_certificates_recomputed": 0,
+        "fft_recomputed": 0,
+        "dual_witnesses_verified": 0,
+        "strict_risk_evidence": [],
+        "whole_seconds": 0.15570972400018945,
+        "dro_status": "infeasible",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.0029452980088535696
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "ji_exact_i22_r03",
+      "rc": 1,
+      "whole": 0.9987730599968927,
+      "audit": {
+        "valid": false,
+        "errors": [],
+        "cost": null,
+        "scientific_failure": "dro_solution_exact_cdf_infeasible",
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              9,
+              13,
+              11
+            ],
+            "risk_fraction": "1080863910568919/227334663409196512",
+            "lambda_fraction": "1125899906842624/7104208231537391",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.9987730599968927,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "audit_seconds": 0.01159695400565397
+      },
+      "log_tail": ""
+    },
+    {
+      "identity": "paper_literal_i22_r03",
+      "rc": 0,
+      "whole": 0.13460025399399456,
+      "audit": {
+        "valid": true,
+        "errors": [],
+        "cost": 22.7297181618936,
+        "scientific_failure": null,
+        "cdf_certificates_recomputed": 1,
+        "fft_recomputed": 1,
+        "dual_witnesses_verified": 1,
+        "strict_risk_evidence": [
+          {
+            "selection": [
+              3,
+              10,
+              5
+            ],
+            "risk_fraction": "10165987397971902829977796433838389924054386781/1040888765889304889076761457802559890091818352640",
+            "lambda_fraction": "2251799813685248/27370548469793963",
+            "strict_le_epsilon": true
+          }
+        ],
+        "whole_seconds": 0.13460025399399456,
+        "dro_status": "optimal",
+        "model_stage1_rows": 30,
+        "exact_cost": "51182775122070205/2251799813685248",
+        "selection": [
+          3,
+          10,
+          5
+        ],
+        "first_returned_cost_seconds": 0.08915754698682576,
+        "exact_cdf_lo": 1.0,
+        "exact_cdf_hi": 1.0,
+        "audit_seconds": 0.010976994002703577
+      },
+      "log_tail": ""
+    }
+  ]
+}
