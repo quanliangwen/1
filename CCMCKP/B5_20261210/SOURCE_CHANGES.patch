@@ -1,0 +1,118 @@
+--- SZ/be_ro_linear.cpp
++++ B5/be_ro_linear.cpp
+@@ -1,5 +1,5 @@
+ #include "be_ro_linear.hpp"
+-#include "exact_mckp_sz_bnb.hpp"
++#include "exact_mckp_pisinger_mcknap.hpp"
+ namespace s10 {
+ struct BELinearSolver::Impl {
+  const Instance&d;int seed;
+@@ -11,22 +11,36 @@
+    {"cost_cutoff",std::isfinite(cutoff)?Json(cutoff):Json(nullptr)},
+    {"array_feasible",r.feasible},{"minimum_rounded_sum",r.minimum_rounded_sum.get_str()},
+    {"rounded_rhs",mpq_class(r.rounded_rhs).get_str()},{"returned_rows",Json::array()},
+-   {"subproblem_solver","SinhaZoltners_1979_Exact_BnB"},{"commercial_solver_used",false},
++   {"subproblem_solver","Pisinger_1995_Minimal_Expanding_Core_MCKNAP"},{"commercial_solver_used",false},
+    {"objective_arithmetic","exact sum of represented binary64 costs"},{"pool_tie_break","exact cost then lexicographic vector"},
+    {"LP_domain","safe weight-filtered integer domain; convex-hull relaxation"},{"global_CCMCKP_optimality_claim",false}};
+   if(!r.feasible){log["skipped"]="row_array_infeasible";return {};}
+   std::optional<mpq_class>cut;if(std::isfinite(cutoff))cut=mpq_class(cutoff);
+   const double left=std::max(0.,std::min(seconds-(now()-begin),budget_left()));
+   auto clean=[&](const Selection&s){auto p=r.proof(s);return p["row_feasible"].get<bool>()&&!excluded.count(s)&&(!std::isfinite(cutoff)||d.cost_of(s)<=cutoff);};
+-  const auto result=exact_mckp_sz::solve(d.groups,d.costs,r.rounded,r.rounded_rhs,count,left,excluded,cut,clean,[](){return budget_left()<=0;});
++  // Outward-rounded row feasibility implies the original rational row.
++  // A finite model-cost cutoff additionally needs the original double-sum
++  // predicate; disable K-dominance whenever that arbitrary predicate is used.
++  std::function<bool(const Selection&)>filter;if(std::isfinite(cutoff))filter=clean;
++  const auto result=exact_mckp_pisinger::solve(d.groups,d.costs,r.rounded,r.rounded_rhs,count,left,excluded,cut,filter,[](){return budget_left()<=0;});
+   Groups found;Json exact_costs=Json::array();
+   for(const auto&z:result.sols){d.validate(z.selection);auto p=r.proof(z.selection);p["selection"]=z.selection;p["kept"]=clean(z.selection);p["objective_exact"]=z.cost.get_str();
+-   log["returned_rows"].push_back(p);if(!p["kept"].get<bool>())throw std::logic_error("SZ returned invalid row");found.push_back(z.selection);exact_costs.push_back(z.cost.get_str());}
++   log["returned_rows"].push_back(p);if(!p["kept"].get<bool>())throw std::logic_error("B5 returned invalid row");found.push_back(z.selection);exact_costs.push_back(z.cost.get_str());}
+   std::sort(found.begin(),found.end(),[&](const Selection&a,const Selection&b){return std::make_pair(d.cost_of(a),a)<std::make_pair(d.cost_of(b),b);});
+   log["start_absolute"]=begin;log["whole_subproblem_seconds"]=now()-begin;
+   log["solver_status"]=result.timed_out?"TIME_LIMIT":result.sols.empty()?"INFEASIBLE":"OPTIMAL_TOPK";
+   log["timed_out"]=result.timed_out;log["search_exhausted"]=result.search_exhausted;log["topk_complete"]=result.search_exhausted;
+   log["nodes_visited"]=result.nodes_visited;log["LP_solves"]=result.lp_solves;log["bound_prunes"]=result.bound_prunes;log["weight_prunes"]=result.weight_prunes;log["excluded_leaves"]=result.excluded_leaves;
++  log["pisinger_core_size_reached"]=result.core_size_reached;log["pisinger_peak_core_states"]=result.peak_core_states;
++  log["pisinger_early_core_stopped"]=result.early_core_stopped;log["pisinger_used_bnb_handoff"]=result.used_bnb_handoff;
++  log["core_states_generated"]=result.core_states_generated;log["dominance_prunes"]=result.dominance_prunes;
++  log["max_core_states"]=result.max_core_states;log["dominance_rank"]=result.dominance_rank;log["k_dominance_enabled"]=result.k_dominance_enabled;
++  log["partition_rounds"]=result.partition_rounds;log["partition_edges"]=result.partition_edges;
++  log["beta_star_exact"]=result.beta_star?Json(result.beta_star->get_str()):Json(nullptr);
++  log["LP_anchor"]=result.lp_anchor;log["LP_fractional_group"]=result.fractional_group;log["LP_fractional_heavy_item"]=result.fractional_heavy_item;
++  log["core_expansion_order"]=result.core_order;log["core_gap_exact"]=Json::array();for(const auto&v:result.core_gaps)log["core_gap_exact"].push_back(v.get_str());
++  log["early_stop_gap_exact"]=result.early_stop_gap?Json(result.early_stop_gap->get_str()):Json(nullptr);
++  log["early_stop_cutoff_exact"]=result.early_stop_cutoff?Json(result.early_stop_cutoff->get_str()):Json(nullptr);
+   log["solutions_retained"]=result.sols.size();log["distinct_returned"]=found.size();log["row_rejected"]=0;log["exact_ordered_pool_costs"]=exact_costs;
+   log["proven_row_infeasible"]=result.search_exhausted&&found.empty();log["optimal_status"]=result.search_exhausted&&!found.empty();
+   log["root_LP_bound_exact"]=result.root_lp_bound?Json(result.root_lp_bound->get_str()):Json(nullptr);
+--- SZ/be_ro_search.cpp
++++ B5/be_ro_search.cpp
+@@ -22,7 +22,7 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B1_Exact_SZ_BnB_NoLSS"},{"algorithm_version","B1_Exact_SZ_BnB_NoLSS"},{"subproblem_solver","SinhaZoltners_1979_Exact_BnB"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-Exact-SZ-BnB-NoLSS-FFT-CDF"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"revision","B5"},{"algorithm_version","B5"},{"subproblem_solver","Pisinger_1995_Minimal_Expanding_Core_MCKNAP"},{"subproblem_wall_cap_policy","global_remaining_only"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B5-Pisinger-Core-NoLSS-NoSubCap-FFT-CDF"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+   {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+@@ -46,7 +46,7 @@
+  auto query=[&](const BELinearRow&row,int count,const std::string&phase,bool exclude,double seconds=1.){
+   check_budget();const double begin=now();const double cap=B1FinalBudget::mip_cap(options.seconds,begin-started,seconds);if(cap<=0)throw BudgetExpired();
+   Json log;auto found=solver.solve(row,cap,count,exclude?tried:std::set<Selection>{},kth()-1e-6,log);
+-  log["default_mip_limit_sec"]=seconds;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
++  log["default_mip_limit_sec"]=nullptr;log["effective_mip_cap_sec"]=cap;log["remaining_search_at_launch"]=B1FinalBudget::remaining(options.seconds,begin-started);
+   mipseconds+=now()-begin;if(row.feasible)++models;
+   log["start"]=begin-started;log["finish"]=now()-started;log["phase"]=phase;log["metric_tag"]=active_metric;
+   log["returned"]=Json::array();log["archive_processing_complete"]=false;Groups good;std::map<Selection,Json>new_proofs;
+@@ -260,7 +260,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["algorithm_version"]="B1_Exact_SZ_BnB_NoLSS";data["subproblem_solver"]="SinhaZoltners_1979_Exact_BnB";
++ data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B5";data["subproblem_solver"]="Pisinger_1995_Minimal_Expanding_Core_MCKNAP";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+--- SZ/be_ro_time_budget.hpp
++++ B5/be_ro_time_budget.hpp
+@@ -5,7 +5,7 @@
+  static double tail(double total){return std::min(2.,total*.3);}
+  static double search_end(double total){return total-tail(total);}
+  static double remaining(double total,double elapsed){return std::max(0.,search_end(total)-elapsed);}
+- static double mip_cap(double total,double elapsed,double nominal){double r=remaining(total,elapsed);return r<=.05?0.:std::min(nominal,r);}
++ static double mip_cap(double total,double elapsed,double /*nominal*/){double r=remaining(total,elapsed);return r<=.05?0.:r;}
+  static double cdf_cap(double total,double elapsed){double r=remaining(total,elapsed);return r<=.5?0.:std::min(90.,r);}
+ };
+ }
+--- SZ/main.cpp
++++ B5/main.cpp
+@@ -182,7 +182,7 @@
+         Json metadata = {{"schema", "S10_raw_constraint_portfolio_worker"}, {"elapsed", elapsed},
+             {"load_seconds",load_seconds},{"startup_until_search_seconds",search_started-started},
+             {"within_budget", elapsed <= seconds}, {"selected", raw.at("selected")},
+-            {"seed", seed}, {"budget", seconds}, {"backend", "sz_bnb"}, {"local_phases", local},
++            {"seed", seed}, {"budget", seconds}, {"backend", "pisinger_core"}, {"local_phases", local},
+             {"search_flow", search_flow}, {"ellipsoid_gamma", gamma}, {"ellipsoid_slice", slice},
+             {"phase_records", search.phase_records}, {"input_sha256", input_hashes}};
+         write_json(output / "S10_search.run.json", metadata);
+@@ -195,7 +195,7 @@
+             if(mpz_class(cert.at("lower_numerator").get<std::string>())*100 < mpz_class(cert.at("denominator").get<std::string>())*99)
+                 throw std::logic_error("Exact CDF final invariant violated");
+             Json result={{"schema","B1_FFT_CDF_only_v1"},{"status","completed"},{"valid",true},
+-                {"algorithm_version","B1_Exact_SZ_BnB_NoLSS"},{"subproblem_solver","SinhaZoltners_1979_Exact_BnB"},{"backend","sz_bnb"},{"eval_mode","fft_plus_exact_cdf_only"},
++                {"algorithm_version","B5"},{"subproblem_wall_cap_policy","global_remaining_only"},{"subproblem_solver","Pisinger_1995_Minimal_Expanding_Core_MCKNAP"},{"backend","pisinger_core"},{"eval_mode","fft_plus_exact_cdf_only"},
+                 {"lss_called",false},{"lss_evaluation_calls",0},{"LSS_finalization_seconds",0.},
+                 {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"final_lss_enforced",false},
+                 {"certificate_scope","nominal_empirical_product_probability"},{"real_probability_reporting",false},
+@@ -234,7 +234,7 @@
+             result["LSS_finalization_seconds"]=now()-lss_started;
+             result["clock_policy"]="launch_to_exit_total_wall";
+             result["total_budget_seconds"]=seconds;
+-            result["backend"] = "sz_bnb";
++            result["backend"] = "pisinger_core";
+             result["local_phases"] = local;
+             result["arm"] = search_flow == "frontier_mitm" ?
+                 (local == "none" ? "G_NONE" : "gurobi_" + local) : "EGS_OA_" + local;

@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "core_unit": {
+    "pass": true,
+    "exact_topk_vs_enumeration_cases": 349,
+    "exact_LP_vs_vertex_checks": 284,
+    "forced_handoff_checks": 53,
+    "core_early_stop_checks": 94,
+    "ties_exclusions_cutoff_filters_one_ULP_negative_coefficients_and_zero_budget": true,
+    "no_probability_or_benchmark_runs": true
+  },
+  "budget_boundary_checks_passed": 88,
+  "same_SHA_budget_checks_reused": true,
+  "no_Gurobi_link": true
+}

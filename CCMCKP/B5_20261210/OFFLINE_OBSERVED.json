@@ -1,0 +1,443 @@
+{
+  "utc": "2026-12-10T01:11:35.561644+00:00",
+  "state": {
+    "utc": "2026-12-10T01:11:27.229747+00:00",
+    "pid": 141320,
+    "completed": 0,
+    "active": 60,
+    "auditing": 0,
+    "pending": 1140,
+    "valid": 0,
+    "peak_active": 60,
+    "available_GiB": 116.2111587524414,
+    "disk_free_GiB": 11.235008239746094,
+    "active_identities": [
+      "i01_r01",
+      "i02_r01",
+      "i03_r01",
+      "i04_r01",
+      "i05_r01",
+      "i06_r01",
+      "i07_r01",
+      "i08_r01",
+      "i09_r01",
+      "i10_r01",
+      "i11_r01",
+      "i12_r01",
+      "i13_r01",
+      "i14_r01",
+      "i15_r01",
+      "i16_r01",
+      "i17_r01",
+      "i18_r01",
+      "i19_r01",
+      "i20_r01",
+      "i21_r01",
+      "i22_r01",
+      "i23_r01",
+      "i24_r01",
+      "i25_r01",
+      "i26_r01",
+      "i27_r01",
+      "i28_r01",
+      "i29_r01",
+      "i30_r01",
+      "i31_r01",
+      "i32_r01",
+      "i33_r01",
+      "i34_r01",
+      "i35_r01",
+      "i36_r01",
+      "i37_r01",
+      "i38_r01",
+      "i39_r01",
+      "i40_r01",
+      "i01_r02",
+      "i02_r02",
+      "i03_r02",
+      "i04_r02",
+      "i05_r02",
+      "i06_r02",
+      "i07_r02",
+      "i08_r02",
+      "i09_r02",
+      "i10_r02",
+      "i11_r02",
+      "i12_r02",
+      "i13_r02",
+      "i14_r02",
+      "i15_r02",
+      "i16_r02",
+      "i17_r02",
+      "i18_r02",
+      "i19_r02",
+      "i20_r02"
+    ],
+    "first_wave_passed": false,
+    "stop_requested": false
+  },
+  "actors": [
+    {
+      "pid": 141320,
+      "cmdline": "python3 -u /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/controller_inner.py ",
+      "ppid": "1",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141366,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.297182692 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i16_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141366,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141368,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i16_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141366",
+      "session": 141366,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141372,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.31319642 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i18_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141372,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141374,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i18_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141372",
+      "session": 141372,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141375,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.320974343 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i19_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141375,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141377,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141375",
+      "session": 141375,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141378,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.328523141 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i20_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141378,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141380,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i20_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141378",
+      "session": 141378,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141420,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.460718938 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i33_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i33_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141420,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141424,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_20_10_500_ --capacity 43.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i33_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141420",
+      "session": 141420,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141428,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.48454305 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i35_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141428,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141430,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141428",
+      "session": 141428,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141431,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.497193765 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i36_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141431,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141433,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 70.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i36_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141431",
+      "session": 141431,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141434,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.509328447 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i37_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141434,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141436,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 85.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i37_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141434",
+      "session": 141434,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141437,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.521860848 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i38_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141437,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141439,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_40_10_500_ --capacity 95.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i38_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141437",
+      "session": 141437,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141440,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.532926433 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i39_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141440,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141442,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 91.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i39_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141440",
+      "session": 141440,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141444,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.545791763 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i40_r01.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141444,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141446,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_50_10_500_ --capacity 100.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i40_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141444",
+      "session": 141444,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141501,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.766820531 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i16_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141501,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141503,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_30_10_500_ --capacity 52.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i16_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141501",
+      "session": 141501,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141504,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.782370108 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i17_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141504,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141506,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 55.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i17_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141504",
+      "session": 141504,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141509,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.798369226 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i18_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141509,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141512,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_40_10_500_ --capacity 63.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i18_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141509",
+      "session": 141509,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141513,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.865319012 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i19_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141513,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141515,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141513",
+      "session": 141513,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141516,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/deadline_supervisor --started 94862.882376846 --limit 600 --clock /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i20_r02.json -- /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141320",
+      "session": 141516,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141518,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 75.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i20_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141516",
+      "session": 141516,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141557,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i09_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i09_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141581,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i26_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i26_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141583,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i27_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i27_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141587,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i28_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i28_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141590,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i29_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i29_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141593,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i30_r01.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i30_r01.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141599,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141377",
+      "session": 141375,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141602,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/LAB_50_10_500_ --capacity 63.0 --seed 1386102 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i19_r02 --seconds 600 --rep 2 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141515",
+      "session": 141513,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141603,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i01_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i01_r02.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141604,
+      "cmdline": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/build/ccmckp_s10 --instance /home/junhao/quan/parallel_test_solver/CCMKCP/benchmark/APP_30_10_500_ --capacity 58.0 --seed 1386101 --out /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/runs/i35_r01 --seconds 600 --rep 1 --search-flow be_ro_pure --local-phases none --cases /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/CASES.json --manifest /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/source/BENCHMARK_MANIFEST.json ",
+      "ppid": "141430",
+      "session": 141428,
+      "tty": "0",
+      "stdin": "/dev/null"
+    },
+    {
+      "pid": 141607,
+      "cmdline": "python3 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/audit_inner.py /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/outcomes/i02_r02.json /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210 /home/junhao/quan/parallel_test_solver/CCMKCP/work/b5_pisinger_mcknap_20261210/full40_20261210/clocks/i02_r02.json ",
+      "ppid": "141320",
+      "session": 141320,
+      "tty": "0",
+      "stdin": "/dev/null"
+    }
+  ],
+  "source_pins_verified": 132,
+  "outcomes": 43,
+  "audited": 12,
+  "valid": 12,
+  "audit_errors": [],
+  "scientific_no_solution_count": 0,
+  "whole_over600": [],
+  "disk_free_GiB": 11.237483978271484,
+  "available_GiB": 113.9583625793457,
+  "controller_log_tail": ""
+}
