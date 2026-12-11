@@ -1,0 +1,845 @@
+{
+  "csv_files": 1205,
+  "processed_function_tables": 546,
+  "primary_function_tables": 457,
+  "primary_function_rows": 192010,
+  "workflow_or_microbenchmark_directories": [
+    "6100.1000-genome",
+    "6101.1000-genome-individuals-10",
+    "6101.1000-genome-individuals-20",
+    "620.func-invo",
+    "6200.trip-booking",
+    "630.parallel-sleep",
+    "631.parallel-download",
+    "640.selfish-detour",
+    "650.vid",
+    "660.map-reduce",
+    "670.auth",
+    "680.excamera",
+    "690.ml"
+  ],
+  "application_2024_burst_matrix": [
+    {
+      "benchmark": "6100.1000-genome",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 5,
+      "functions": [
+        {
+          "function": "frequency",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 1080,
+              "billing_complete_samples": 1080,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 192,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 1152,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "individuals",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 900,
+              "billing_complete_samples": 900,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 160,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 960,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "individuals_merge",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 32,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 192,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "mutation_overlap",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 1080,
+              "billing_complete_samples": 1080,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 192,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 1152,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "sifting",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 32,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 192,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "6200.trip-booking",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 6,
+      "functions": [
+        {
+          "function": "cancel_flight",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "cancel_hotel",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "cancel_rental",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "reserve_flight",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "reserve_hotel",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "reserve_rental",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 60,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "650.vid",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 3,
+      "functions": [
+        {
+          "function": "analyse",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 360,
+              "billing_complete_samples": 360,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 360,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 414,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "decode",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 207,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "summarize",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 2048.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 2048,
+              "valid_samples": 207,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "660.map-reduce",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 4,
+      "functions": [
+        {
+          "function": "map",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 540,
+              "billing_complete_samples": 540,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 540,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 540,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "reduce",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 900,
+              "billing_complete_samples": 900,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "shuffle",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "split",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "670.auth",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 1,
+      "functions": [
+        {
+          "function": "auth",
+          "reported_alternatives": 5,
+          "billing_verified_alternatives": 2,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 128.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 128,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "680.excamera",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 4,
+      "functions": [
+        {
+          "function": "encode",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 900,
+              "billing_complete_samples": 900,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "rebase",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 900,
+              "billing_complete_samples": 900,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "reencode",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 900,
+              "billing_complete_samples": 900,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 900,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "split",
+          "reported_alternatives": 3,
+          "billing_verified_alternatives": 1,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 256.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 256,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark": "690.ml",
+      "input_variant": "default",
+      "campaign": "2024",
+      "protocol": "burst",
+      "function_types": 2,
+      "functions": [
+        {
+          "function": "generate",
+          "reported_alternatives": 5,
+          "billing_verified_alternatives": 2,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 1024.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "aws",
+              "memory_mb": 512.0,
+              "valid_samples": 180,
+              "billing_complete_samples": 180,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 1024,
+              "valid_samples": 180,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 512,
+              "valid_samples": 209,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        },
+        {
+          "function": "train",
+          "reported_alternatives": 5,
+          "billing_verified_alternatives": 2,
+          "options": [
+            {
+              "provider": "aws",
+              "memory_mb": 1024.0,
+              "valid_samples": 360,
+              "billing_complete_samples": 360,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "aws",
+              "memory_mb": 512.0,
+              "valid_samples": 360,
+              "billing_complete_samples": 360,
+              "memory_evidence": "billing"
+            },
+            {
+              "provider": "azure",
+              "memory_mb": null,
+              "valid_samples": 360,
+              "billing_complete_samples": 0,
+              "memory_evidence": "managed_platform"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 1024,
+              "valid_samples": 360,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            },
+            {
+              "provider": "gcp",
+              "memory_mb": 512,
+              "valid_samples": 418,
+              "billing_complete_samples": 0,
+              "memory_evidence": "filename_only_not_billing_verified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "billing_by_provider": {
+    "aws": {
+      "rows": 74743,
+      "billing_complete": 74405
+    },
+    "azure": {
+      "rows": 34219,
+      "billing_complete": 0
+    },
+    "gcp": {
+      "rows": 83048,
+      "billing_complete": 0
+    }
+  },
+  "filename_memory_mismatch_rows": 1715,
+  "direct_per_function_dollar_cost_field": false,
+  "preexisting_end_to_end_sla_field": false
+}

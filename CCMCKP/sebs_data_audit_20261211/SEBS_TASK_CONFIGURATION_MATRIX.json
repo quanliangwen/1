@@ -1,0 +1,2008 @@
+[
+  {
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/120/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "alternatives": 12,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_1536-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 195
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 198,
+        "unique_invocations": 198,
+        "valid_samples": 198,
+        "billing_complete_samples": 198
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_1536-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 236
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_128-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_2048-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 250
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_256-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 202,
+        "unique_invocations": 202,
+        "valid_samples": 202,
+        "billing_complete_samples": 202
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 198,
+        "unique_invocations": 198,
+        "valid_samples": 198,
+        "billing_complete_samples": 196
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/120/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 199,
+        "unique_invocations": 199,
+        "valid_samples": 199,
+        "billing_complete_samples": 191
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/120/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 400,
+        "unique_invocations": 400,
+        "valid_samples": 400,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "alternatives": 13,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_1536-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 247
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/120/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/120/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 297,
+        "unique_invocations": 297,
+        "valid_samples": 297,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 239,
+        "unique_invocations": 239,
+        "valid_samples": 239,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 228,
+        "unique_invocations": 228,
+        "valid_samples": 228,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 223,
+        "unique_invocations": 223,
+        "valid_samples": 223,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/120/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 218,
+        "unique_invocations": 218,
+        "valid_samples": 218,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_node/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "alternatives": 5,
+    "options": [
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_node/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "alternatives": 6,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_node/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 297,
+        "unique_invocations": 297,
+        "valid_samples": 297,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 228,
+        "unique_invocations": 228,
+        "valid_samples": 228,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 225,
+        "unique_invocations": 225,
+        "valid_samples": 225,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 201,
+        "unique_invocations": 201,
+        "valid_samples": 201,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_node/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 213,
+        "unique_invocations": 213,
+        "valid_samples": 213,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "alternatives": 6,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 227
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 235
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 199
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 299,
+        "unique_invocations": 299,
+        "valid_samples": 299,
+        "billing_complete_samples": 285
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 217
+      }
+    ]
+  },
+  {
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "alternatives": 6,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 246
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 241,
+        "unique_invocations": 241,
+        "valid_samples": 241,
+        "billing_complete_samples": 241
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_node/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 247
+      }
+    ]
+  },
+  {
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_python/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 275,
+        "unique_invocations": 275,
+        "valid_samples": 275,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "alternatives": 11,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/210_python/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 253,
+        "unique_invocations": 253,
+        "valid_samples": 253,
+        "billing_complete_samples": 245
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_128-processed.json",
+          "aws_perf_cost/210_python/perf-cost/cold_results_2048-processed.json",
+          "aws_perf_cost/210_python/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 205,
+        "unique_invocations": 205,
+        "valid_samples": 205,
+        "billing_complete_samples": 205
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_2048-processed.json",
+          "aws_perf_cost/210_python/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 239
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 196,
+        "unique_invocations": 196,
+        "valid_samples": 196,
+        "billing_complete_samples": 189
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 241,
+        "unique_invocations": 241,
+        "valid_samples": 241,
+        "billing_complete_samples": 209
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/210_python/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 301,
+        "unique_invocations": 301,
+        "valid_samples": 301,
+        "billing_complete_samples": 294
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_python/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 300,
+        "unique_invocations": 300,
+        "valid_samples": 300,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "alternatives": 12,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 247
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 245
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 245
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/210_python/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 245
+      },
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/210_python/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 346,
+        "unique_invocations": 346,
+        "valid_samples": 346,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 237,
+        "unique_invocations": 237,
+        "valid_samples": 237,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 223,
+        "unique_invocations": 223,
+        "valid_samples": 223,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/210_python/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/311/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 304,
+        "unique_invocations": 304,
+        "valid_samples": 304,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "alternatives": 10,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/311/perf-cost/cold_results_1536-processed.json"
+        ],
+        "rows": 201,
+        "unique_invocations": 201,
+        "valid_samples": 201,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_1536-processed.json",
+          "aws_perf_cost/311/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 198,
+        "unique_invocations": 198,
+        "valid_samples": 198,
+        "billing_complete_samples": 197
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 199,
+        "unique_invocations": 199,
+        "valid_samples": 199,
+        "billing_complete_samples": 199
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_256-processed.json",
+          "aws_perf_cost/311/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 201,
+        "unique_invocations": 201,
+        "valid_samples": 201,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/311/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 250
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/311/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 300,
+        "unique_invocations": 300,
+        "valid_samples": 300,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "alternatives": 11,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_1536-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/311/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/311/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 500,
+        "unique_invocations": 500,
+        "valid_samples": 500,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 232,
+        "unique_invocations": 232,
+        "valid_samples": 232,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/311/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/411/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 262,
+        "unique_invocations": 262,
+        "valid_samples": 262,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "alternatives": 8,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/cold_results_1536-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 237,
+        "unique_invocations": 237,
+        "valid_samples": 237,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/411/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 600,
+        "unique_invocations": 600,
+        "valid_samples": 600,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "alternatives": 9,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/warm_results_1536-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 249,
+        "unique_invocations": 249,
+        "valid_samples": 249,
+        "billing_complete_samples": 249
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/411/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/411/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 296,
+        "unique_invocations": 296,
+        "valid_samples": 296,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 239,
+        "unique_invocations": 239,
+        "valid_samples": 239,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 235,
+        "unique_invocations": 235,
+        "valid_samples": 235,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/411/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 236,
+        "unique_invocations": 236,
+        "valid_samples": 236,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/503/perf-cost/burst_results-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "alternatives": 12,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/503/perf-cost/cold_results_1536-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 239
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 222
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_1536-processed.json",
+          "aws_perf_cost/503/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 251,
+        "unique_invocations": 251,
+        "valid_samples": 251,
+        "billing_complete_samples": 223
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_2048-processed.json",
+          "aws_perf_cost/503/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 243,
+        "unique_invocations": 243,
+        "valid_samples": 243,
+        "billing_complete_samples": 220
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_256-processed.json",
+          "aws_perf_cost/503/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 251,
+        "unique_invocations": 251,
+        "valid_samples": 251,
+        "billing_complete_samples": 246
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_3008-processed.json"
+        ],
+        "rows": 240,
+        "unique_invocations": 240,
+        "valid_samples": 240,
+        "billing_complete_samples": 218
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/cold_results_1024-processed.json",
+          "aws_perf_cost/503/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 299,
+        "unique_invocations": 299,
+        "valid_samples": 299,
+        "billing_complete_samples": 289
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/cold_results_1024-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/cold_results_128-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/cold_results_2048-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/cold_results_256-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/cold_results_512-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "alternatives": 1,
+    "options": [
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/503/perf-cost/sequential_results-processed.json"
+        ],
+        "rows": 250,
+        "unique_invocations": 250,
+        "valid_samples": 250,
+        "billing_complete_samples": 0
+      }
+    ]
+  },
+  {
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "alternatives": 13,
+    "options": [
+      {
+        "provider": "aws",
+        "memory_mb": 1024.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 247
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 128.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 248
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 1536.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_1536-processed.json"
+        ],
+        "rows": 200,
+        "unique_invocations": 200,
+        "valid_samples": 200,
+        "billing_complete_samples": 200
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 2048.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 248,
+        "unique_invocations": 248,
+        "valid_samples": 248,
+        "billing_complete_samples": 247
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 256.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 247,
+        "unique_invocations": 247,
+        "valid_samples": 247,
+        "billing_complete_samples": 247
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 3008.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_3008-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 246
+      },
+      {
+        "provider": "aws",
+        "memory_mb": 512.0,
+        "memory_evidence": "billing",
+        "source_files": [
+          "aws_perf_cost/503/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 245
+      },
+      {
+        "provider": "azure",
+        "memory_mb": null,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "azure_perf_cost/503/perf-cost/warm_results-processed.json"
+        ],
+        "rows": 646,
+        "unique_invocations": 646,
+        "valid_samples": 646,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 1024,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/warm_results_1024-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 128,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/warm_results_128-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 2048,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/warm_results_2048-processed.json"
+        ],
+        "rows": 237,
+        "unique_invocations": 237,
+        "valid_samples": 237,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 256,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/warm_results_256-processed.json"
+        ],
+        "rows": 246,
+        "unique_invocations": 246,
+        "valid_samples": 246,
+        "billing_complete_samples": 0
+      },
+      {
+        "provider": "gcp",
+        "memory_mb": 512,
+        "memory_evidence": "filename_or_managed_platform",
+        "source_files": [
+          "gcp_perf_cost/503/perf-cost/warm_results_512-processed.json"
+        ],
+        "rows": 245,
+        "unique_invocations": 245,
+        "valid_samples": 245,
+        "billing_complete_samples": 0
+      }
+    ]
+  }
+]

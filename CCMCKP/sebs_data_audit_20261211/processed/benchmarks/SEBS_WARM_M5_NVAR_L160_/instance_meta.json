@@ -1,0 +1,101 @@
+{
+  "name": "SEBS_WARM_M5_NVAR_L160_",
+  "classes": 5,
+  "items": 31,
+  "items_per_class": [
+    7,
+    6,
+    6,
+    5,
+    7
+  ],
+  "samples_per_item": 160,
+  "class_names": [
+    "uploader",
+    "thumbnailer",
+    "compression",
+    "image_recognition",
+    "graph_bfs"
+  ],
+  "latency_unit": "microsecond",
+  "cost_unit": "expected billed GB*s per invocation",
+  "cost_definition": "Training mean of billed memory MB times billed duration ms / 1024000; missing billing rows remain latency observations and are omitted only from the cost mean.",
+  "protocol": "source warm experiment; observed cold flags are not used to trim observations",
+  "input_semantics": "One real deployment option per functional task; sum of independent empirical client latencies.",
+  "observed_production_chain": false,
+  "native_end_to_end_sla": false,
+  "cross_task_joint_distribution_observed": false,
+  "input_selection": "First 3, 4, or 5 functional benchmark IDs in numerical order; no selection by optimizer outcomes.",
+  "split": "First L chronological observations within each measured item; remaining observations held out. Different item runs do not share one calendar cutoff.",
+  "threshold_rule": "25% and 55% between conservative training q99 thresholds of the per-class lowest marginal q99 reference and the lowest mean billing reference, rounded upward to ms.",
+  "references": {
+    "tail_reference": [
+      4,
+      12,
+      18,
+      21,
+      29
+    ],
+    "cheap_reference": [
+      0,
+      7,
+      13,
+      19,
+      24
+    ],
+    "tail_reference_conservative_q99_us": 9619000,
+    "cheap_reference_conservative_q99_us": 34323000
+  },
+  "cases": [
+    {
+      "instance": "SEBS_WARM_M5_NVAR_L160_",
+      "scale": 5,
+      "case": "tight",
+      "capacity_us": 15795000,
+      "capacity_ms": 15795.0,
+      "event": "sum of selected client latencies < capacity_us",
+      "target_numerator": 99,
+      "target_denominator": 100,
+      "exact_reference_certificate": {
+        "denominator": "104857600000",
+        "tail_lower_count": "104857600000",
+        "tail_upper_count": "104857600000",
+        "cheap_lower_count": "1124466355",
+        "cheap_upper_count": "1163696587",
+        "tail_probability_lower": 1.0,
+        "tail_probability_upper": 1.0,
+        "cheap_probability_lower": 0.010723746824264526,
+        "cheap_probability_upper": 0.011097875471115112,
+        "rounding_quantum_us": 1000,
+        "arithmetic": "exact int64 sparse counting convolution",
+        "explanation": "Ceiling each original microsecond latency gives a probability lower bound; floor gives an upper bound. Solver input values are unchanged."
+      },
+      "capacity_origin": "training-only experimental design; not a provider or customer SLA"
+    },
+    {
+      "instance": "SEBS_WARM_M5_NVAR_L160_",
+      "scale": 5,
+      "case": "loose",
+      "capacity_us": 23207000,
+      "capacity_ms": 23207.0,
+      "event": "sum of selected client latencies < capacity_us",
+      "target_numerator": 99,
+      "target_denominator": 100,
+      "exact_reference_certificate": {
+        "denominator": "104857600000",
+        "tail_lower_count": "104857600000",
+        "tail_upper_count": "104857600000",
+        "cheap_lower_count": "102899562759",
+        "cheap_upper_count": "102899563801",
+        "tail_probability_lower": 1.0,
+        "tail_probability_upper": 1.0,
+        "cheap_probability_lower": 0.9813267017269135,
+        "cheap_probability_upper": 0.9813267116641998,
+        "rounding_quantum_us": 1000,
+        "arithmetic": "exact int64 sparse counting convolution",
+        "explanation": "Ceiling each original microsecond latency gives a probability lower bound; floor gives an upper bound. Solver input values are unchanged."
+      },
+      "capacity_origin": "training-only experimental design; not a provider or customer SLA"
+    }
+  ]
+}

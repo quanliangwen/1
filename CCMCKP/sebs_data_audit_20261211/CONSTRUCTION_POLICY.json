@@ -1,0 +1,87 @@
+{
+  "source": "SeBS official original performance records",
+  "source_mode": "warm",
+  "provider": "AWS only",
+  "actual_functional_tasks": 5,
+  "selected_implementation_workloads": 5,
+  "observed_deployment_options": 31,
+  "thumbnail_implementation_policy": "Python JPEG implementation only; Node.js PNG implementation differs in output format and resize semantics and is not pooled as an interchangeable choice.",
+  "min_original_samples": 200,
+  "training_rule": "floor(0.8 * minimum original valid item sample count)",
+  "L": 160,
+  "pooled_duplicate_records_removed": 0,
+  "missing_billing_observations": 3,
+  "artificial_tiers": false,
+  "simulated_samples": false,
+  "oversampling": false,
+  "tail_trimming": false,
+  "sample_values_modified": false,
+  "optimizer_called": false,
+  "holdout_used_for_selection_or_capacity": false,
+  "role": "Measured-marginal CCMCKP benchmark, not a real production end-to-end P99 SLA validation",
+  "scales": [
+    {
+      "name": "SEBS_WARM_M3_NVAR_L160_",
+      "classes": 3,
+      "items": 19,
+      "items_per_class": [
+        7,
+        6,
+        6
+      ],
+      "samples_per_item": 160,
+      "train_records": 3040,
+      "holdout_records": 1380,
+      "holdout_per_item": [
+        40,
+        89
+      ],
+      "tight_us": 12923000,
+      "loose_us": 19693000,
+      "finite_choices": 252
+    },
+    {
+      "name": "SEBS_WARM_M4_NVAR_L160_",
+      "classes": 4,
+      "items": 24,
+      "items_per_class": [
+        7,
+        6,
+        6,
+        5
+      ],
+      "samples_per_item": 160,
+      "train_records": 3840,
+      "holdout_records": 1726,
+      "holdout_per_item": [
+        40,
+        89
+      ],
+      "tight_us": 14482000,
+      "loose_us": 21651000,
+      "finite_choices": 1260
+    },
+    {
+      "name": "SEBS_WARM_M5_NVAR_L160_",
+      "classes": 5,
+      "items": 31,
+      "items_per_class": [
+        7,
+        6,
+        6,
+        5,
+        7
+      ],
+      "samples_per_item": 160,
+      "train_records": 4960,
+      "holdout_records": 2287,
+      "holdout_per_item": [
+        40,
+        89
+      ],
+      "tight_us": 15795000,
+      "loose_us": 23207000,
+      "finite_choices": 8820
+    }
+  ]
+}

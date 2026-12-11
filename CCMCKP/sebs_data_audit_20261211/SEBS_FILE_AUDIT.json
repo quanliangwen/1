@@ -1,0 +1,4696 @@
+[
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      512.0,
+      1024.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 195,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.2664102564102564,
+    "client_us": {
+      "n": 200,
+      "min": 1497548.0,
+      "median": 1764542.5,
+      "max": 19746137.0
+    },
+    "empirical_client_p99_us": 8710544.0,
+    "source_sha256": "ff0c6a15bf902b4d739faca88c1bb203a0cace8c502c732038c6f08a90c54e1a"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0,
+      2048.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 2,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.869375,
+    "client_us": {
+      "n": 200,
+      "min": 1488484.0,
+      "median": 7547260.5,
+      "max": 25862443.0
+    },
+    "empirical_client_p99_us": 9423306.0,
+    "source_sha256": "0a6772545ec9db2e9ba1c2a98301d4e6f6f345ef917ffb6fe8c18481fc8face7"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1024.0,
+      1536.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 247,
+    "observed_warm": 0,
+    "billing_complete_samples": 234,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.4944444444444445,
+    "client_us": {
+      "n": 247,
+      "min": 1323306.0,
+      "median": 1616071.0,
+      "max": 19525204.0
+    },
+    "empirical_client_p99_us": 5229272.0,
+    "source_sha256": "8e06de9bb78ac587a4cdcb42d08fd0aaa136776b78d7f0dca2bfa70536b5b7f0"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      1536.0,
+      2048.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 249,
+    "observed_warm": 0,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 3,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.114056224899598,
+    "client_us": {
+      "n": 249,
+      "min": 1430434.0,
+      "median": 1545684.0,
+      "max": 19717306.0
+    },
+    "empirical_client_p99_us": 7057550.0,
+    "source_sha256": "33bce8c65a3be57f8a69ae6eda563bbf23f24ba03f853a014e88713b3e123292"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.917875,
+    "client_us": {
+      "n": 200,
+      "min": 3780378.0,
+      "median": 4227782.5,
+      "max": 21987874.0
+    },
+    "empirical_client_p99_us": 13805591.0,
+    "source_sha256": "741557b2b63f48d3b5e36b250a2b0548c01306ad88a5521bc6217e53b3c4922c"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      2048.0,
+      3008.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 198,
+    "filename_memory_mismatch": 2,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.988794191919192,
+    "client_us": {
+      "n": 200,
+      "min": 1286907.0,
+      "median": 1691077.5,
+      "max": 19512918.0
+    },
+    "empirical_client_p99_us": 4587839.0,
+    "source_sha256": "161e260f71d24ed6e46493bbf66bdb4eb4c42f88543415910598af009d741ff7"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      256.0,
+      512.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 192,
+    "filename_memory_mismatch": 2,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.8774739583333333,
+    "client_us": {
+      "n": 200,
+      "min": 2117143.0,
+      "median": 2404424.0,
+      "max": 7893748.0
+    },
+    "empirical_client_p99_us": 4146299.0,
+    "source_sha256": "b291249faf868deb8b7f0fda443b038a04362e9f36e40d9d67fe736e239a4442"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.5823293172690763,
+    "client_us": {
+      "n": 249,
+      "min": 769276.0,
+      "median": 978112.0,
+      "max": 13706278.0
+    },
+    "empirical_client_p99_us": 3424667.0,
+    "source_sha256": "c577fddd3823e55de969ac7a5136840bd6d7f999ea9954875cd9233c184652cc"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.2355421686746988,
+    "client_us": {
+      "n": 249,
+      "min": 1967358.0,
+      "median": 2178651.0,
+      "max": 20153865.0
+    },
+    "empirical_client_p99_us": 4681608.0,
+    "source_sha256": "01e1237e65b7621cfc0c5eb393edf4d8a1e9b2695143ccb03f2a3ae8c330de37"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1536.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.7585020242914979,
+    "client_us": {
+      "n": 247,
+      "min": 755187.0,
+      "median": 943378.0,
+      "max": 6577860.0
+    },
+    "empirical_client_p99_us": 2655184.0,
+    "source_sha256": "f067ab500d73c927a7a44ef8d9989b3038b3ae7848804a00ace7e08eb9d7aced"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.5050000000000001,
+    "client_us": {
+      "n": 200,
+      "min": 764852.0,
+      "median": 899855.5,
+      "max": 18889140.0
+    },
+    "empirical_client_p99_us": 11414272.0,
+    "source_sha256": "c00448ad85933e61b2f23804ec0b50414096c6912c68d6d8dea5b590924f832d"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.2915,
+    "client_us": {
+      "n": 200,
+      "min": 1202578.0,
+      "median": 1428593.0,
+      "max": 10427047.0
+    },
+    "empirical_client_p99_us": 5673363.0,
+    "source_sha256": "3a8a2da05e250d3e486a4888ee8a2ee45fe3f8bfa1d1de81fa816bf824efd1e8"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.57009375,
+    "client_us": {
+      "n": 200,
+      "min": 743928.0,
+      "median": 879912.0,
+      "max": 19063193.0
+    },
+    "empirical_client_p99_us": 3257928.0,
+    "source_sha256": "33c92bca1caf77f068feb219fe8f11d07f28735665cd02db1f32cc02992ee150"
+  },
+  {
+    "source": "aws_perf_cost/120/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.36532258064516127,
+    "client_us": {
+      "n": 248,
+      "min": 972634.0,
+      "median": 1104875.5,
+      "max": 19161245.0
+    },
+    "empirical_client_p99_us": 6304311.0,
+    "source_sha256": "25e082e7b18afdadb487b3053c7aa05457a5f6e729bc93313284985cc52b721e"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 249,
+    "observed_warm": 0,
+    "billing_complete_samples": 227,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.2343612334801761,
+    "client_us": {
+      "n": 249,
+      "min": 1897143.0,
+      "median": 2064390.0,
+      "max": 2571021.0
+    },
+    "empirical_client_p99_us": 2397676.0,
+    "source_sha256": "2737cae16ff1be028ef7632fc5cdd4a6d0917a24fe948724679d0de3158682f3"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.2940625000000001,
+    "client_us": {
+      "n": 200,
+      "min": 9937128.0,
+      "median": 11396183.5,
+      "max": 13718150.0
+    },
+    "empirical_client_p99_us": 13373395.0,
+    "source_sha256": "9728b3556b1628278190292c5964f2914d0081fc2c116ca57e8d91e49d104c17"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 245,
+    "observed_warm": 0,
+    "billing_complete_samples": 235,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.701276595744681,
+    "client_us": {
+      "n": 245,
+      "min": 1490975.0,
+      "median": 1724894.0,
+      "max": 3191537.0
+    },
+    "empirical_client_p99_us": 2843739.0,
+    "source_sha256": "e196ae01d674cb4be6f0241e6e2ba0ab0ac869e774cc5de382b8bbe4a746f42d"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 199,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.1854271356783919,
+    "client_us": {
+      "n": 200,
+      "min": 5185475.0,
+      "median": 5973320.5,
+      "max": 7599024.0
+    },
+    "empirical_client_p99_us": 7067806.0,
+    "source_sha256": "df72804462e8192b50216f7453163f9b68a0ba9cf2abdb204750960085c3aaa1"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 299,
+    "valid_client_samples": 299,
+    "failed": 0,
+    "observed_cold": 299,
+    "observed_warm": 0,
+    "billing_complete_samples": 285,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.87875,
+    "client_us": {
+      "n": 299,
+      "min": 1458791.0,
+      "median": 1881209.0,
+      "max": 22187308.0
+    },
+    "empirical_client_p99_us": 4503261.0,
+    "source_sha256": "7eea2d2732b2248774b32517da8103b64ff2111adbe9d6fe4a9cbb5c93b05535"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 249,
+    "observed_warm": 0,
+    "billing_complete_samples": 217,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.2329493087557604,
+    "client_us": {
+      "n": 249,
+      "min": 3138907.0,
+      "median": 3457383.0,
+      "max": 4349090.0
+    },
+    "empirical_client_p99_us": 3852392.0,
+    "source_sha256": "98809cacb86457a162dfb682a8a7856abc1ceb06665b6c89d3d3d5c87ba85b70"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.3746987951807229,
+    "client_us": {
+      "n": 249,
+      "min": 749992.0,
+      "median": 1033474.0,
+      "max": 6765571.0
+    },
+    "empirical_client_p99_us": 6066067.0,
+    "source_sha256": "28535c7d03b20c2adf5e799a62ad4eed36941a2ffdf0ca1d566457d58c79e23c"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.22782258064516128,
+    "client_us": {
+      "n": 248,
+      "min": 1995241.0,
+      "median": 2297638.0,
+      "max": 3245972.0
+    },
+    "empirical_client_p99_us": 2875622.0,
+    "source_sha256": "af12a2e1ee31bf4d848ba08eb8f845ef01a4ba07cf972d1121a9db301214816c"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 246,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.6146341463414634,
+    "client_us": {
+      "n": 246,
+      "min": 665083.0,
+      "median": 860560.0,
+      "max": 2673512.0
+    },
+    "empirical_client_p99_us": 2275139.0,
+    "source_sha256": "01ff164ca9e70f1ce52ec6f7121c238ae81abb92514d798bff3c90e316d2e2ee"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.25514112903225805,
+    "client_us": {
+      "n": 248,
+      "min": 1226934.0,
+      "median": 1536866.5,
+      "max": 6771671.0
+    },
+    "empirical_client_p99_us": 6730560.0,
+    "source_sha256": "668eade0d7ea3561c660fd2828428d9bdf82a80763c56d860908c059a94c8ebe"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 241,
+    "valid_client_samples": 241,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 241,
+    "billing_complete_samples": 241,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.8666234439834025,
+    "client_us": {
+      "n": 241,
+      "min": 661410.0,
+      "median": 788349.0,
+      "max": 1151303.0
+    },
+    "empirical_client_p99_us": 1054999.0,
+    "source_sha256": "6d905c88b43f7b742bdc9a1c77661b112ca3171c1dbfdbd1102b8d4115d41b8c"
+  },
+  {
+    "source": "aws_perf_cost/210_node/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10.x",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.28603238866396763,
+    "client_us": {
+      "n": 247,
+      "min": 925344.0,
+      "median": 1048225.0,
+      "max": 2472125.0
+    },
+    "empirical_client_p99_us": 2097537.0,
+    "source_sha256": "36e7ff09e6d6f259185bcc12232af7a6094610a204a7e4f57045b004d6d86020"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      512.0,
+      1024.0
+    ],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 250,
+    "observed_warm": 0,
+    "billing_complete_samples": 242,
+    "filename_memory_mismatch": 2,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.9435950413223141,
+    "client_us": {
+      "n": 250,
+      "min": 1488703.0,
+      "median": 1730400.5,
+      "max": 4781686.0
+    },
+    "empirical_client_p99_us": 2943652.0,
+    "source_sha256": "7d451352e3a560d51c3c6539e07163b42a32c6549d756af55b8a96de329a17f6"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.8648125,
+    "client_us": {
+      "n": 200,
+      "min": 6398392.0,
+      "median": 7763957.0,
+      "max": 9077968.0
+    },
+    "empirical_client_p99_us": 8716851.0,
+    "source_sha256": "4dbb52ac96307b84f912e99d4b96ac078f040d8e6b9d48ac17dce969d2077f4b"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      128.0,
+      1024.0,
+      2048.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 238,
+    "filename_memory_mismatch": 6,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.3855567226890755,
+    "client_us": {
+      "n": 248,
+      "min": 1263819.0,
+      "median": 1504006.0,
+      "max": 7884526.0
+    },
+    "empirical_client_p99_us": 1854713.0,
+    "source_sha256": "23941189189f6ecc3a6f6535923b2810086943f1ba54cddc850ef5e6c80b5195"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      128.0,
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 193,
+    "filename_memory_mismatch": 4,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.840220207253886,
+    "client_us": {
+      "n": 200,
+      "min": 3775476.0,
+      "median": 4160754.0,
+      "max": 7835335.0
+    },
+    "empirical_client_p99_us": 7640776.0,
+    "source_sha256": "74cdd33dc5982cf3513a991e48acc47932ccfa8e775b8e8df50c2585d292053d"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      2048.0,
+      3008.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 216,
+    "filename_memory_mismatch": 7,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.045804398148148,
+    "client_us": {
+      "n": 248,
+      "min": 1260659.0,
+      "median": 1444630.0,
+      "max": 2338410.0
+    },
+    "empirical_client_p99_us": 2130121.0,
+    "source_sha256": "4b7474196f2ac6b7c0152b417672e27c33078d7db49345c54549519e33e8bb1e"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 299,
+    "valid_client_samples": 299,
+    "failed": 0,
+    "observed_cold": 299,
+    "observed_warm": 0,
+    "billing_complete_samples": 292,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.8422945205479452,
+    "client_us": {
+      "n": 299,
+      "min": 2190528.0,
+      "median": 2478271.0,
+      "max": 3272088.0
+    },
+    "empirical_client_p99_us": 3196963.0,
+    "source_sha256": "6c9c2b46c52be2fcf25b478596c377d035b30de903ba18c29ff61db5dad83fd5"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.24331983805668017,
+    "client_us": {
+      "n": 247,
+      "min": 631575.0,
+      "median": 738825.0,
+      "max": 1906531.0
+    },
+    "empirical_client_p99_us": 1849549.0,
+    "source_sha256": "4cfe9dbeb939744b8a633a268b6415742df13129cf73103a34803cc0d8fcfc27"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.1414156626506024,
+    "client_us": {
+      "n": 249,
+      "min": 1388160.0,
+      "median": 1616047.0,
+      "max": 2209154.0
+    },
+    "empirical_client_p99_us": 2004536.0,
+    "source_sha256": "d9865a59a0982a2b7731f860de2b7b009feaa9a63603b2b0fbe7e81011f5f0ca"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.45,
+    "client_us": {
+      "n": 248,
+      "min": 603908.0,
+      "median": 677273.0,
+      "max": 1194794.0
+    },
+    "empirical_client_p99_us": 1063950.0,
+    "source_sha256": "bf13117a3a6f61b092f00d94981acb8095b06c3856b75cb4dc27ca2d2ec89994"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 245,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.15448979591836734,
+    "client_us": {
+      "n": 246,
+      "min": 942424.0,
+      "median": 1146654.0,
+      "max": 1627180.0
+    },
+    "empirical_client_p99_us": 1371367.0,
+    "source_sha256": "9882d070e32e6252b2175afa17355cd5e127a1b5938bda5d4d3332e5c1e9ff6c"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 245,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.7026020408163265,
+    "client_us": {
+      "n": 246,
+      "min": 609706.0,
+      "median": 717953.0,
+      "max": 1227109.0
+    },
+    "empirical_client_p99_us": 1087038.0,
+    "source_sha256": "3a63924ec6cfb739d492f82352444efbf28c114ff8c3289c35b5743d1d39343f"
+  },
+  {
+    "source": "aws_perf_cost/210_python/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 245,
+    "billing_complete_samples": 245,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.1826530612244898,
+    "client_us": {
+      "n": 245,
+      "min": 764959.0,
+      "median": 878650.0,
+      "max": 6108260.0
+    },
+    "empirical_client_p99_us": 6106955.0,
+    "source_sha256": "fd3c9cdc23c8a8ddf4cfc5aea7d2590f3ed6e9e02dbc9d19bdf59ef33246831b"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      512.0,
+      1024.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 199,
+    "filename_memory_mismatch": 2,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 3.6374371859296484,
+    "client_us": {
+      "n": 200,
+      "min": 3954009.0,
+      "median": 4371580.0,
+      "max": 6617021.0
+    },
+    "empirical_client_p99_us": 5990656.0,
+    "source_sha256": "ad81d953af101800eb70aa387fd7fb991051f331cf180bb377f2de9200575fa6"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1024.0,
+      1536.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 199,
+    "filename_memory_mismatch": 3,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 5.043969849246231,
+    "client_us": {
+      "n": 200,
+      "min": 3348310.0,
+      "median": 3941385.0,
+      "max": 10979953.0
+    },
+    "empirical_client_p99_us": 9531366.0,
+    "source_sha256": "a73180872caa9e19acf994be9b8f5a317d8f212827a49826fcd036b20917605e"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      1536.0,
+      2048.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 6.49225,
+    "client_us": {
+      "n": 200,
+      "min": 3355156.0,
+      "median": 3845644.0,
+      "max": 14862710.0
+    },
+    "empirical_client_p99_us": 7078540.0,
+    "source_sha256": "d3eca45261f3de2d6f828907120176cd9c7e320607f7e0584170488265b8684b"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 199,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.5641959798994973,
+    "client_us": {
+      "n": 200,
+      "min": 9874171.0,
+      "median": 10955723.5,
+      "max": 16059835.0
+    },
+    "empirical_client_p99_us": 15046292.0,
+    "source_sha256": "efff020cd01dc2a30366957e7e2f40d3a6a10886103bc1ce9cd985d0b25a5c10"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 10.152,
+    "client_us": {
+      "n": 200,
+      "min": 3297000.0,
+      "median": 3937828.5,
+      "max": 22042943.0
+    },
+    "empirical_client_p99_us": 11174340.0,
+    "source_sha256": "8fde94f4fbff784d255f84e932c1192abd0e14f7aa2037f787ba854c8c1ae1d2"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      256.0,
+      512.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 249,
+    "observed_warm": 0,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.841566265060241,
+    "client_us": {
+      "n": 249,
+      "min": 5446045.0,
+      "median": 6155240.0,
+      "max": 24274287.0
+    },
+    "empirical_client_p99_us": 18287854.0,
+    "source_sha256": "f2dc6dff2f1a1c4d99256839e0902f4b5cf6fe00b4822c6c29b24cda6b5a45b9"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 3.2506024096385544,
+    "client_us": {
+      "n": 249,
+      "min": 3182175.0,
+      "median": 3479352.0,
+      "max": 22023056.0
+    },
+    "empirical_client_p99_us": 7959922.0,
+    "source_sha256": "fb8b0c098d70eb16ae1bda4fbc790f1782a7a68f92a828f91ee04709b9fe5d36"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1536.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 4.760685483870968,
+    "client_us": {
+      "n": 248,
+      "min": 2764725.0,
+      "median": 3374079.5,
+      "max": 22247287.0
+    },
+    "empirical_client_p99_us": 13687106.0,
+    "source_sha256": "886fe63c5bd92c4ea6b098d520f6fbd7e158beba572f4d2559a4343912de6a57"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 5.567068273092369,
+    "client_us": {
+      "n": 249,
+      "min": 2756127.0,
+      "median": 3089618.0,
+      "max": 21090337.0
+    },
+    "empirical_client_p99_us": 6526167.0,
+    "source_sha256": "38c93bef3aaca3092b3cc19e33d1c8b2a303c8df12076dd64c409f37176229c5"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.982125,
+    "client_us": {
+      "n": 200,
+      "min": 7439272.0,
+      "median": 8193023.5,
+      "max": 26093209.0
+    },
+    "empirical_client_p99_us": 11393602.0,
+    "source_sha256": "cf9ce6756e6967bdaab86349e0a1b073915edd4f3483eeb7d82ba8b29887955a"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 7.896,
+    "client_us": {
+      "n": 200,
+      "min": 2732572.0,
+      "median": 3087775.5,
+      "max": 6841233.0
+    },
+    "empirical_client_p99_us": 5114434.0,
+    "source_sha256": "71991bee516810b073a362b835f40063ac81c783f20e832891397ab709f7ebab"
+  },
+  {
+    "source": "aws_perf_cost/311/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 2.22375,
+    "client_us": {
+      "n": 200,
+      "min": 4211995.0,
+      "median": 4694390.5,
+      "max": 22859070.0
+    },
+    "empirical_client_p99_us": 7544246.0,
+    "source_sha256": "ba77b3c8089f40002f8a683849f56999e1216e2ee0ddfe459347f7fa00caaf86"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 9.61491935483871,
+    "client_us": {
+      "n": 248,
+      "min": 10084939.0,
+      "median": 11223766.5,
+      "max": 18122537.0
+    },
+    "empirical_client_p99_us": 17506859.0,
+    "source_sha256": "b777bb356b6659b10ba200c8f504b6a150a069880167cc56ec68f6b0ac68e863"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/cold_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1536.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 249,
+    "observed_warm": 0,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 9.717469879518072,
+    "client_us": {
+      "n": 249,
+      "min": 7014877.0,
+      "median": 7984402.0,
+      "max": 27915876.0
+    },
+    "empirical_client_p99_us": 15099649.0,
+    "source_sha256": "561bbff79b3fec3839b59de47b8a69170b06914684cfe79a33fe3f13dd05dabf"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 10.936,
+    "client_us": {
+      "n": 200,
+      "min": 5998575.0,
+      "median": 7066358.0,
+      "max": 15251706.0
+    },
+    "empirical_client_p99_us": 14843368.0,
+    "source_sha256": "0d94739e99d63dcaba4b7a8f5fa0db17bc60458508adf270ecac7bb8e5f4c91d"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 14.87696875,
+    "client_us": {
+      "n": 200,
+      "min": 5425918.0,
+      "median": 6749351.5,
+      "max": 13883418.0
+    },
+    "empirical_client_p99_us": 13743970.0,
+    "source_sha256": "cb3d4491dec760e8da941fae066a459211e9d6a441b4ef9d565ced72b7ce5904"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 9.38225,
+    "client_us": {
+      "n": 200,
+      "min": 19090735.0,
+      "median": 21232737.5,
+      "max": 25273739.0
+    },
+    "empirical_client_p99_us": 25251882.0,
+    "source_sha256": "46752a3aad8f2ecd64b78cebce94b667dad4dda8836a3bca169801a1bb0af0f9"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.021774193548387,
+    "client_us": {
+      "n": 248,
+      "min": 1377842.0,
+      "median": 1549620.5,
+      "max": 3249334.0
+    },
+    "empirical_client_p99_us": 2442644.0,
+    "source_sha256": "9d50c7c0b52616590ea7fb7f419604953fc01adec3722af9e00cb6f198c9146e"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/warm_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1536.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.0155,
+    "client_us": {
+      "n": 200,
+      "min": 1030692.0,
+      "median": 1157653.5,
+      "max": 2231272.0
+    },
+    "empirical_client_p99_us": 1349113.0,
+    "source_sha256": "d4785e16c2e51368a51a5bd44dc00dd52d9a0873dc099edc2e745bb1648f61e6"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.023293172690763,
+    "client_us": {
+      "n": 249,
+      "min": 898574.0,
+      "median": 1019140.0,
+      "max": 2123870.0
+    },
+    "empirical_client_p99_us": 2109171.0,
+    "source_sha256": "1f92814716f2f6eb554c7470c18ed4febadc30b32d9cf262dc4ef42cb15148d5"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 249,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 1.154944779116466,
+    "client_us": {
+      "n": 249,
+      "min": 773731.0,
+      "median": 905608.0,
+      "max": 1442759.0
+    },
+    "empirical_client_p99_us": 1076547.0,
+    "source_sha256": "88ec3d32783251af0e60721e71586024784f24b6a2d41313d7af4a96f1bcbc71"
+  },
+  {
+    "source": "aws_perf_cost/411/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.97675,
+    "client_us": {
+      "n": 200,
+      "min": 2336373.0,
+      "median": 2634428.5,
+      "max": 2908137.0
+    },
+    "empirical_client_p99_us": 2830005.0,
+    "source_sha256": "815c0cc8dc4b477dff88d7d8a2cac1e1652e46743656bfae0bc0ae53bba6fe4b"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      512.0,
+      1024.0
+    ],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 250,
+    "observed_warm": 0,
+    "billing_complete_samples": 239,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.3125523012552301,
+    "client_us": {
+      "n": 250,
+      "min": 1271851.0,
+      "median": 1559886.0,
+      "max": 2065655.0
+    },
+    "empirical_client_p99_us": 1937639.0,
+    "source_sha256": "41fc000a6dc1261d5235ece3dc361ef27227aafac6fa594b69310f885b24b990"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 222,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.30670045045045047,
+    "client_us": {
+      "n": 248,
+      "min": 3201801.0,
+      "median": 3635052.0,
+      "max": 4397616.0
+    },
+    "empirical_client_p99_us": 4375070.0,
+    "source_sha256": "b3d4c0542123608c5d00ae109370ca7c901a95894ad3ae2656f1c3bcd4c1648b"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1024.0,
+      1536.0
+    ],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 246,
+    "observed_warm": 0,
+    "billing_complete_samples": 218,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.3376146788990826,
+    "client_us": {
+      "n": 246,
+      "min": 1151716.0,
+      "median": 1384510.5,
+      "max": 1756938.0
+    },
+    "empirical_client_p99_us": 1676765.0,
+    "source_sha256": "131792e3194eb60d793ff9b07d11b9d0cb34ab1c48c9f2fe6a4d4373a35ec136"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      1536.0,
+      2048.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 225,
+    "filename_memory_mismatch": 6,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.4068888888888889,
+    "client_us": {
+      "n": 248,
+      "min": 1092833.0,
+      "median": 1448876.0,
+      "max": 2291634.0
+    },
+    "empirical_client_p99_us": 1853650.0,
+    "source_sha256": "de7fba66199384628c41ba9c3175e5397401e5d32ec82d801986c00a4b17f0de"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 250,
+    "observed_warm": 0,
+    "billing_complete_samples": 245,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.30948979591836734,
+    "client_us": {
+      "n": 250,
+      "min": 2362789.0,
+      "median": 2557956.0,
+      "max": 7891058.0
+    },
+    "empirical_client_p99_us": 3547066.0,
+    "source_sha256": "228133d0160070113e5e6e004b5c3ca7370cea859661a9206141fe73ab03918e"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      2048.0,
+      3008.0
+    ],
+    "observations": 241,
+    "valid_client_samples": 241,
+    "failed": 0,
+    "observed_cold": 241,
+    "observed_warm": 0,
+    "billing_complete_samples": 219,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.5973744292237443,
+    "client_us": {
+      "n": 241,
+      "min": 1153425.0,
+      "median": 1354709.0,
+      "max": 1773648.0
+    },
+    "empirical_client_p99_us": 1722767.0,
+    "source_sha256": "42435e2ec7e3f6ea4f070b0277830bc3aa0447685a9ac2971c98459d049c86de"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/cold_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      256.0,
+      512.0
+    ],
+    "observations": 299,
+    "valid_client_samples": 299,
+    "failed": 0,
+    "observed_cold": 299,
+    "observed_warm": 0,
+    "billing_complete_samples": 289,
+    "filename_memory_mismatch": 1,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.30717993079584777,
+    "client_us": {
+      "n": 299,
+      "min": 1557443.0,
+      "median": 1803728.0,
+      "max": 2437930.0
+    },
+    "empirical_client_p99_us": 2352727.0,
+    "source_sha256": "5acd2f4a128934bd6f5a5f269616dad1f9d662e097957e57aa82bf17c813a89f"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_1024-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [
+      1024.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.19959514170040488,
+    "client_us": {
+      "n": 247,
+      "min": 811818.0,
+      "median": 966837.0,
+      "max": 2614262.0
+    },
+    "empirical_client_p99_us": 2264567.0,
+    "source_sha256": "1692f2cf97047fc9ce00364e84c8c246982b7191e2166447f4defefa766acf2f"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_128-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [
+      128.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 248,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.125,
+    "client_us": {
+      "n": 248,
+      "min": 1638849.0,
+      "median": 1903859.0,
+      "max": 3374368.0
+    },
+    "empirical_client_p99_us": 3171211.0,
+    "source_sha256": "ac858724e4fd90ba1cbb8ee8848fca47d79dd081ee25fcfd9e7c2088fcb43980"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_1536-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1536,
+    "observed_memory_mb": [
+      1536.0
+    ],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 200,
+    "billing_complete_samples": 200,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.153,
+    "client_us": {
+      "n": 200,
+      "min": 810236.0,
+      "median": 919168.0,
+      "max": 1933991.0
+    },
+    "empirical_client_p99_us": 1868702.0,
+    "source_sha256": "f4c3e1b0c6a6ec839a2a6a38495e5226adace9aa6069b858998a9236c2a251bb"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_2048-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [
+      2048.0
+    ],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.20242914979757087,
+    "client_us": {
+      "n": 248,
+      "min": 777779.0,
+      "median": 987677.0,
+      "max": 1969795.0
+    },
+    "empirical_client_p99_us": 1955695.0,
+    "source_sha256": "1e5f00be4c4dddb40517cab3c1de94cebeb8bcfbeceffc1a429fa5cccece84bf"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_256-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [
+      256.0
+    ],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 247,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.1258097165991903,
+    "client_us": {
+      "n": 247,
+      "min": 1252407.0,
+      "median": 1397402.0,
+      "max": 2543087.0
+    },
+    "empirical_client_p99_us": 2538729.0,
+    "source_sha256": "a001e7564cb6f7a5dcfd239b3132818687a7d6598b14794a5e99be1c98b4560e"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_3008-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 3008,
+    "observed_memory_mb": [
+      3008.0
+    ],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 246,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.2961382113821138,
+    "client_us": {
+      "n": 246,
+      "min": 788346.0,
+      "median": 991141.0,
+      "max": 2188123.0
+    },
+    "empirical_client_p99_us": 1868611.0,
+    "source_sha256": "1dab3ce9ab886ac1cf4951d392f3d32f981429cb49fae1f527986cd6eb32a506"
+  },
+  {
+    "source": "aws_perf_cost/503/perf-cost/warm_results_512-processed.json",
+    "provider": "aws",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [
+      512.0
+    ],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 245,
+    "billing_complete_samples": 245,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": 0.14959183673469387,
+    "client_us": {
+      "n": 245,
+      "min": 916575.0,
+      "median": 1112032.0,
+      "max": 2430148.0
+    },
+    "empirical_client_p99_us": 2365322.0,
+    "source_sha256": "a79b9f1638f771f01ea266b0849bd0da0663b75a2b98a1227bf3a43503a2de24"
+  },
+  {
+    "source": "azure_perf_cost/120/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 11,
+    "observed_warm": 239,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 250,
+      "min": 2226789.0,
+      "median": 15594745.5,
+      "max": 53407965.0
+    },
+    "empirical_client_p99_us": 51599503.0,
+    "source_sha256": "863ba44c9c1f7c6dcc40562410a0b7fb00eedddae6a9cf95875a506de87cd754"
+  },
+  {
+    "source": "azure_perf_cost/120/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 400,
+    "valid_client_samples": 400,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 400,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 400,
+      "min": 710564.0,
+      "median": 1018536.0,
+      "max": 7807249.0
+    },
+    "empirical_client_p99_us": 5935187.0,
+    "source_sha256": "96f672214b5f3c02c0addd94ea77f7e4b5ea3b42121c58b871164e72e99d5971"
+  },
+  {
+    "source": "azure_perf_cost/120/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 297,
+    "valid_client_samples": 297,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 297,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 297,
+      "min": 806752.0,
+      "median": 9233079.0,
+      "max": 41386604.0
+    },
+    "empirical_client_p99_us": 40343241.0,
+    "source_sha256": "f5d48aa353515081c059e79694de0a4a59d67ee2790b9dd707c1df8a88f10471"
+  },
+  {
+    "source": "azure_perf_cost/210_node/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 12,
+    "observed_warm": 238,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 250,
+      "min": 2406717.0,
+      "median": 16592158.5,
+      "max": 21913925.0
+    },
+    "empirical_client_p99_us": 21884163.0,
+    "source_sha256": "57f2db5b79d1c6a89f46421fc4951f0392a853a4265cafefb5a84152055a3fbe"
+  },
+  {
+    "source": "azure_perf_cost/210_node/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 250,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 250,
+      "min": 443691.0,
+      "median": 609976.0,
+      "max": 1635947.0
+    },
+    "empirical_client_p99_us": 1136875.0,
+    "source_sha256": "e8b0ec49f8d55d3e46bed3623b23ef74362635eb4b12559922a2e225c2e527aa"
+  },
+  {
+    "source": "azure_perf_cost/210_node/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 297,
+    "valid_client_samples": 297,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 297,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 297,
+      "min": 539128.0,
+      "median": 5501042.0,
+      "max": 14627979.0
+    },
+    "empirical_client_p99_us": 14212959.0,
+    "source_sha256": "2fd807ce276d75b23dfb4ab5e2a31cc9c3fe6744f4129fff77ae3dee19adac22"
+  },
+  {
+    "source": "azure_perf_cost/210_python/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 275,
+    "valid_client_samples": 275,
+    "failed": 0,
+    "observed_cold": 13,
+    "observed_warm": 262,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 275,
+      "min": 609076.0,
+      "median": 5939835.0,
+      "max": 13476135.0
+    },
+    "empirical_client_p99_us": 13293015.0,
+    "source_sha256": "75611cca324c93dfb335967c3f9b82d2a45a020696e3c1c2d76a47eb20eede03"
+  },
+  {
+    "source": "azure_perf_cost/210_python/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 300,
+    "valid_client_samples": 300,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 300,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 300,
+      "min": 377138.0,
+      "median": 578379.0,
+      "max": 1428275.0
+    },
+    "empirical_client_p99_us": 814134.0,
+    "source_sha256": "d4f2979343cdfed47a08d21972c0477dc349eb69cb9c9c1087bb522145ff28ea"
+  },
+  {
+    "source": "azure_perf_cost/210_python/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 346,
+    "valid_client_samples": 346,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 346,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 346,
+      "min": 512859.0,
+      "median": 2800021.0,
+      "max": 11760487.0
+    },
+    "empirical_client_p99_us": 10974341.0,
+    "source_sha256": "33843a5c7b826c4a7827514bb95c4b7b838d071292178338e319bc88b360e903"
+  },
+  {
+    "source": "azure_perf_cost/311/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 304,
+    "valid_client_samples": 304,
+    "failed": 0,
+    "observed_cold": 37,
+    "observed_warm": 267,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 304,
+      "min": 5093279.0,
+      "median": 26422013.0,
+      "max": 76384050.0
+    },
+    "empirical_client_p99_us": 68998365.0,
+    "source_sha256": "e2172b6302e74782da0cc6d72a7b4a0c8fbf879b3b2991bb6e16b6e62d339ec1"
+  },
+  {
+    "source": "azure_perf_cost/311/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 300,
+    "valid_client_samples": 300,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 300,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 300,
+      "min": 3205197.0,
+      "median": 3615779.5,
+      "max": 7507618.0
+    },
+    "empirical_client_p99_us": 4435528.0,
+    "source_sha256": "698b006234d6bf8c17ba5a891f083c89b6f82313af8a07e255b40c0969699338"
+  },
+  {
+    "source": "azure_perf_cost/311/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 500,
+    "valid_client_samples": 500,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 500,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 500,
+      "min": 3184562.0,
+      "median": 23091455.5,
+      "max": 59912262.0
+    },
+    "empirical_client_p99_us": 57468371.0,
+    "source_sha256": "be0a041105dc5238980945484d9c2a3b014976701b02fe5f88de6120218843ec"
+  },
+  {
+    "source": "azure_perf_cost/411/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 262,
+    "valid_client_samples": 262,
+    "failed": 0,
+    "observed_cold": 12,
+    "observed_warm": 250,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 262,
+      "min": 18692687.0,
+      "median": 35769684.5,
+      "max": 57118230.0
+    },
+    "empirical_client_p99_us": 55867309.0,
+    "source_sha256": "717819cc4ac83071431f9b6befb301803bd9970c2a9d70cbbeaf35ee07f37c83"
+  },
+  {
+    "source": "azure_perf_cost/411/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 600,
+    "valid_client_samples": 600,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 600,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 600,
+      "min": 699197.0,
+      "median": 815099.0,
+      "max": 6754164.0
+    },
+    "empirical_client_p99_us": 2455743.0,
+    "source_sha256": "fe1d19e9345ec5dfcc2c5a23bcc22f4ef1bc0f03d54e56d969bdd04ce7dcde47"
+  },
+  {
+    "source": "azure_perf_cost/411/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 296,
+    "valid_client_samples": 296,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 296,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 296,
+      "min": 914413.0,
+      "median": 5629719.5,
+      "max": 47611605.0
+    },
+    "empirical_client_p99_us": 46696506.0,
+    "source_sha256": "40bd796c23408a60fd66936fe539072a80e1267770c225d86b669e02eaa86ef4"
+  },
+  {
+    "source": "azure_perf_cost/503/perf-cost/burst_results-processed.json",
+    "provider": "azure",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "burst",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 9,
+    "observed_warm": 241,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 250,
+      "min": 518694.0,
+      "median": 3231191.5,
+      "max": 5997893.0
+    },
+    "empirical_client_p99_us": 5996235.0,
+    "source_sha256": "d2ab95d9ad9706e33cb14a33367d9f9041ed5560c8ff29aa336f5a051af796fd"
+  },
+  {
+    "source": "azure_perf_cost/503/perf-cost/sequential_results-processed.json",
+    "provider": "azure",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "sequential",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 250,
+    "valid_client_samples": 250,
+    "failed": 0,
+    "observed_cold": 1,
+    "observed_warm": 249,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 250,
+      "min": 292211.0,
+      "median": 400478.0,
+      "max": 1840927.0
+    },
+    "empirical_client_p99_us": 682417.0,
+    "source_sha256": "fce396ed4a6ce0e86c6148539abd0c0253957897ab2e657321e95d8cb0f5aa2e"
+  },
+  {
+    "source": "azure_perf_cost/503/perf-cost/warm_results-processed.json",
+    "provider": "azure",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": null,
+    "observed_memory_mb": [],
+    "observations": 646,
+    "valid_client_samples": 646,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 646,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 646,
+      "min": 414616.0,
+      "median": 1637266.0,
+      "max": 7923712.0
+    },
+    "empirical_client_p99_us": 7868583.0,
+    "source_sha256": "4408768c0c6aeb93fe9fbcd251a8427d90a3c6fad5a93b84be242a5a657e6ec3"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 248,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 248,
+      "min": 1964117.0,
+      "median": 5376577.0,
+      "max": 10187830.0
+    },
+    "empirical_client_p99_us": 9867838.0,
+    "source_sha256": "164a5836ad0dacf4f7ba88f7a0cec4301450846685f9fb851cf8e25aca07bc46"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/cold_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 4086027.0,
+      "median": 5365870.0,
+      "max": 12723530.0
+    },
+    "empirical_client_p99_us": 10283200.0,
+    "source_sha256": "f192075f330eab9dc18bf4c3e3ea949a58e528439200a423756b1ebdbd2e8826"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1831213.0,
+      "median": 5197043.0,
+      "max": 11786233.0
+    },
+    "empirical_client_p99_us": 6498253.0,
+    "source_sha256": "ada2d2e168c938f9e90327eab0c474770a9a53581b4638c1a84ca448d6e69be3"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/cold_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 3880888.0,
+      "median": 5225048.5,
+      "max": 7442025.0
+    },
+    "empirical_client_p99_us": 7209174.0,
+    "source_sha256": "11fbfd45d1e39de8e05f8152d758b6647f69b8f5fa2529191925753b18b0bb6e"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 3354050.0,
+      "median": 5167686.5,
+      "max": 6506607.0
+    },
+    "empirical_client_p99_us": 6369395.0,
+    "source_sha256": "bdc715a7c1391c6c552829b584e7c5ae9ac5eb03d75d7854e716c4907176105c"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 249,
+    "valid_client_samples": 249,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 249,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 249,
+      "min": 1204616.0,
+      "median": 1378148.0,
+      "max": 8112734.0
+    },
+    "empirical_client_p99_us": 3323569.0,
+    "source_sha256": "dadaba8c7a1876d65df52c3702e14a0b00176afbd1e23c052d53c453c73086cc"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/warm_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 239,
+    "valid_client_samples": 239,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 239,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 239,
+      "min": 3890787.0,
+      "median": 4767450.0,
+      "max": 7373559.0
+    },
+    "empirical_client_p99_us": 7141200.0,
+    "source_sha256": "ed63274fc5b1e180e4201ad717bc0236a493329a312b9e3248e73d59749f8332"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 228,
+    "valid_client_samples": 228,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 228,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 228,
+      "min": 1164278.0,
+      "median": 1295974.5,
+      "max": 5927960.0
+    },
+    "empirical_client_p99_us": 3700587.0,
+    "source_sha256": "468e3f6cc1b9404dd5f388cea64738d44f4188d6c828f1075445fddedcd2810c"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/warm_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 223,
+    "valid_client_samples": 223,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 223,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 223,
+      "min": 2157817.0,
+      "median": 2495769.0,
+      "max": 3900299.0
+    },
+    "empirical_client_p99_us": 3437731.0,
+    "source_sha256": "3168a5a0c62771b6053df6820965fc810d4b87d333088b1fc52e12e5e8f8ca3d"
+  },
+  {
+    "source": "gcp_perf_cost/120/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "120",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 218,
+    "valid_client_samples": 218,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 218,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 218,
+      "min": 1342895.0,
+      "median": 1641219.5,
+      "max": 2913232.0
+    },
+    "empirical_client_p99_us": 2393525.0,
+    "source_sha256": "3c8540658c96ea7eae567e0b92de2fb47d37fd1e2091234c6ac4f858568415f0"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 799218.0,
+      "median": 2579863.0,
+      "max": 3713434.0
+    },
+    "empirical_client_p99_us": 3684336.0,
+    "source_sha256": "ee4c2d46b77ea576cd1b47570d40fb907b0cc801dda2563660e6a4cd90d942b7"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/cold_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1860043.0,
+      "median": 2709627.5,
+      "max": 7297554.0
+    },
+    "empirical_client_p99_us": 6178236.0,
+    "source_sha256": "890347298155f4dbc69d3e2bdb2fda24f52305ed6b3d4d78c28c26def986e852"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 837074.0,
+      "median": 2694177.5,
+      "max": 4464301.0
+    },
+    "empirical_client_p99_us": 4436140.0,
+    "source_sha256": "bd2bef40c465166534de717e7fbb18c0bd2db5745a9278c668d5956d66b59ef1"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/cold_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1345350.0,
+      "median": 2482794.0,
+      "max": 3951477.0
+    },
+    "empirical_client_p99_us": 3942317.0,
+    "source_sha256": "7b67b713b9a5e00f578467e7a3e05586b9f0b508403915a3537399c1a7c4e060"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1255842.0,
+      "median": 2673030.0,
+      "max": 4680939.0
+    },
+    "empirical_client_p99_us": 4452536.0,
+    "source_sha256": "2aa10e758b95fd44faa70cf8edcab3336d935de301fa1a962567009a4f41ad0e"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 228,
+    "valid_client_samples": 228,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 228,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 228,
+      "min": 128298.0,
+      "median": 634685.0,
+      "max": 1863635.0
+    },
+    "empirical_client_p99_us": 1503516.0,
+    "source_sha256": "1a7b93ca0e7f664b72c11e0f3c3b77f5c8c31a184df20e1898de04c305e66ec7"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/warm_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 225,
+    "valid_client_samples": 225,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 225,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 225,
+      "min": 158215.0,
+      "median": 741879.0,
+      "max": 19847133.0
+    },
+    "empirical_client_p99_us": 18994594.0,
+    "source_sha256": "644199fbdfd1db7105621f555af387c3aa89bb3b75040cc0b68594eb84177fcb"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 246,
+      "min": 111552.0,
+      "median": 404998.0,
+      "max": 1594238.0
+    },
+    "empirical_client_p99_us": 1309970.0,
+    "source_sha256": "3fc6749c762a394dccf2659b6b1bcb61e49f4c2baf214563d3f31106a7596c02"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/warm_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 201,
+    "valid_client_samples": 201,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 201,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 201,
+      "min": 117360.0,
+      "median": 379662.0,
+      "max": 9089196.0
+    },
+    "empirical_client_p99_us": 8086809.0,
+    "source_sha256": "ba0751d33a0ab6d46278149ec484568595e3c42c1c8efc09de30dfc64274e4c2"
+  },
+  {
+    "source": "gcp_perf_cost/210_node/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_node",
+    "language": "nodejs",
+    "runtime_version": "10",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 213,
+    "valid_client_samples": 213,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 213,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 213,
+      "min": 115090.0,
+      "median": 238838.0,
+      "max": 4470252.0
+    },
+    "empirical_client_p99_us": 4386616.0,
+    "source_sha256": "f21eaee32d3feeefc6621d2a31ebdfc6828c92072a4367ba0013e2fde1b6eddf"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1902337.0,
+      "median": 5175115.0,
+      "max": 26983440.0
+    },
+    "empirical_client_p99_us": 10435724.0,
+    "source_sha256": "29f1d82bd82b09a82a3d64b34769839fe64f3502aa0813a3ef978415d4393d8c"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/cold_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 3776542.0,
+      "median": 5010676.5,
+      "max": 13186742.0
+    },
+    "empirical_client_p99_us": 11881808.0,
+    "source_sha256": "28691137594076cb5613e750d4a49c5839ac1584574429ff7f93559814b22fcb"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1789945.0,
+      "median": 4987435.5,
+      "max": 7896340.0
+    },
+    "empirical_client_p99_us": 7862703.0,
+    "source_sha256": "04132144d1c9a4adc761f4d5d591bac3997f1f547420cdf5cee5538106333310"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/cold_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 3860287.0,
+      "median": 5006517.0,
+      "max": 6628605.0
+    },
+    "empirical_client_p99_us": 6597935.0,
+    "source_sha256": "6111ddcc53f6a445a9c676e8eed608267202632e37d860ae2cbd08f01b2fd67a"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 2729580.0,
+      "median": 4940407.5,
+      "max": 8437573.0
+    },
+    "empirical_client_p99_us": 8250984.0,
+    "source_sha256": "b83ff1a14348f0eb8e754489cec71b4dd0ae27bc7aad53ffc56ea5c8da996c65"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 237,
+    "valid_client_samples": 237,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 237,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 237,
+      "min": 810756.0,
+      "median": 974731.0,
+      "max": 3196929.0
+    },
+    "empirical_client_p99_us": 1253118.0,
+    "source_sha256": "85ee4883f3715241900476bc829732c1f67298cf7f81f37c0c23fc1e8c29d35d"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/warm_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 245,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 245,
+      "min": 2163246.0,
+      "median": 2633705.0,
+      "max": 3353288.0
+    },
+    "empirical_client_p99_us": 3127331.0,
+    "source_sha256": "04d0e287022e352d7dae6cb8ee47012f210cbda46f665afd11cd6299d7dd1746"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 246,
+      "min": 777046.0,
+      "median": 878110.0,
+      "max": 1047093.0
+    },
+    "empirical_client_p99_us": 1021489.0,
+    "source_sha256": "710a41e698132efbd713147d6e4d83784822ca28b76e8c64700c276fe62a12d0"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/warm_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 223,
+    "valid_client_samples": 223,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 223,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 223,
+      "min": 1189588.0,
+      "median": 1530418.0,
+      "max": 1827516.0
+    },
+    "empirical_client_p99_us": 1710079.0,
+    "source_sha256": "2801b3ad45b3fd74741ce17f364ea9bbf8501aaca41eb8003b38b23b1d5fc2fa"
+  },
+  {
+    "source": "gcp_perf_cost/210_python/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "210_python",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 247,
+      "min": 949739.0,
+      "median": 1096601.0,
+      "max": 1635811.0
+    },
+    "empirical_client_p99_us": 1327880.0,
+    "source_sha256": "4baed49ccccb6466061f6a55e750a5a8b2869fa9eaa2b37d6b0a717e8e05ec29"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 8157254.0,
+      "median": 10826504.0,
+      "max": 13520444.0
+    },
+    "empirical_client_p99_us": 13027768.0,
+    "source_sha256": "e49208b58bb67503f973ba19a3422dfe14fdc7cd96c2d5922aed719f7d71bf95"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 7192183.0,
+      "median": 10740923.0,
+      "max": 13841325.0
+    },
+    "empirical_client_p99_us": 12471945.0,
+    "source_sha256": "7e8077fe745d28f12801670e762254d593194ad5a1afdb7f7fb6e5bb14a1e7c9"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/cold_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 10081697.0,
+      "median": 12158885.5,
+      "max": 17181067.0
+    },
+    "empirical_client_p99_us": 17086123.0,
+    "source_sha256": "24e67f45d566c689b645e72ffc187b35be1a22a47d0e884d8a5e07863688c048"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 9215309.0,
+      "median": 11871239.5,
+      "max": 22481369.0
+    },
+    "empirical_client_p99_us": 22142413.0,
+    "source_sha256": "93a86ab6b09db84365f9205a173fdaea5e037355f1c36b6fbea2322d805a1c3a"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 248,
+    "valid_client_samples": 248,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 248,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 248,
+      "min": 6162053.0,
+      "median": 6543771.5,
+      "max": 8794789.0
+    },
+    "empirical_client_p99_us": 8183273.0,
+    "source_sha256": "7a8382a420d91ba8ef896dc34c7623b298017b69dfb68b634b7af1be4ad3d58a"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 232,
+    "valid_client_samples": 232,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 232,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 232,
+      "min": 6092894.0,
+      "median": 6400401.0,
+      "max": 7591663.0
+    },
+    "empirical_client_p99_us": 7464528.0,
+    "source_sha256": "354837e0fae94dd2001d4020c137ae63273b7e3843a0900cb09864650c573dd3"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/warm_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 247,
+    "valid_client_samples": 247,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 247,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 247,
+      "min": 9389353.0,
+      "median": 10757897.0,
+      "max": 12627294.0
+    },
+    "empirical_client_p99_us": 12121438.0,
+    "source_sha256": "68b04ecafcff2723f50e859dcdcf91f3d02d09672bfdd6c2deb2961e7c598eaf"
+  },
+  {
+    "source": "gcp_perf_cost/311/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "311",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 246,
+      "min": 6837458.0,
+      "median": 7304792.0,
+      "max": 9007276.0
+    },
+    "empirical_client_p99_us": 8829299.0,
+    "source_sha256": "079c4dbb41d8b4f49bdd55e58fa86e29f329f3107baa769bf30b7fbb9bdd46a2"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 9230846.0,
+      "median": 11814997.5,
+      "max": 15244238.0
+    },
+    "empirical_client_p99_us": 15089852.0,
+    "source_sha256": "974a68792e4063e0e93cf56b6c9b12aa54b7d154534d81b89a248c3699e80b88"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 7497699.0,
+      "median": 10970359.0,
+      "max": 13487202.0
+    },
+    "empirical_client_p99_us": 13465590.0,
+    "source_sha256": "64be6e858a011f82f6b5118a0675f440c7334e7f5566ba542075daa24dc196cc"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 237,
+    "valid_client_samples": 237,
+    "failed": 0,
+    "observed_cold": 237,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 237,
+      "min": 8509690.0,
+      "median": 11257050.0,
+      "max": 18883652.0
+    },
+    "empirical_client_p99_us": 18243980.0,
+    "source_sha256": "0bc27034d555a2c2cb32a90db652ecaef1a5dadff0fd92c577eb90e485c7eb66"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 239,
+    "valid_client_samples": 239,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 239,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 239,
+      "min": 664580.0,
+      "median": 833927.0,
+      "max": 1157520.0
+    },
+    "empirical_client_p99_us": 1060972.0,
+    "source_sha256": "02b0b564893e64306078ce5a0617bd848e74f68ee3ad0f5edb5953e6cd094c5f"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 235,
+    "valid_client_samples": 235,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 235,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 235,
+      "min": 566188.0,
+      "median": 722635.0,
+      "max": 1140211.0
+    },
+    "empirical_client_p99_us": 1005993.0,
+    "source_sha256": "d3f9d7f60acfbe29aba6d3621dbd20a1c9a12a1b9103ef63e2bab7174ca3eaab"
+  },
+  {
+    "source": "gcp_perf_cost/411/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "411",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 236,
+    "valid_client_samples": 236,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 236,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 236,
+      "min": 1018798.0,
+      "median": 1244940.5,
+      "max": 1538852.0
+    },
+    "empirical_client_p99_us": 1513232.0,
+    "source_sha256": "93d828f1c90fa9b2dede465a2e07f375de7fe65f74fd0b10c7e3a5a8588ed46d"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/cold_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 587825.0,
+      "median": 3713538.0,
+      "max": 6106217.0
+    },
+    "empirical_client_p99_us": 5524565.0,
+    "source_sha256": "6254a4d78346fc793c8d1b4abd9da86c2b6a32d7516a848c77e3f783825bab81"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/cold_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 2983796.0,
+      "median": 3729349.5,
+      "max": 6475487.0
+    },
+    "empirical_client_p99_us": 6096134.0,
+    "source_sha256": "550670f1918dfdfb6dbc7c61d5e51ce654aef448ca2558117d4cc59cbcea035b"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/cold_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 670528.0,
+      "median": 3775418.5,
+      "max": 4935318.0
+    },
+    "empirical_client_p99_us": 4893680.0,
+    "source_sha256": "0a2901f018b4535ce23ac1a4d75cca29169767e1b82067bcc360f990cca5d79b"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/cold_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 1978288.0,
+      "median": 3668049.5,
+      "max": 5121147.0
+    },
+    "empirical_client_p99_us": 5044846.0,
+    "source_sha256": "eb44329ab54172eb2a68aed39bbff167acd262ebe76241314df1ffe88f6f98f1"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/cold_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "cold",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 200,
+    "valid_client_samples": 200,
+    "failed": 0,
+    "observed_cold": 200,
+    "observed_warm": 0,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 200,
+      "min": 968854.0,
+      "median": 3805939.0,
+      "max": 6306382.0
+    },
+    "empirical_client_p99_us": 6191596.0,
+    "source_sha256": "eca202b2bf64812fcf7cf711529156d36820da7ae1896561c7d6b07ed1689a61"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/warm_results_1024-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 1024,
+    "observed_memory_mb": [],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 245,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 245,
+      "min": 192214.0,
+      "median": 425128.0,
+      "max": 664521.0
+    },
+    "empirical_client_p99_us": 656849.0,
+    "source_sha256": "ef4fcc673c783b4fd371a4b19a4e8ac813bfcbb8435fd71478806fd5cb66581c"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/warm_results_128-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 128,
+    "observed_memory_mb": [],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 246,
+      "min": 921324.0,
+      "median": 1282711.0,
+      "max": 1661318.0
+    },
+    "empirical_client_p99_us": 1603701.0,
+    "source_sha256": "ff07b25567b4432a5fc7dfd5128dd5fbbf5f045b2b3bca08764bf2fc61f10132"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/warm_results_2048-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 2048,
+    "observed_memory_mb": [],
+    "observations": 237,
+    "valid_client_samples": 237,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 237,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 237,
+      "min": 231576.0,
+      "median": 682663.0,
+      "max": 883154.0
+    },
+    "empirical_client_p99_us": 880915.0,
+    "source_sha256": "488efad472c12c4885b055206f2374de98be21923ecbf31d417494b36752d1d3"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/warm_results_256-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 256,
+    "observed_memory_mb": [],
+    "observations": 246,
+    "valid_client_samples": 246,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 246,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 246,
+      "min": 465568.0,
+      "median": 683730.0,
+      "max": 937874.0
+    },
+    "empirical_client_p99_us": 896517.0,
+    "source_sha256": "0f1e1b985bb1027f267469cf3542f1afe26c31ef9146aa55a64fa97f89fe78ff"
+  },
+  {
+    "source": "gcp_perf_cost/503/perf-cost/warm_results_512-processed.json",
+    "provider": "gcp",
+    "benchmark": "503",
+    "language": "python",
+    "runtime_version": "3.7",
+    "protocol": "warm",
+    "declared_memory_mb": 512,
+    "observed_memory_mb": [],
+    "observations": 245,
+    "valid_client_samples": 245,
+    "failed": 0,
+    "observed_cold": 0,
+    "observed_warm": 245,
+    "billing_complete_samples": 0,
+    "filename_memory_mismatch": 0,
+    "billing_field_names": [
+      "billing._billed_time",
+      "billing._gb_seconds",
+      "billing._memory"
+    ],
+    "mean_compute_gb_seconds": null,
+    "client_us": {
+      "n": 245,
+      "min": 237853.0,
+      "median": 504359.0,
+      "max": 686001.0
+    },
+    "empirical_client_p99_us": 674506.0,
+    "source_sha256": "a9cd5643a3dbdf9bb4e3b5f89920e1904d70a5cdd06f025935222ab89aaac345"
+  }
+]

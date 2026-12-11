@@ -1,0 +1,34 @@
+{
+  "canonical_json_files": 146,
+  "implementation_workloads": [
+    "120",
+    "210_node",
+    "210_python",
+    "311",
+    "411",
+    "503"
+  ],
+  "implementation_workload_count": 6,
+  "functional_task_note": "Five broad function families, six implementation workload IDs. Thumbnail Python emits aspect-preserving JPEG, while Node.js resizes to PNG; they are not treated as interchangeable configurations in constructed cases.",
+  "raw_invocation_records": 35165,
+  "valid_client_samples": 35165,
+  "protocols": [
+    "burst",
+    "cold",
+    "sequential",
+    "warm"
+  ],
+  "providers": [
+    "aws",
+    "azure",
+    "gcp"
+  ],
+  "distinct_workload_provider_memory_combinations": 70,
+  "filename_memory_mismatch_rows": 47,
+  "iaas_json_files_outside_faas_matrix": 42,
+  "direct_dollar_cost_field": false,
+  "preexisting_end_to_end_sla_field": false,
+  "native_workflow_graph": false,
+  "iaas_timing_runs": 24,
+  "iaas_timing_observations": 4800
+}
