@@ -1,0 +1,30 @@
+{
+  "status": "PASS_VISUAL_QA",
+  "backend": "Microsoft Word COM PDF export and bundled Poppler via the managed render_docx DPI routine",
+  "canonical_log": "qa/canonical_renderer.log",
+  "canonical_failure": "No bundled LibreOffice is supplied on this Windows runtime; canonical renderer cannot resolve soffice.exe.",
+  "pages": 6,
+  "dpi": 165,
+  "docx_sha256": "c39c682feb7bc5baf09065377d7fa7d1a82708790d2fbcfee649c91a1677a7a3",
+  "inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "checks": [
+    "All final pages inspected or pixel-identical to already inspected pages.",
+    "No clipped text, missing Chinese glyphs, overlapping footer or broken tables.",
+    "Title and headings black; table borders and source hyperlinks present."
+  ],
+  "page_image_sha256": {
+    "page-1.png": "a17b658b891233363ba80172af16aaaf4dc35a43110043b51c38ab9e212f385b",
+    "page-2.png": "c987e7067eaad1f11f29078cdef550af360187a657cca07fdbb967a4edf97fd1",
+    "page-3.png": "ae4c3fa21427f58b8b3ac35711bed3f74866bcb3fc4d88e7420c2318f9f47074",
+    "page-4.png": "3fbd8074f82bdf743262c8c0037d4477a658454c21da10b1eb1f1e2ea47bbbbd",
+    "page-5.png": "fd40be40a438928f42b6b5482a23eace1f91fa721b0cfa41ac6984ae9de9528e",
+    "page-6.png": "3f802039657048c082a49ea7f742b8059a9db9bcb02b329c2279e9028e3fc16b"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "dataset": "US BTS official historical products derived CCMCKP benchmark",
+  "package_version": "20261211",
+  "original_dataset_version": "20261210",
+  "raw_archives": 44,
+  "raw_ontime_months": 36,
+  "raw_ticket_quarters": 8,
+  "raw_zip_bytes": 998434945,
+  "raw_ontime_records": 21839176,
+  "raw_ticket_records": 35203895,
+  "train_years": [
+    2022,
+    2023
+  ],
+  "holdout_years": [
+    2024
+  ],
+  "markets": 50,
+  "options": 533,
+  "train_pool_rows": 1756822,
+  "holdout_pool_rows": 846773,
+  "training_sample_per_option": 500,
+  "cases": 8,
+  "instances": [
+    {
+      "name": "BTS_10_VARN_500_",
+      "m": 10,
+      "options": 170
+    },
+    {
+      "name": "BTS_20_VARN_500_",
+      "m": 20,
+      "options": 278
+    },
+    {
+      "name": "BTS_30_VARN_500_",
+      "m": 30,
+      "options": 379
+    },
+    {
+      "name": "BTS_50_VARN_500_",
+      "m": 50,
+      "options": 533
+    }
+  ],
+  "processed_bytes_unchanged": true,
+  "original_dataset_commit": "3df95583e5683c45f3b5f4dcbc296a37f79b853f",
+  "raw_release": "https://github.com/quanliangwen/1/releases/tag/ccmckp-us-bts-official-products-20261210",
+  "raw_ZIPs_included": false,
+  "large_solver_logs_included": false,
+  "inner_2022_failed_calibration_data_included": false
+}
