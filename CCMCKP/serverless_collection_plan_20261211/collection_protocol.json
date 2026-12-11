@@ -1,0 +1,186 @@
+{
+  "version": "1.0",
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "status": "DESIGN_ONLY_NOT_DEPLOYED",
+  "deployment_authorized_by_this_package": false,
+  "budget_usd": null,
+  "business": "Single-receipt machine processing from submitted uploaded image to persisted response",
+  "platform": {
+    "function_service": "AWS Lambda on-demand",
+    "orchestrator": "Step Functions Synchronous Express",
+    "region": "us-east-1",
+    "architecture": "x86_64",
+    "threads": 2,
+    "tmp_mb": 512,
+    "provisioned_concurrency": false,
+    "snapstart": false,
+    "workflow_retries": 0,
+    "sdk_retries": 0,
+    "function_timeout_s": 30,
+    "task_timeout_s": 35,
+    "workflow_timeout_s": 180,
+    "client_timeout_s": 185,
+    "max_client_inflight": 64
+  },
+  "stages": [
+    {
+      "stage_id": "C1",
+      "name": "图像预处理",
+      "resource_group": "L"
+    },
+    {
+      "stage_id": "C2",
+      "name": "文字区域检测",
+      "resource_group": "H"
+    },
+    {
+      "stage_id": "C3",
+      "name": "区域文字识别",
+      "resource_group": "H"
+    },
+    {
+      "stage_id": "C4",
+      "name": "票据字段解析",
+      "resource_group": "L"
+    },
+    {
+      "stage_id": "C5",
+      "name": "校验与持久化",
+      "resource_group": "L"
+    }
+  ],
+  "scales": [
+    {
+      "id": "small",
+      "items_per_stage": 4,
+      "total_items": 20,
+      "combinations": 1024
+    },
+    {
+      "id": "medium",
+      "items_per_stage": 6,
+      "total_items": 30,
+      "combinations": 7776
+    },
+    {
+      "id": "large",
+      "items_per_stage": 8,
+      "total_items": 40,
+      "combinations": 32768
+    }
+  ],
+  "inputs": {
+    "dataset": "CORD v2",
+    "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+    "license": "CC-BY-4.0",
+    "unique_images_by_original_split": {
+      "train": 800,
+      "validation": 100,
+      "test": 100
+    },
+    "runtime_observations_provided_by_dataset": false,
+    "annotations_allowed_in_timed_input": false,
+    "deduplication": "SHA256 across original splits before collection"
+  },
+  "workload": {
+    "arrivals_per_second": 0.2,
+    "arrival_mode": "open_loop",
+    "random_seeds": {
+      "profile": 2026121101,
+      "calibration": 2026121102,
+      "blind_test": 2026121103
+    },
+    "cold_start_policy": "NATURAL_OBSERVED_NOT_FORCED",
+    "load_scenarios_mixed": false
+  },
+  "profiling": {
+    "unique_train_images": 800,
+    "full_requests_per_image": 8,
+    "full_requests": 6400,
+    "max_stage_invocations": 32000,
+    "nominal_observations_per_configuration": 800,
+    "coverage_condition": "Only if no upstream failures or missing stage records",
+    "allocation": "Independent randomized memory permutation per stage per input; paired real workflows"
+  },
+  "calibration": {
+    "unique_validation_images": 100,
+    "max_unique_policies": 12,
+    "real_requests_per_policy": 2000,
+    "input_selection": "IID draws with replacement from fixed validation image pool",
+    "policy_candidates_per_case": 2,
+    "internal_probability_candidates": [
+      0.99,
+      0.995
+    ],
+    "selection": "Among candidates meeting empirical and conditional CP lower .99, choose lowest validation gross full cost",
+    "family_alpha": 0.004166666666666667,
+    "no_passing_candidate": "REPORT_NOT_FOUND_NO_EXTRA_THRESHOLD_SCAN"
+  },
+  "blind_test": {
+    "unique_test_images": 100,
+    "requests_per_frozen_policy": 5000,
+    "max_primary_policies": 6,
+    "max_reference_policies": 2,
+    "min_time_blocks_per_policy": 50,
+    "input_selection": "IID draws with replacement from fixed test image pool",
+    "early_stop_for_success": false
+  },
+  "formal_collection_upper_bound": {
+    "workflows": 70400,
+    "business_function_invocations": 352000,
+    "nominal_send_hours": 97.778,
+    "excludes": [
+      "P0",
+      "Explicitly documented collection-outage reruns"
+    ]
+  },
+  "slo": {
+    "origin": "PRE_REGISTERED_EXPERIMENTAL_SLO_NOT_PRODUCTION_SLA",
+    "target_probability": 0.99,
+    "deadlines_ms": [
+      10000,
+      20000
+    ],
+    "timing_boundary": "Client monotonic time around StartSyncExecution; image upload excluded",
+    "success": "SUCCEEDED plus valid frozen-format persisted machine-processing response within deadline",
+    "failure_counted_as_sla_miss": true,
+    "timeout_is_right_censored": true,
+    "primary_denominator": "Every actually submitted request",
+    "confidence": "One-sided Clopper-Pearson conditional on iid; family tail alpha .05/6 for six primary claims",
+    "temporal_dependence": "Report time blocks and dependence; no unconditional binomial guarantee"
+  },
+  "model": {
+    "algorithm": "B1_v2_4_Eval_FFT_CDF_NoSubCap",
+    "classes": 5,
+    "weight": "Nonoverlapping Task wall time",
+    "item_cost": "Training mean Lambda gross cost plus attributable stage I/O",
+    "failure_censoring_compatibility": "REQUIRED_GATE_BEFORE_EXPORT_NO_SILENT_SUCCESS_ONLY_FILTER",
+    "independent_convolution_is_proven": false,
+    "orchestration_residual_is_constant": false,
+    "full_bill_objective_is_exactly_additive": false,
+    "final_evaluation": "Real full-workflow blind requests"
+  },
+  "price_snapshot": {
+    "status": "REQUIRED_BEFORE_FORMAL_COLLECTION",
+    "region": "us-east-1",
+    "currency": "USD",
+    "retrieved_at": null,
+    "lambda_gb_second_rate": null,
+    "lambda_request_rate": null,
+    "express_gb_second_rate": null,
+    "express_request_rate": null,
+    "pricing_tier": null,
+    "free_tier_credits_excluded": true
+  },
+  "required_freezes": [
+    "business success rule",
+    "valid configuration ARNs",
+    "container and model digests",
+    "image manifest",
+    "pricing snapshot",
+    "budget",
+    "code and policy versions",
+    "SLO and arrival protocol"
+  ]
+}
