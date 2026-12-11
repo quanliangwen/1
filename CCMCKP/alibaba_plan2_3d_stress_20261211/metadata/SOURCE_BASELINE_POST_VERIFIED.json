@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "SLA_status": "PASS_EXACT_CDF_UNIFIED_INTEGER",
+  "all_eight_SLA_gates_pass": true,
+  "manifest_files_verified": 4913,
+  "manifest_sha256": "d656f0789a769a1d787d8b91e2ebbef75c4c127e27dc106129b7c03401f8cae6",
+  "raw_files": 13,
+  "training_options": 1100,
+  "unique_training_pools": 500,
+  "training_leaf_observations": 2292391,
+  "unique_future_options": 500,
+  "unique_future_observations": 19408567,
+  "minimum_future_observations": 4098,
+  "future_text_roundtrip": "PASS",
+  "selected_leaf_keys_unique_within_each_shard": true,
+  "selected_keys_absent_from_same_shard_parent_tables": true,
+  "training_future_traceids_disjoint": true,
+  "future_cross_shard_shared_selected_traceids": 2529,
+  "future_cross_shard_duplicate_selected_RPC_events": 0,
+  "dedup_scope": "Future RPC keys globally unique across shards1..9; frozen training and SLA unchanged.",
+  "independent_raw_csv_prefix_observations_checked": 42801,
+  "nested_samples_and_costs_identical": true,
+  "future_text_hardlinks": 1100,
+  "cases": [
+    {
+      "instance": "ALI_10_10_500_",
+      "intensity": "tight",
+      "T": 23,
+      "safe_probability": 0.9999958911071064,
+      "cheap_probability": 0.800185444587605
+    },
+    {
+      "instance": "ALI_10_10_500_",
+      "intensity": "loose",
+      "T": 34,
+      "safe_probability": 1.0,
+      "cheap_probability": 0.8502209980300652
+    },
+    {
+      "instance": "ALI_20_10_500_",
+      "intensity": "tight",
+      "T": 48,
+      "safe_probability": 0.999961091419861,
+      "cheap_probability": 0.7072259156578968
+    },
+    {
+      "instance": "ALI_20_10_500_",
+      "intensity": "loose",
+      "T": 69,
+      "safe_probability": 0.999999999999876,
+      "cheap_probability": 0.8807041466571499
+    },
+    {
+      "instance": "ALI_30_10_500_",
+      "intensity": "tight",
+      "T": 261,
+      "safe_probability": 0.9979999999816207,
+      "cheap_probability": 0.924206405289939
+    },
+    {
+      "instance": "ALI_30_10_500_",
+      "intensity": "loose",
+      "T": 349,
+      "safe_probability": 1.0,
+      "cheap_probability": 0.9402876118043676
+    },
+    {
+      "instance": "ALI_50_10_500_",
+      "intensity": "tight",
+      "T": 5238,
+      "safe_probability": 1.0,
+      "cheap_probability": 0.9346220138685171
+    },
+    {
+      "instance": "ALI_50_10_500_",
+      "intensity": "loose",
+      "T": 9389,
+      "safe_probability": 1.0,
+      "cheap_probability": 0.9369356308464456
+    }
+  ],
+  "original_baseline": {},
+  "solver_executed": false,
+  "elapsed_seconds": 62.280999999988126,
+  "utc": "2026-12-11T16:03:43.259571+00:00",
+  "historical_parent_comparison": "UNAVAILABLE_HISTORICAL_PARENT_DIRECTORY_MISSING",
+  "original_cli_status": "FAILED_BEFORE_VALIDATION_DUE_TO_MISSING_HISTORICAL_PARENT",
+  "method": "Unmodified source verifier verify() called directly; source write guard enabled"
+}

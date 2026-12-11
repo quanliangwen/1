@@ -1,0 +1,1781 @@
+{
+  "status": "PASS",
+  "shards": [
+    {
+      "shard_id": 0,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1967287,
+        "elapsed_milliseconds": 41659,
+        "invalid_rpctype": 92999,
+        "invalid_width": 1089,
+        "shard_id": 0,
+        "total_rows": 13332356,
+        "unique_parent_keys": 4225134,
+        "unique_rpc_keys_before_value_filters": 11270981,
+        "unique_traceids_all_rows": 2141207
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 355622,
+        "elapsed_milliseconds": 45974,
+        "invalid_dm_or_pod": 996721,
+        "invalid_rpctype": 92999,
+        "invalid_width": 1089,
+        "leaf_valid_rows": 4264756,
+        "nonleaf_dropped": 3692967,
+        "shard_id": 0,
+        "total_rows": 13332356,
+        "unique_parent_keys": 4225134,
+        "valid_leaf_unique_keys": 4264756,
+        "zero_rt": 3928202
+      },
+      "coarse_observations": 3030943,
+      "cross_shard_duplicates_removed": 0
+    },
+    {
+      "shard_id": 1,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1911678,
+        "elapsed_milliseconds": 41742,
+        "invalid_rpctype": 89895,
+        "invalid_width": 982,
+        "shard_id": 1,
+        "total_rows": 12973858,
+        "unique_parent_keys": 4162146,
+        "unique_rpc_keys_before_value_filters": 10971303,
+        "unique_traceids_all_rows": 2116800
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 345617,
+        "elapsed_milliseconds": 44132,
+        "invalid_dm_or_pod": 928029,
+        "invalid_rpctype": 89895,
+        "invalid_width": 982,
+        "leaf_valid_rows": 4162631,
+        "nonleaf_dropped": 3631051,
+        "shard_id": 1,
+        "total_rows": 12973858,
+        "unique_parent_keys": 4162146,
+        "valid_leaf_unique_keys": 4162631,
+        "zero_rt": 3815653
+      },
+      "coarse_observations": 2965171,
+      "cross_shard_duplicates_removed": 7
+    },
+    {
+      "shard_id": 2,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1846547,
+        "elapsed_milliseconds": 40542,
+        "invalid_rpctype": 88464,
+        "invalid_width": 1007,
+        "shard_id": 2,
+        "total_rows": 12880543,
+        "unique_parent_keys": 4113746,
+        "unique_rpc_keys_before_value_filters": 10944525,
+        "unique_traceids_all_rows": 2098543
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 338016,
+        "elapsed_milliseconds": 43108,
+        "invalid_dm_or_pod": 854972,
+        "invalid_rpctype": 88464,
+        "invalid_width": 1007,
+        "leaf_valid_rows": 4166313,
+        "nonleaf_dropped": 3623102,
+        "shard_id": 2,
+        "total_rows": 12880543,
+        "unique_parent_keys": 4113746,
+        "valid_leaf_unique_keys": 4166313,
+        "zero_rt": 3808669
+      },
+      "coarse_observations": 2981521,
+      "cross_shard_duplicates_removed": 4
+    },
+    {
+      "shard_id": 3,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1874713,
+        "elapsed_milliseconds": 40465,
+        "invalid_rpctype": 85231,
+        "invalid_width": 1003,
+        "shard_id": 3,
+        "total_rows": 12796067,
+        "unique_parent_keys": 4074730,
+        "unique_rpc_keys_before_value_filters": 10835120,
+        "unique_traceids_all_rows": 2074045
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 343663,
+        "elapsed_milliseconds": 43781,
+        "invalid_dm_or_pod": 885966,
+        "invalid_rpctype": 85231,
+        "invalid_width": 1003,
+        "leaf_valid_rows": 4085500,
+        "nonleaf_dropped": 3611153,
+        "shard_id": 3,
+        "total_rows": 12796067,
+        "unique_parent_keys": 4074730,
+        "valid_leaf_unique_keys": 4085500,
+        "zero_rt": 3783551
+      },
+      "coarse_observations": 2911077,
+      "cross_shard_duplicates_removed": 2
+    },
+    {
+      "shard_id": 4,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1934240,
+        "elapsed_milliseconds": 40075,
+        "invalid_rpctype": 84963,
+        "invalid_width": 923,
+        "shard_id": 4,
+        "total_rows": 12677224,
+        "unique_parent_keys": 4043468,
+        "unique_rpc_keys_before_value_filters": 10657098,
+        "unique_traceids_all_rows": 2058815
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 353206,
+        "elapsed_milliseconds": 43306,
+        "invalid_dm_or_pod": 898097,
+        "invalid_rpctype": 84963,
+        "invalid_width": 923,
+        "leaf_valid_rows": 4006274,
+        "nonleaf_dropped": 3581213,
+        "shard_id": 4,
+        "total_rows": 12677224,
+        "unique_parent_keys": 4043468,
+        "valid_leaf_unique_keys": 4006274,
+        "zero_rt": 3752548
+      },
+      "coarse_observations": 2897132,
+      "cross_shard_duplicates_removed": 4
+    },
+    {
+      "shard_id": 5,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 2033920,
+        "elapsed_milliseconds": 41197,
+        "invalid_rpctype": 86033,
+        "invalid_width": 862,
+        "shard_id": 5,
+        "total_rows": 12868077,
+        "unique_parent_keys": 4050602,
+        "unique_rpc_keys_before_value_filters": 10747262,
+        "unique_traceids_all_rows": 2062205
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 367122,
+        "elapsed_milliseconds": 43692,
+        "invalid_dm_or_pod": 966932,
+        "invalid_rpctype": 86033,
+        "invalid_width": 862,
+        "leaf_valid_rows": 4050994,
+        "nonleaf_dropped": 3605293,
+        "shard_id": 5,
+        "total_rows": 12868077,
+        "unique_parent_keys": 4050602,
+        "valid_leaf_unique_keys": 4050994,
+        "zero_rt": 3790841
+      },
+      "coarse_observations": 2928502,
+      "cross_shard_duplicates_removed": 2
+    },
+    {
+      "shard_id": 6,
+      "pass1": {
+        "duplicate_rpc_key_rows_before_leaf_and_value_filters": 1901659,
+        "elapsed_milliseconds": 39130,
+        "invalid_rpctype": 83545,
+        "invalid_width": 894,
+        "shard_id": 6,
+        "total_rows": 12390627,
+        "unique_parent_keys": 3947913,
+        "unique_rpc_keys_before_value_filters": 10404529,
+        "unique_traceids_all_rows": 2019134
+      },
+      "pass2": {
+        "dup_valid_leaf_dropped": 349321,
+        "elapsed_milliseconds": 41704,
+        "invalid_dm_or_pod": 878712,
+        "invalid_rpctype": 83545,
+        "invalid_width": 894,
+        "leaf_valid_rows": 3930661,
+        "nonleaf_dropped": 3487804,
+        "shard_id": 6,
+        "total_rows": 12390627,
+        "unique_parent_keys": 3947913,
+        "valid_leaf_unique_keys": 3930661,
+        "zero_rt": 3659690
+      },
+      "coarse_observations": 2835438,
+      "cross_shard_duplicates_removed": 6
+    }
+  ],
+  "coarse_candidate_count": 123,
+  "candidate_count": 63,
+  "candidate_ranking": [
+    {
+      "dm": "MS_37691",
+      "qualified_training_calls": 3981920,
+      "qualified_pods": 1434,
+      "mean_ratio": 40.928210880538415,
+      "weighted_mean_ms": 1.493315787358862,
+      "max_pod_mean_ms": 40.928210880538415
+    },
+    {
+      "dm": "MS_28467",
+      "qualified_training_calls": 878027,
+      "qualified_pods": 93,
+      "mean_ratio": 1.766990291262136,
+      "weighted_mean_ms": 1.0396468445731168,
+      "max_pod_mean_ms": 1.766990291262136
+    },
+    {
+      "dm": "MS_46825",
+      "qualified_training_calls": 796127,
+      "qualified_pods": 544,
+      "mean_ratio": 11.07952410770194,
+      "weighted_mean_ms": 1.0763358107437633,
+      "max_pod_mean_ms": 11.07952410770194
+    },
+    {
+      "dm": "MS_28617",
+      "qualified_training_calls": 736417,
+      "qualified_pods": 153,
+      "mean_ratio": 1.5616332420725008,
+      "weighted_mean_ms": 1.245236055115512,
+      "max_pod_mean_ms": 1.6105872622001653
+    },
+    {
+      "dm": "MS_2827",
+      "qualified_training_calls": 638787,
+      "qualified_pods": 54,
+      "mean_ratio": 1.354795500834628,
+      "weighted_mean_ms": 1.1438632908935216,
+      "max_pod_mean_ms": 1.456568144499179
+    },
+    {
+      "dm": "MS_55085",
+      "qualified_training_calls": 521145,
+      "qualified_pods": 618,
+      "mean_ratio": 1.4039397512864495,
+      "weighted_mean_ms": 1.0980130290034444,
+      "max_pod_mean_ms": 1.4119318181818181
+    },
+    {
+      "dm": "MS_44585",
+      "qualified_training_calls": 480756,
+      "qualified_pods": 319,
+      "mean_ratio": 3.5726441853135835,
+      "weighted_mean_ms": 2.5827841982211353,
+      "max_pod_mean_ms": 3.5726441853135835
+    },
+    {
+      "dm": "MS_32402",
+      "qualified_training_calls": 455258,
+      "qualified_pods": 218,
+      "mean_ratio": 1.5227586219192362,
+      "weighted_mean_ms": 1.244562423944225,
+      "max_pod_mean_ms": 1.6302717900656045
+    },
+    {
+      "dm": "MS_50265",
+      "qualified_training_calls": 367883,
+      "qualified_pods": 361,
+      "mean_ratio": 2.1023385590314727,
+      "weighted_mean_ms": 1.848008741909792,
+      "max_pod_mean_ms": 2.9415073115860517
+    },
+    {
+      "dm": "MS_28737",
+      "qualified_training_calls": 361112,
+      "qualified_pods": 77,
+      "mean_ratio": 1.6176685436887075,
+      "weighted_mean_ms": 1.059455238264029,
+      "max_pod_mean_ms": 1.6702613023641641
+    },
+    {
+      "dm": "MS_25648",
+      "qualified_training_calls": 328988,
+      "qualified_pods": 229,
+      "mean_ratio": 1.566473605740645,
+      "weighted_mean_ms": 1.0409923766216398,
+      "max_pod_mean_ms": 1.5717192268565616
+    },
+    {
+      "dm": "MS_23205",
+      "qualified_training_calls": 320452,
+      "qualified_pods": 576,
+      "mean_ratio": 16.712163789642712,
+      "weighted_mean_ms": 2.6865177936165168,
+      "max_pod_mean_ms": 17.714893617021275
+    },
+    {
+      "dm": "MS_14304",
+      "qualified_training_calls": 288150,
+      "qualified_pods": 169,
+      "mean_ratio": 1.4064208237620845,
+      "weighted_mean_ms": 1.0697032795419052,
+      "max_pod_mean_ms": 1.4391575663026521
+    },
+    {
+      "dm": "MS_35973",
+      "qualified_training_calls": 283406,
+      "qualified_pods": 182,
+      "mean_ratio": 1.4102713446938486,
+      "weighted_mean_ms": 1.1169064875126145,
+      "max_pod_mean_ms": 1.4368507381082558
+    },
+    {
+      "dm": "MS_53745",
+      "qualified_training_calls": 277276,
+      "qualified_pods": 99,
+      "mean_ratio": 4.251718365760427,
+      "weighted_mean_ms": 1.5066179546733218,
+      "max_pod_mean_ms": 5.7227722772277225
+    },
+    {
+      "dm": "MS_37374",
+      "qualified_training_calls": 265634,
+      "qualified_pods": 62,
+      "mean_ratio": 1.8215528653163464,
+      "weighted_mean_ms": 1.1102870867434138,
+      "max_pod_mean_ms": 1.8733970622522733
+    },
+    {
+      "dm": "MS_14728",
+      "qualified_training_calls": 220469,
+      "qualified_pods": 260,
+      "mean_ratio": 17.421237966752795,
+      "weighted_mean_ms": 1.3838453478720365,
+      "max_pod_mean_ms": 17.9284064665127
+    },
+    {
+      "dm": "MS_8234",
+      "qualified_training_calls": 203631,
+      "qualified_pods": 212,
+      "mean_ratio": 1.4150193484435465,
+      "weighted_mean_ms": 1.1095952973761363,
+      "max_pod_mean_ms": 1.44377990430622
+    },
+    {
+      "dm": "MS_21883",
+      "qualified_training_calls": 194360,
+      "qualified_pods": 65,
+      "mean_ratio": 1.3848845346396081,
+      "weighted_mean_ms": 1.104743774439185,
+      "max_pod_mean_ms": 1.3848845346396081
+    },
+    {
+      "dm": "MS_29680",
+      "qualified_training_calls": 177121,
+      "qualified_pods": 67,
+      "mean_ratio": 2.7056522430386862,
+      "weighted_mean_ms": 1.4755110912878766,
+      "max_pod_mean_ms": 3.660377358490566
+    },
+    {
+      "dm": "MS_32139",
+      "qualified_training_calls": 170845,
+      "qualified_pods": 205,
+      "mean_ratio": 1.9784524975514202,
+      "weighted_mean_ms": 1.0514325850917499,
+      "max_pod_mean_ms": 1.9784524975514202
+    },
+    {
+      "dm": "MS_22012",
+      "qualified_training_calls": 162701,
+      "qualified_pods": 258,
+      "mean_ratio": 1.837471783295711,
+      "weighted_mean_ms": 1.073662731021936,
+      "max_pod_mean_ms": 1.837471783295711
+    },
+    {
+      "dm": "MS_2835",
+      "qualified_training_calls": 149255,
+      "qualified_pods": 350,
+      "mean_ratio": 18.080706096925482,
+      "weighted_mean_ms": 3.7345415563967705,
+      "max_pod_mean_ms": 18.321782178217823
+    },
+    {
+      "dm": "MS_46708",
+      "qualified_training_calls": 141546,
+      "qualified_pods": 153,
+      "mean_ratio": 7.413411078717201,
+      "weighted_mean_ms": 1.4841041074986223,
+      "max_pod_mean_ms": 7.761904761904762
+    },
+    {
+      "dm": "MS_49907",
+      "qualified_training_calls": 137620,
+      "qualified_pods": 199,
+      "mean_ratio": 2.0701912260967377,
+      "weighted_mean_ms": 2.157375381485249,
+      "max_pod_mean_ms": 3.057142857142857
+    },
+    {
+      "dm": "MS_42253",
+      "qualified_training_calls": 125230,
+      "qualified_pods": 138,
+      "mean_ratio": 3.481234361968307,
+      "weighted_mean_ms": 1.093388165774974,
+      "max_pod_mean_ms": 3.481234361968307
+    },
+    {
+      "dm": "MS_61372",
+      "qualified_training_calls": 119496,
+      "qualified_pods": 140,
+      "mean_ratio": 2.0524727976398185,
+      "weighted_mean_ms": 1.795549641829015,
+      "max_pod_mean_ms": 2.6655172413793102
+    },
+    {
+      "dm": "MS_40586",
+      "qualified_training_calls": 119059,
+      "qualified_pods": 1007,
+      "mean_ratio": 3.0882037122258015,
+      "weighted_mean_ms": 2.52301799947925,
+      "max_pod_mean_ms": 5.845528455284553
+    },
+    {
+      "dm": "MS_53926",
+      "qualified_training_calls": 116733,
+      "qualified_pods": 153,
+      "mean_ratio": 1.6532193664598989,
+      "weighted_mean_ms": 10.531323618856707,
+      "max_pod_mean_ms": 12.102345415778252
+    },
+    {
+      "dm": "MS_15934",
+      "qualified_training_calls": 109047,
+      "qualified_pods": 417,
+      "mean_ratio": 65.61641529325703,
+      "weighted_mean_ms": 10.075884710262548,
+      "max_pod_mean_ms": 73.26627651792246
+    },
+    {
+      "dm": "MS_4354",
+      "qualified_training_calls": 100582,
+      "qualified_pods": 38,
+      "mean_ratio": 2.1071160657759065,
+      "weighted_mean_ms": 2.978435505358812,
+      "max_pod_mean_ms": 5.134840218238503
+    },
+    {
+      "dm": "MS_42255",
+      "qualified_training_calls": 94215,
+      "qualified_pods": 212,
+      "mean_ratio": 3.8149606299212597,
+      "weighted_mean_ms": 1.0625378124502467,
+      "max_pod_mean_ms": 3.8149606299212597
+    },
+    {
+      "dm": "MS_8099",
+      "qualified_training_calls": 92374,
+      "qualified_pods": 476,
+      "mean_ratio": 1.6426250812215724,
+      "weighted_mean_ms": 1.222086301340204,
+      "max_pod_mean_ms": 1.7555555555555555
+    },
+    {
+      "dm": "MS_18021",
+      "qualified_training_calls": 90373,
+      "qualified_pods": 191,
+      "mean_ratio": 13.155844155844155,
+      "weighted_mean_ms": 1.204983789406128,
+      "max_pod_mean_ms": 13.155844155844155
+    },
+    {
+      "dm": "MS_29635",
+      "qualified_training_calls": 88690,
+      "qualified_pods": 132,
+      "mean_ratio": 1.4846917208478432,
+      "weighted_mean_ms": 1.110023677979479,
+      "max_pod_mean_ms": 1.509933774834437
+    },
+    {
+      "dm": "MS_7024",
+      "qualified_training_calls": 77229,
+      "qualified_pods": 92,
+      "mean_ratio": 3.4745814910437254,
+      "weighted_mean_ms": 2.3491823019850058,
+      "max_pod_mean_ms": 5.020501138952164
+    },
+    {
+      "dm": "MS_15171",
+      "qualified_training_calls": 77097,
+      "qualified_pods": 95,
+      "mean_ratio": 1.4909638554216869,
+      "weighted_mean_ms": 1.0907168891137138,
+      "max_pod_mean_ms": 1.4909638554216869
+    },
+    {
+      "dm": "MS_10207",
+      "qualified_training_calls": 75784,
+      "qualified_pods": 119,
+      "mean_ratio": 2.540246844277218,
+      "weighted_mean_ms": 10.285944262641191,
+      "max_pod_mean_ms": 18.838068181818183
+    },
+    {
+      "dm": "MS_21537",
+      "qualified_training_calls": 75403,
+      "qualified_pods": 84,
+      "mean_ratio": 5.902255639097745,
+      "weighted_mean_ms": 1.3166584883890562,
+      "max_pod_mean_ms": 5.902255639097745
+    },
+    {
+      "dm": "MS_1278",
+      "qualified_training_calls": 72895,
+      "qualified_pods": 47,
+      "mean_ratio": 1.337674543501611,
+      "weighted_mean_ms": 1.1112284793195693,
+      "max_pod_mean_ms": 1.3977272727272727
+    },
+    {
+      "dm": "MS_55436",
+      "qualified_training_calls": 71530,
+      "qualified_pods": 273,
+      "mean_ratio": 1.381132075471698,
+      "weighted_mean_ms": 1.0366699287012442,
+      "max_pod_mean_ms": 1.381132075471698
+    },
+    {
+      "dm": "MS_10180",
+      "qualified_training_calls": 70881,
+      "qualified_pods": 222,
+      "mean_ratio": 1.7607315683457856,
+      "weighted_mean_ms": 3.147359659147021,
+      "max_pod_mean_ms": 4.11614730878187
+    },
+    {
+      "dm": "MS_11641",
+      "qualified_training_calls": 69712,
+      "qualified_pods": 58,
+      "mean_ratio": 1.3008849557522124,
+      "weighted_mean_ms": 1.072311797108102,
+      "max_pod_mean_ms": 1.3008849557522124
+    },
+    {
+      "dm": "MS_45753",
+      "qualified_training_calls": 69623,
+      "qualified_pods": 243,
+      "mean_ratio": 15.877862595419847,
+      "weighted_mean_ms": 5.711460293293883,
+      "max_pod_mean_ms": 16.0
+    },
+    {
+      "dm": "MS_1556",
+      "qualified_training_calls": 67198,
+      "qualified_pods": 153,
+      "mean_ratio": 3.666961693240283,
+      "weighted_mean_ms": 1.2933718265424565,
+      "max_pod_mean_ms": 3.6921641791044775
+    },
+    {
+      "dm": "MS_60125",
+      "qualified_training_calls": 65808,
+      "qualified_pods": 107,
+      "mean_ratio": 6.058897403150277,
+      "weighted_mean_ms": 1.1547684172137127,
+      "max_pod_mean_ms": 6.1382716049382715
+    },
+    {
+      "dm": "MS_71843",
+      "qualified_training_calls": 65756,
+      "qualified_pods": 239,
+      "mean_ratio": 2.260469370337682,
+      "weighted_mean_ms": 5.707737696940203,
+      "max_pod_mean_ms": 9.343848580441641
+    },
+    {
+      "dm": "MS_24795",
+      "qualified_training_calls": 65380,
+      "qualified_pods": 129,
+      "mean_ratio": 1.321445959104187,
+      "weighted_mean_ms": 1.0906852248394003,
+      "max_pod_mean_ms": 1.3557692307692308
+    },
+    {
+      "dm": "MS_66332",
+      "qualified_training_calls": 63069,
+      "qualified_pods": 164,
+      "mean_ratio": 4.085030208100246,
+      "weighted_mean_ms": 1.551189966544578,
+      "max_pod_mean_ms": 4.110091743119266
+    },
+    {
+      "dm": "MS_40230",
+      "qualified_training_calls": 61802,
+      "qualified_pods": 183,
+      "mean_ratio": 2.4254749799304256,
+      "weighted_mean_ms": 1.32055596906249,
+      "max_pod_mean_ms": 2.7837837837837838
+    },
+    {
+      "dm": "MS_67860",
+      "qualified_training_calls": 53302,
+      "qualified_pods": 252,
+      "mean_ratio": 21.65010554114245,
+      "weighted_mean_ms": 14.892686953585232,
+      "max_pod_mean_ms": 82.67724867724868
+    },
+    {
+      "dm": "MS_654",
+      "qualified_training_calls": 53141,
+      "qualified_pods": 28,
+      "mean_ratio": 1.594915446575705,
+      "weighted_mean_ms": 12.810560584106433,
+      "max_pod_mean_ms": 15.23554835224203
+    },
+    {
+      "dm": "MS_67364",
+      "qualified_training_calls": 53027,
+      "qualified_pods": 76,
+      "mean_ratio": 1.9010239755231368,
+      "weighted_mean_ms": 7.267165783468799,
+      "max_pod_mean_ms": 8.091678420310297
+    },
+    {
+      "dm": "MS_13386",
+      "qualified_training_calls": 51476,
+      "qualified_pods": 143,
+      "mean_ratio": 17.031932773109244,
+      "weighted_mean_ms": 3.6567915144921908,
+      "max_pod_mean_ms": 17.69747899159664
+    },
+    {
+      "dm": "MS_58717",
+      "qualified_training_calls": 50033,
+      "qualified_pods": 125,
+      "mean_ratio": 1.8046697884954641,
+      "weighted_mean_ms": 33.78048487997921,
+      "max_pod_mean_ms": 48.34057971014493
+    },
+    {
+      "dm": "MS_795",
+      "qualified_training_calls": 48438,
+      "qualified_pods": 90,
+      "mean_ratio": 1.644504748982361,
+      "weighted_mean_ms": 1.0722986085304926,
+      "max_pod_mean_ms": 1.644504748982361
+    },
+    {
+      "dm": "MS_15135",
+      "qualified_training_calls": 46965,
+      "qualified_pods": 393,
+      "mean_ratio": 6.935843257779486,
+      "weighted_mean_ms": 5.650101139146173,
+      "max_pod_mean_ms": 15.082706766917294
+    },
+    {
+      "dm": "MS_58542",
+      "qualified_training_calls": 46483,
+      "qualified_pods": 218,
+      "mean_ratio": 19.338056382934095,
+      "weighted_mean_ms": 9.24514338575393,
+      "max_pod_mean_ms": 30.59917355371901
+    },
+    {
+      "dm": "MS_28911",
+      "qualified_training_calls": 42765,
+      "qualified_pods": 327,
+      "mean_ratio": 4.350131752305666,
+      "weighted_mean_ms": 4.868350286449199,
+      "max_pod_mean_ms": 12.772727272727273
+    },
+    {
+      "dm": "MS_17847",
+      "qualified_training_calls": 42635,
+      "qualified_pods": 60,
+      "mean_ratio": 2.1932877095897174,
+      "weighted_mean_ms": 1.8237598217426996,
+      "max_pod_mean_ms": 2.6949602122015914
+    },
+    {
+      "dm": "MS_13283",
+      "qualified_training_calls": 42323,
+      "qualified_pods": 233,
+      "mean_ratio": 1.8458861825120663,
+      "weighted_mean_ms": 1.2290244075325474,
+      "max_pod_mean_ms": 1.9491525423728813
+    },
+    {
+      "dm": "MS_30234",
+      "qualified_training_calls": 41024,
+      "qualified_pods": 83,
+      "mean_ratio": 2.6090056620850786,
+      "weighted_mean_ms": 1.2423703198127924,
+      "max_pod_mean_ms": 2.6175040518638575
+    },
+    {
+      "dm": "MS_46429",
+      "qualified_training_calls": 40436,
+      "qualified_pods": 33,
+      "mean_ratio": 1.9282710671804322,
+      "weighted_mean_ms": 1.1005539618162035,
+      "max_pod_mean_ms": 1.9893617021276595
+    }
+  ],
+  "rejected_services": [
+    {
+      "dm": "MS_10674",
+      "qualified_training_calls": 25038,
+      "qualified_pods": 170,
+      "mean_ratio": 1.714021164021164,
+      "weighted_mean_ms": 15.042415528396837,
+      "max_pod_mean_ms": 19.633333333333333,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_10783",
+      "qualified_training_calls": 37231,
+      "qualified_pods": 73,
+      "mean_ratio": 1.1532714705046871,
+      "weighted_mean_ms": 1.0858424431253526,
+      "max_pod_mean_ms": 1.1898305084745762,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_11363",
+      "qualified_training_calls": 63447,
+      "qualified_pods": 39,
+      "mean_ratio": 1.2754554867024153,
+      "weighted_mean_ms": 1.1779595567954355,
+      "max_pod_mean_ms": 1.3186349693251533,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_11639",
+      "qualified_training_calls": 74236,
+      "qualified_pods": 32,
+      "mean_ratio": 1.1663927476993174,
+      "weighted_mean_ms": 4.174686136106471,
+      "max_pod_mean_ms": 4.482743556138051,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_1221",
+      "qualified_training_calls": 37378,
+      "qualified_pods": 64,
+      "mean_ratio": 4.114551188578792,
+      "weighted_mean_ms": 2.54879875862807,
+      "max_pod_mean_ms": 5.5675675675675675,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_1303",
+      "qualified_training_calls": 143657,
+      "qualified_pods": 27,
+      "mean_ratio": 1.0533333333333332,
+      "weighted_mean_ms": 1.0355638778479295,
+      "max_pod_mean_ms": 1.0533333333333332,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_1329",
+      "qualified_training_calls": 41412,
+      "qualified_pods": 21,
+      "mean_ratio": 1.0358940353336397,
+      "weighted_mean_ms": 1.0358833188447794,
+      "max_pod_mean_ms": 1.053312629399586,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_14777",
+      "qualified_training_calls": 23439,
+      "qualified_pods": 55,
+      "mean_ratio": 1.8343036274070754,
+      "weighted_mean_ms": 1.477793421221042,
+      "max_pod_mean_ms": 2.0779220779220777,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_15191",
+      "qualified_training_calls": 69098,
+      "qualified_pods": 93,
+      "mean_ratio": 57.2611991307985,
+      "weighted_mean_ms": 102.86226808301254,
+      "max_pod_mean_ms": 356.9877883310719,
+      "reasons": [
+        "service_mean_gt50ms",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_16735",
+      "qualified_training_calls": 27139,
+      "qualified_pods": 238,
+      "mean_ratio": 2.3301724137931035,
+      "weighted_mean_ms": 6.005932421975754,
+      "max_pod_mean_ms": 9.672413793103448,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_1732",
+      "qualified_training_calls": 50574,
+      "qualified_pods": 210,
+      "mean_ratio": 1.2927897088498126,
+      "weighted_mean_ms": 15.25827500296595,
+      "max_pod_mean_ms": 17.65625,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_18750",
+      "qualified_training_calls": 23845,
+      "qualified_pods": 157,
+      "mean_ratio": 16.831321022727273,
+      "weighted_mean_ms": 5.622101069406584,
+      "max_pod_mean_ms": 22.875,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_19583",
+      "qualified_training_calls": 94014,
+      "qualified_pods": 23,
+      "mean_ratio": 1.161374688107919,
+      "weighted_mean_ms": 1.064352117769694,
+      "max_pod_mean_ms": 1.1926741477874232,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_19585",
+      "qualified_training_calls": 447912,
+      "qualified_pods": 296,
+      "mean_ratio": 1.2949376375641966,
+      "weighted_mean_ms": 1.0757492543178124,
+      "max_pod_mean_ms": 1.2949376375641966,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_20973",
+      "qualified_training_calls": 101594,
+      "qualified_pods": 100,
+      "mean_ratio": 1.163855421686747,
+      "weighted_mean_ms": 1.0568045357009273,
+      "max_pod_mean_ms": 1.163855421686747,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_21528",
+      "qualified_training_calls": 25372,
+      "qualified_pods": 31,
+      "mean_ratio": 1.2579498324020724,
+      "weighted_mean_ms": 1.216143780545483,
+      "max_pod_mean_ms": 1.422843256379101,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_2192",
+      "qualified_training_calls": 34683,
+      "qualified_pods": 75,
+      "mean_ratio": 1.3690593087195602,
+      "weighted_mean_ms": 1.117117896375746,
+      "max_pod_mean_ms": 1.4111842105263157,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_22845",
+      "qualified_training_calls": 155854,
+      "qualified_pods": 147,
+      "mean_ratio": 1.095440084835631,
+      "weighted_mean_ms": 1.0218345374517177,
+      "max_pod_mean_ms": 1.095440084835631,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_24094",
+      "qualified_training_calls": 37248,
+      "qualified_pods": 83,
+      "mean_ratio": 11.928600879604177,
+      "weighted_mean_ms": 7.463192654639175,
+      "max_pod_mean_ms": 20.88785046728972,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_24213",
+      "qualified_training_calls": 26659,
+      "qualified_pods": 78,
+      "mean_ratio": 1.1537037037037037,
+      "weighted_mean_ms": 1.0399864961176337,
+      "max_pod_mean_ms": 1.1537037037037037,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_27342",
+      "qualified_training_calls": 117427,
+      "qualified_pods": 99,
+      "mean_ratio": 1.132867132867133,
+      "weighted_mean_ms": 1.0292607321995793,
+      "max_pod_mean_ms": 1.132867132867133,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_27487",
+      "qualified_training_calls": 635743,
+      "qualified_pods": 136,
+      "mean_ratio": 1.2641104028714647,
+      "weighted_mean_ms": 1.093240507563591,
+      "max_pod_mean_ms": 1.3099115044247787,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_29536",
+      "qualified_training_calls": 29950,
+      "qualified_pods": 176,
+      "mean_ratio": 3.2114307679053096,
+      "weighted_mean_ms": 10.703372287145243,
+      "max_pod_mean_ms": 20.050314465408807,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_30988",
+      "qualified_training_calls": 20855,
+      "qualified_pods": 179,
+      "mean_ratio": 4.869544364508394,
+      "weighted_mean_ms": 2.240134260369216,
+      "max_pod_mean_ms": 5.618705035971223,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_35501",
+      "qualified_training_calls": 61285,
+      "qualified_pods": 127,
+      "mean_ratio": 94.59729336713016,
+      "weighted_mean_ms": 846.8762666231542,
+      "max_pod_mean_ms": 1585.8433048433048,
+      "reasons": [
+        "service_mean_gt50ms",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_3561",
+      "qualified_training_calls": 33321,
+      "qualified_pods": 31,
+      "mean_ratio": 1.0402095217848328,
+      "weighted_mean_ms": 1.0306713483989076,
+      "max_pod_mean_ms": 1.0568862275449102,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_36018",
+      "qualified_training_calls": 19624,
+      "qualified_pods": 155,
+      "mean_ratio": 1.2993197278911566,
+      "weighted_mean_ms": 1.009783938035059,
+      "max_pod_mean_ms": 1.2993197278911566,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_37235",
+      "qualified_training_calls": 9328,
+      "qualified_pods": 28,
+      "mean_ratio": 9.7247619593897,
+      "weighted_mean_ms": 16.237349914236706,
+      "max_pod_mean_ms": 34.44565217391305,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_37575",
+      "qualified_training_calls": 40544,
+      "qualified_pods": 96,
+      "mean_ratio": 19.920980580373627,
+      "weighted_mean_ms": 118.81501578531966,
+      "max_pod_mean_ms": 174.00856531049251,
+      "reasons": [
+        "service_mean_gt50ms",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_39175",
+      "qualified_training_calls": 36353,
+      "qualified_pods": 132,
+      "mean_ratio": 15.300877509316022,
+      "weighted_mean_ms": 2.5768712348361897,
+      "max_pod_mean_ms": 16.120567375886523,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_39556",
+      "qualified_training_calls": 297396,
+      "qualified_pods": 158,
+      "mean_ratio": 1.2380686929406353,
+      "weighted_mean_ms": 1.058689424202074,
+      "max_pod_mean_ms": 1.262252346193952,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_41162",
+      "qualified_training_calls": 37747,
+      "qualified_pods": 93,
+      "mean_ratio": 1.9,
+      "weighted_mean_ms": 1.138739502477018,
+      "max_pod_mean_ms": 1.9,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_41385",
+      "qualified_training_calls": 255208,
+      "qualified_pods": 1083,
+      "mean_ratio": 34.687530974328475,
+      "weighted_mean_ms": 155.91936773141907,
+      "max_pod_mean_ms": 518.4629629629629,
+      "reasons": [
+        "service_mean_gt50ms",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_41864",
+      "qualified_training_calls": 75465,
+      "qualified_pods": 30,
+      "mean_ratio": 1.120431428823923,
+      "weighted_mean_ms": 1.0538925329623003,
+      "max_pod_mean_ms": 1.148096402375131,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_43940",
+      "qualified_training_calls": 28413,
+      "qualified_pods": 95,
+      "mean_ratio": 1.290019223858486,
+      "weighted_mean_ms": 104.10815471791082,
+      "max_pod_mean_ms": 121.17405063291139,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3",
+        "service_mean_gt50ms",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_45215",
+      "qualified_training_calls": 29439,
+      "qualified_pods": 40,
+      "mean_ratio": 3.050119619805911,
+      "weighted_mean_ms": 3.029654539896056,
+      "max_pod_mean_ms": 6.267193155643303,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_46378",
+      "qualified_training_calls": 5162,
+      "qualified_pods": 48,
+      "mean_ratio": 1.1826923076923077,
+      "weighted_mean_ms": 1.0546299883765982,
+      "max_pod_mean_ms": 1.1826923076923077,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_4651",
+      "qualified_training_calls": 166430,
+      "qualified_pods": 55,
+      "mean_ratio": 1.1826923076923077,
+      "weighted_mean_ms": 1.0709727813495162,
+      "max_pod_mean_ms": 1.1826923076923077,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_48245",
+      "qualified_training_calls": 24242,
+      "qualified_pods": 43,
+      "mean_ratio": 2.532258064516129,
+      "weighted_mean_ms": 2.3646976322085638,
+      "max_pod_mean_ms": 3.0,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_50632",
+      "qualified_training_calls": 25950,
+      "qualified_pods": 64,
+      "mean_ratio": 1.9086378737541527,
+      "weighted_mean_ms": 1.613179190751445,
+      "max_pod_mean_ms": 2.441860465116279,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_51682",
+      "qualified_training_calls": 27976,
+      "qualified_pods": 46,
+      "mean_ratio": 1.1776139508829684,
+      "weighted_mean_ms": 9.580247354875608,
+      "max_pod_mean_ms": 10.606260296540363,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_52379",
+      "qualified_training_calls": 43290,
+      "qualified_pods": 32,
+      "mean_ratio": 1.272020364712427,
+      "weighted_mean_ms": 4.387202587202587,
+      "max_pod_mean_ms": 4.7746585735963585,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_52845",
+      "qualified_training_calls": 63184,
+      "qualified_pods": 86,
+      "mean_ratio": 1.150181191288745,
+      "weighted_mean_ms": 1.070175993922512,
+      "max_pod_mean_ms": 1.1732558139534883,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_53002",
+      "qualified_training_calls": 24672,
+      "qualified_pods": 22,
+      "mean_ratio": 1.2749003984063745,
+      "weighted_mean_ms": 1.0557717250324254,
+      "max_pod_mean_ms": 1.2749003984063745,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_5449",
+      "qualified_training_calls": 37647,
+      "qualified_pods": 348,
+      "mean_ratio": 117.83872174824127,
+      "weighted_mean_ms": 5.647674449491327,
+      "max_pod_mean_ms": 299.7450980392157,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "slowest_qualified_pod_mean_gt100ms"
+      ]
+    },
+    {
+      "dm": "MS_5529",
+      "qualified_training_calls": 25222,
+      "qualified_pods": 64,
+      "mean_ratio": 1.12159619412788,
+      "weighted_mean_ms": 1.066212037110459,
+      "max_pod_mean_ms": 1.1528384279475983,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_58269",
+      "qualified_training_calls": 388028,
+      "qualified_pods": 22,
+      "mean_ratio": 1.0925261657903789,
+      "weighted_mean_ms": 1.065959157586566,
+      "max_pod_mean_ms": 1.0925261657903789,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_59227",
+      "qualified_training_calls": 20360,
+      "qualified_pods": 141,
+      "mean_ratio": 3.796948602533236,
+      "weighted_mean_ms": 3.230943025540275,
+      "max_pod_mean_ms": 8.472103004291846,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_63176",
+      "qualified_training_calls": 31452,
+      "qualified_pods": 240,
+      "mean_ratio": 2.77614666927644,
+      "weighted_mean_ms": 1.3208698969858832,
+      "max_pod_mean_ms": 3.1623931623931623,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_63642",
+      "qualified_training_calls": 9219,
+      "qualified_pods": 84,
+      "mean_ratio": 2.9134615384615383,
+      "weighted_mean_ms": 1.2601149799327476,
+      "max_pod_mean_ms": 2.9134615384615383,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_6670",
+      "qualified_training_calls": 27645,
+      "qualified_pods": 100,
+      "mean_ratio": 12.033418426549085,
+      "weighted_mean_ms": 1.3997106167480557,
+      "max_pod_mean_ms": 12.863309352517986,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_67671",
+      "qualified_training_calls": 22224,
+      "qualified_pods": 75,
+      "mean_ratio": 6.507952914154465,
+      "weighted_mean_ms": 1.7349712023038157,
+      "max_pod_mean_ms": 7.0852713178294575,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_6770",
+      "qualified_training_calls": 29086,
+      "qualified_pods": 80,
+      "mean_ratio": 1.3378718874822944,
+      "weighted_mean_ms": 3.1213298494120885,
+      "max_pod_mean_ms": 3.5640326975476837,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_6833",
+      "qualified_training_calls": 33219,
+      "qualified_pods": 32,
+      "mean_ratio": 1.1918547374843103,
+      "weighted_mean_ms": 1.0413618712182786,
+      "max_pod_mean_ms": 1.1940700808625337,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_68934",
+      "qualified_training_calls": 29731,
+      "qualified_pods": 70,
+      "mean_ratio": 1.2455149242069075,
+      "weighted_mean_ms": 1.0726850761831086,
+      "max_pod_mean_ms": 1.2481481481481482,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_69065",
+      "qualified_training_calls": 27089,
+      "qualified_pods": 42,
+      "mean_ratio": 1.2256916996047431,
+      "weighted_mean_ms": 8.323710731293145,
+      "max_pod_mean_ms": 9.570987654320987,
+      "reasons": [
+        "qualified_calls_lt40000",
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_70297",
+      "qualified_training_calls": 158649,
+      "qualified_pods": 55,
+      "mean_ratio": 1.0695811301209754,
+      "weighted_mean_ms": 1.0408700968805351,
+      "max_pod_mean_ms": 1.0899788285109386,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    },
+    {
+      "dm": "MS_70648",
+      "qualified_training_calls": 30227,
+      "qualified_pods": 258,
+      "mean_ratio": 3.9497885081507538,
+      "weighted_mean_ms": 6.007741423230886,
+      "max_pod_mean_ms": 14.933962264150944,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_71432",
+      "qualified_training_calls": 20263,
+      "qualified_pods": 170,
+      "mean_ratio": 4.049925340360122,
+      "weighted_mean_ms": 27.867245718797808,
+      "max_pod_mean_ms": 77.10434782608695,
+      "reasons": [
+        "qualified_calls_lt40000"
+      ]
+    },
+    {
+      "dm": "MS_72515",
+      "qualified_training_calls": 104795,
+      "qualified_pods": 35,
+      "mean_ratio": 1.0686833584140778,
+      "weighted_mean_ms": 1.0302495348060499,
+      "max_pod_mean_ms": 1.0836860957342884,
+      "reasons": [
+        "heterogeneity_lt1.3"
+      ]
+    }
+  ],
+  "DP_ladder": [
+    {
+      "L_min": 2000,
+      "passing_services": 59
+    },
+    {
+      "L_min": 1800,
+      "passing_services": 62
+    }
+  ],
+  "train_cross_shard_duplicates_removed": 25,
+  "duplicate_records": [
+    {
+      "traceid": "T_6900609521",
+      "rpc_id": "0.1.1.334414732.1.1",
+      "kept": {
+        "shard": 0,
+        "index": 2927818,
+        "source_row": 12877417
+      },
+      "removed": {
+        "shard": 1,
+        "index": 1283375,
+        "source_row": 4300567859
+      }
+    },
+    {
+      "traceid": "T_10722618317",
+      "rpc_id": "0.1.1.336014030.1.1",
+      "kept": {
+        "shard": 0,
+        "index": 1404166,
+        "source_row": 6169299
+      },
+      "removed": {
+        "shard": 1,
+        "index": 1478879,
+        "source_row": 4301435141
+      }
+    },
+    {
+      "traceid": "T_14254567008",
+      "rpc_id": "0.1.1",
+      "kept": {
+        "shard": 0,
+        "index": 2002331,
+        "source_row": 8796150
+      },
+      "removed": {
+        "shard": 1,
+        "index": 2128139,
+        "source_row": 4304274088
+      }
+    },
+    {
+      "traceid": "T_22022106293",
+      "rpc_id": "0.38",
+      "kept": {
+        "shard": 0,
+        "index": 912262,
+        "source_row": 4017547
+      },
+      "removed": {
+        "shard": 1,
+        "index": 2753603,
+        "source_row": 4306995636
+      }
+    },
+    {
+      "traceid": "T_22022106293",
+      "rpc_id": "0.37",
+      "kept": {
+        "shard": 0,
+        "index": 912400,
+        "source_row": 4018194
+      },
+      "removed": {
+        "shard": 1,
+        "index": 2753604,
+        "source_row": 4306995642
+      }
+    },
+    {
+      "traceid": "T_22022106293",
+      "rpc_id": "0.39",
+      "kept": {
+        "shard": 0,
+        "index": 912369,
+        "source_row": 4018044
+      },
+      "removed": {
+        "shard": 1,
+        "index": 2753608,
+        "source_row": 4306995650
+      }
+    },
+    {
+      "traceid": "T_22022106293",
+      "rpc_id": "0.42",
+      "kept": {
+        "shard": 0,
+        "index": 912302,
+        "source_row": 4017736
+      },
+      "removed": {
+        "shard": 1,
+        "index": 2753610,
+        "source_row": 4306995661
+      }
+    },
+    {
+      "traceid": "T_16044813737",
+      "rpc_id": "0.1.1.3344208214.1.1",
+      "kept": {
+        "shard": 1,
+        "index": 2549718,
+        "source_row": 4306101954
+      },
+      "removed": {
+        "shard": 2,
+        "index": 709564,
+        "source_row": 8592985105
+      }
+    },
+    {
+      "traceid": "T_15116578538",
+      "rpc_id": "0.1.1.3332554.1.1",
+      "kept": {
+        "shard": 1,
+        "index": 1840875,
+        "source_row": 4303008856
+      },
+      "removed": {
+        "shard": 2,
+        "index": 1211985,
+        "source_row": 8595153887
+      }
+    },
+    {
+      "traceid": "T_19566410280",
+      "rpc_id": "0.1.1.334310124.1.1",
+      "kept": {
+        "shard": 1,
+        "index": 599879,
+        "source_row": 4297597791
+      },
+      "removed": {
+        "shard": 2,
+        "index": 1365388,
+        "source_row": 8595822361
+      }
+    },
+    {
+      "traceid": "T_20339982825",
+      "rpc_id": "0.1.1.33627426.1.1",
+      "kept": {
+        "shard": 1,
+        "index": 878957,
+        "source_row": 4298799323
+      },
+      "removed": {
+        "shard": 2,
+        "index": 2412474,
+        "source_row": 8600370736
+      }
+    },
+    {
+      "traceid": "T_20478316640",
+      "rpc_id": "0.2.1",
+      "kept": {
+        "shard": 0,
+        "index": 805570,
+        "source_row": 3562977
+      },
+      "removed": {
+        "shard": 3,
+        "index": 1078702,
+        "source_row": 12889627368
+      }
+    },
+    {
+      "traceid": "T_13775315485",
+      "rpc_id": "0.1.1.338018829.1.1",
+      "kept": {
+        "shard": 2,
+        "index": 1362275,
+        "source_row": 8595808893
+      },
+      "removed": {
+        "shard": 3,
+        "index": 2306444,
+        "source_row": 12894981065
+      }
+    },
+    {
+      "traceid": "T_18503762027",
+      "rpc_id": "0.1.1.12.1",
+      "kept": {
+        "shard": 3,
+        "index": 335199,
+        "source_row": 12886357727
+      },
+      "removed": {
+        "shard": 4,
+        "index": 111854,
+        "source_row": 17180363128
+      }
+    },
+    {
+      "traceid": "T_8575162066",
+      "rpc_id": "0.1.1.33546530.1.1",
+      "kept": {
+        "shard": 3,
+        "index": 1074738,
+        "source_row": 12889610337
+      },
+      "removed": {
+        "shard": 4,
+        "index": 1195888,
+        "source_row": 17185107086
+      }
+    },
+    {
+      "traceid": "T_14507723269",
+      "rpc_id": "0.1.2.1",
+      "kept": {
+        "shard": 3,
+        "index": 55351,
+        "source_row": 12885137016
+      },
+      "removed": {
+        "shard": 4,
+        "index": 2055775,
+        "source_row": 17188863448
+      }
+    },
+    {
+      "traceid": "T_13855884259",
+      "rpc_id": "0.4.1",
+      "kept": {
+        "shard": 0,
+        "index": 602026,
+        "source_row": 2687612
+      },
+      "removed": {
+        "shard": 4,
+        "index": 2635618,
+        "source_row": 17191409906
+      }
+    },
+    {
+      "traceid": "T_4776510657",
+      "rpc_id": "0.1.1.3363173129.1.1",
+      "kept": {
+        "shard": 4,
+        "index": 693151,
+        "source_row": 17182928826
+      },
+      "removed": {
+        "shard": 5,
+        "index": 252060,
+        "source_row": 21475956282
+      }
+    },
+    {
+      "traceid": "T_5137051082",
+      "rpc_id": "0.1.1.335411364.1.1",
+      "kept": {
+        "shard": 0,
+        "index": 2957799,
+        "source_row": 13014231
+      },
+      "removed": {
+        "shard": 5,
+        "index": 2366745,
+        "source_row": 21485239584
+      }
+    },
+    {
+      "traceid": "T_24339822196",
+      "rpc_id": "0.1.1.336132243.1.1",
+      "kept": {
+        "shard": 5,
+        "index": 214951,
+        "source_row": 21475789246
+      },
+      "removed": {
+        "shard": 6,
+        "index": 1306915,
+        "source_row": 25775486905
+      }
+    },
+    {
+      "traceid": "T_649908705",
+      "rpc_id": "0.10",
+      "kept": {
+        "shard": 5,
+        "index": 2243221,
+        "source_row": 21484693542
+      },
+      "removed": {
+        "shard": 6,
+        "index": 2362335,
+        "source_row": 25780111623
+      }
+    },
+    {
+      "traceid": "T_23874466069",
+      "rpc_id": "0.1.1",
+      "kept": {
+        "shard": 5,
+        "index": 87385,
+        "source_row": 21475230340
+      },
+      "removed": {
+        "shard": 6,
+        "index": 2609546,
+        "source_row": 25781199135
+      }
+    },
+    {
+      "traceid": "T_23874466069",
+      "rpc_id": "0.1.4",
+      "kept": {
+        "shard": 5,
+        "index": 87382,
+        "source_row": 21475230324
+      },
+      "removed": {
+        "shard": 6,
+        "index": 2609547,
+        "source_row": 25781199137
+      }
+    },
+    {
+      "traceid": "T_23951173167",
+      "rpc_id": "0.1.1.33728188.1.1",
+      "kept": {
+        "shard": 5,
+        "index": 81188,
+        "source_row": 21475201165
+      },
+      "removed": {
+        "shard": 6,
+        "index": 2611394,
+        "source_row": 25781207439
+      }
+    },
+    {
+      "traceid": "T_12479063253",
+      "rpc_id": "0.1.1.3356423.1.1",
+      "kept": {
+        "shard": 5,
+        "index": 789720,
+        "source_row": 21478296391
+      },
+      "removed": {
+        "shard": 6,
+        "index": 2653824,
+        "source_row": 25781397063
+      }
+    }
+  ],
+  "future_read_for_selection": false,
+  "exact_identity": "full traceid and rpc_id strings; first valid source_row retained",
+  "duplicate_scope": "all coarse-candidate valid observed leaves across shards0..6",
+  "DP_objective": "Exact integer 20^2-rescaled squared count imbalance; ascending split index tie-break",
+  "source_raw_hashes": {
+    "0": "df1fff9628d9e993440b2826912aa37e71d37cbddf9b9249389b2b71afbad2f9",
+    "1": "09c1b0939b0537c6705291df13fc269230f5ff0b1e7963e13b3e5200c1b76176",
+    "2": "aa8e56392d8b74eb8fbccd7fdf6172b45ae081072f2902150c784cf09bd3cc11",
+    "3": "2c2b3af818090e735e5f455a668eb539d932ca31d8e6e33fb0534a42bb1a22ed",
+    "4": "3c73aa78d1c6597ab3254c883dcbd2b433af03ca8940387f0173b9f6bb3b4952",
+    "5": "075ef2c066ac3ff594f94d12570409cbdac8d766c88bbf860963c0cdf69cd47c",
+    "6": "71ba9dd30fb86ef93c1ec377fd80872c2a6a58f107fb6d4e4352ac2fee61675c"
+  }
+}
