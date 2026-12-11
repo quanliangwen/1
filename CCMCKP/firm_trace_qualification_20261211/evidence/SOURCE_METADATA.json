@@ -1,0 +1,57 @@
+{
+  "audit_date": "2026-12-11",
+  "audit_timezone": "Asia/Shanghai",
+  "title": "Pre-processed Tracing Data for Popular Microservice Benchmarks",
+  "doi": "10.13012/B2IDB-6738796_V1",
+  "release_date": "2020-08-22",
+  "license": "CC0",
+  "dataset_version": "1",
+  "publisher": "University of Illinois Urbana-Champaign",
+  "dataset_url": "https://databank.illinois.edu/datasets/IDB-6738796",
+  "metadata_url": "https://databank.illinois.edu/datasets/IDB-6738796.json",
+  "directory_url": "https://databank.illinois.edu/datafiles/ozpyy/viewtext",
+  "archive_url": "https://databank.illinois.edu/datafiles/ozpyy/download",
+  "archive_name": "tracing-data.tar.gz",
+  "archive_declared_bytes": 3194567771,
+  "full_archive_downloaded": false,
+  "full_archive_sha256": null,
+  "original_metadata_response_sha256": "836fb530b2aa4fd4166c567d3557e0077f55f1b4886bf59c586c458f68ecc9f0",
+  "official_directory_response_sha256": "7b616f84ca9bbf1465faef5a3a5c613aa8b8ce032c11280f1f7aab792ed7094a",
+  "author_paper_url": "https://haoran-qiu.com/pdf/firm.pdf",
+  "author_paper_sha256": "dc26e723b8a9f4d695098b0b50b64804ef92dc5b7b54decaeb46067c7bb4affb",
+  "paper_sections_checked": [
+    "3.2",
+    "3.4",
+    "4.1",
+    "4.4",
+    "Appendix A"
+  ],
+  "availability_checks": [
+    {
+      "url": "https://gitlab.engr.illinois.edu/DEPEND/firm",
+      "result": "TLS_ERROR"
+    },
+    {
+      "url": "https://gitlab.engr.illinois.edu/api/v4/projects/DEPEND%2Ffirm",
+      "result": "TIMEOUT"
+    },
+    {
+      "url": "https://gitlab.engr.illinois.edu/DEPEND/firm/-/raw/master/data/README.md",
+      "result": "TIMEOUT"
+    },
+    {
+      "url": "https://api.github.com/repos/James-QiuHaoran/firm",
+      "result": "HTTP_404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/James-QiuHaoran/firm/master/README.md",
+      "result": "HTTP_404"
+    }
+  ],
+  "limitations": [
+    "Only first CSV prefix was inspected",
+    "Execution-path files and root README contents not obtained",
+    "Remaining CSV schemas and per-file record totals unknown",
+    "No verified alternative resource-configuration table located"
+  ]
+}

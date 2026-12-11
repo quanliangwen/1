@@ -1,0 +1,33 @@
+{
+  "direct_ccmckp_qualification": "FAIL_CURRENT_PUBLIC_EVIDENCE",
+  "decision_scope": "Bounded qualification audit; not a full-archive scan or proof of global absence",
+  "constructed_instances": 0,
+  "optimizer_runs": 0,
+  "application_families": 4,
+  "regular_files_in_server_listing": 77,
+  "csv_files_in_server_listing": 72,
+  "inspected_csv_files": 1,
+  "inspected_complete_records": 1001,
+  "observed_component_columns_in_sample": 19,
+  "verified_selectable_configurations": null,
+  "samples_per_configuration": null,
+  "per_csv_total_records": null,
+  "original_end_to_end_sla_threshold": null,
+  "gates": {
+    "provenance": "PASS",
+    "request_component_link": "PARTIAL",
+    "business_stage_mapping": "UNVERIFIED",
+    "selectable_resource_configuration_link": "FAIL_CURRENT_EVIDENCE",
+    "samples_per_configuration": "UNDETERMINED",
+    "raw_end_to_end_timing": "UNVERIFIED",
+    "original_p99_deadline_join": "UNVERIFIED",
+    "reconstructible_cost": "FAIL_CURRENT_EVIDENCE"
+  },
+  "forbidden_substitutions": [
+    "anomaly_location_as_candidate_configuration",
+    "component_duration_sum_as_verified_e2e",
+    "csv_count_as_item_count",
+    "unobserved_configurations_generated_by_binning"
+  ],
+  "next_step": "Design and measure a real serial serverless workflow; deployment not performed"
+}
