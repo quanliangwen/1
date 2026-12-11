@@ -1,0 +1,40 @@
+{
+  "status": "PASS_CONTENT_AND_LAYOUT_REVIEW",
+  "docx_file": "CCMCKP_US_BTS_Data_Explanation_v2_20261211.docx",
+  "docx_sha256": "b48d366d19b58747100e445760fa0a414add28314e9e79440d87d66431828ff5",
+  "source_document_sha256": "c39c682feb7bc5baf09065377d7fa7d1a82708790d2fbcfee649c91a1677a7a3",
+  "source_document_preserved": true,
+  "pages": 3,
+  "example_key": [
+    32457,
+    32575,
+    "OAK",
+    "BUR",
+    "WN"
+  ],
+  "example_cost_usd": 141.95726100116408,
+  "example_first8_samples_minutes": [
+    5,
+    0,
+    0,
+    0,
+    1,
+    26,
+    0,
+    12
+  ],
+  "render_backend": "Microsoft Word COM PDF export and bundled Poppler via the managed render_docx DPI routine",
+  "render_note": "No bundled LibreOffice is supplied on this Windows runtime; canonical renderer cannot resolve soffice.exe.",
+  "visual_inspection": [
+    "All three final rendered pages visually inspected",
+    "No clipping, overlapping text, broken tables, or extra pages",
+    "Page 1 explains source data then class-item-sample correspondence",
+    "Pages 2 and 3 describe preprocessing and frozen holdout design"
+  ],
+  "page_image_sha256": {
+    "page-1.png": "396eaea50bc4a03a00529171a635cd1cc83e79ba7ed7bb33e48d3334faa9eda9",
+    "page-2.png": "9509c5ec76d550cb702e9eede246209ff44eb72345434adc20c5bc457945a669",
+    "page-3.png": "0911911252bc83b4bfeeb3e0fee232f40d6c206f041afc9d133675d420a26630"
+  },
+  "data_changes": false
+}
