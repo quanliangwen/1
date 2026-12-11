@@ -1,0 +1,68 @@
+{
+  "status": "NOT_RUN_PRECONDITION_FAILED",
+  "reason": "Strict 2022-only SLA construction failed under both predeclared global safe-anchor rules. No valid 8-case inner benchmark; no p-star selected; no 2023 validation accessed.",
+  "selected_probability": null,
+  "attempts": {
+    "mean_plus_2.33_std": {
+      "10": {
+        "status": "FAIL",
+        "L_safe": 475,
+        "U_cheap": 466,
+        "T_tight": 473,
+        "T_loose": 471
+      },
+      "20": {
+        "status": "PASS",
+        "L_safe": 700,
+        "U_cheap": 755,
+        "T_tight": 714,
+        "T_loose": 731
+      },
+      "30": {
+        "status": "PASS",
+        "L_safe": 872,
+        "U_cheap": 949,
+        "T_tight": 892,
+        "T_loose": 915
+      },
+      "50": {
+        "status": "PASS",
+        "L_safe": 1247,
+        "U_cheap": 1530,
+        "T_tight": 1318,
+        "T_loose": 1403
+      }
+    },
+    "p99": {
+      "10": {
+        "status": "FAIL",
+        "L_safe": 526,
+        "U_cheap": 466,
+        "T_tight": 511,
+        "T_loose": 493
+      },
+      "20": {
+        "status": "FAIL",
+        "L_safe": 770,
+        "U_cheap": 755,
+        "T_tight": 767,
+        "T_loose": 762
+      },
+      "30": {
+        "status": "PASS",
+        "L_safe": 939,
+        "U_cheap": 949,
+        "T_tight": 942,
+        "T_loose": 945
+      },
+      "50": {
+        "status": "FAIL",
+        "L_safe": 1570,
+        "U_cheap": 1530,
+        "T_tight": 1560,
+        "T_loose": 1548
+      }
+    }
+  },
+  "policy": "Do not modify market/sample selection, thresholds, safe rule or eligibility in response. Continue predeclared fixed .995 SFE and .990 baseline on final benchmark."
+}

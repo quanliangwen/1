@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "source": "Official BTS raw product reconstruction",
+  "training_years": [
+    2022
+  ],
+  "qualified_option_count": 4164,
+  "market_option_count_distribution": {
+    "4": 219,
+    "5": 126,
+    "6": 85,
+    "8": 36,
+    "10": 20
+  },
+  "nondegenerate_markets": 156,
+  "ambiguous_airport_codes": {},
+  "fare_quarters": [
+    {
+      "file": "DB1B.PUBLIC.202203.REL03.14FEB2023.zip",
+      "tickets": 3762324,
+      "eligible_nonstop_markets": 3218010,
+      "invalid_fare_or_pax": 3224,
+      "questionable_fare": 10706
+    },
+    {
+      "file": "DB1B.PUBLIC.202206.REL03.27FEB2023.zip",
+      "tickets": 4629946,
+      "eligible_nonstop_markets": 3980845,
+      "invalid_fare_or_pax": 3848,
+      "questionable_fare": 20928
+    },
+    {
+      "file": "DB1B.PUBLIC.202209.REL05.28FEB2023.zip",
+      "tickets": 4352391,
+      "eligible_nonstop_markets": 3588307,
+      "invalid_fare_or_pax": 3764,
+      "questionable_fare": 17493
+    },
+    {
+      "file": "DB1B.PUBLIC.202212.REL02.28MAR2023.zip",
+      "tickets": 4440058,
+      "invalid_fare_or_pax": 3825,
+      "eligible_nonstop_markets": 3863896,
+      "questionable_fare": 25909
+    }
+  ],
+  "ontime_months": [
+    {
+      "file": "ONTIME.TD.202201.REL03.05APR2022.zip",
+      "raw_rows": 562834,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 562817,
+      "duplicates": 17,
+      "valid": 526893,
+      "cancelled": 34748,
+      "diverted": 1176,
+      "fly_return_cancelled": 132,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 536988,
+        "FORM-2A": 25812,
+        "FORM-3A": 17
+      }
+    },
+    {
+      "file": "ONTIME.TD.202202.REL01.12APR2022.zip",
+      "raw_rows": 519975,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 519957,
+      "duplicates": 18,
+      "valid": 495650,
+      "cancelled": 23427,
+      "diverted": 880,
+      "fly_return_cancelled": 98,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 495695,
+        "FORM-2A": 24213,
+        "FORM-3A": 49
+      }
+    },
+    {
+      "file": "ONTIME.TD.202203.REL01.02MAY2022.zip",
+      "raw_rows": 590585,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 590580,
+      "duplicates": 5,
+      "valid": 579953,
+      "cancelled": 9146,
+      "diverted": 1481,
+      "fly_return_cancelled": 68,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 564848,
+        "FORM-2A": 25681,
+        "FORM-3A": 51
+      }
+    },
+    {
+      "file": "ONTIME.TD.202204.REL01.14JUN2022.zip",
+      "raw_rows": 580346,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 580313,
+      "duplicates": 33,
+      "valid": 565501,
+      "cancelled": 13420,
+      "diverted": 1392,
+      "fly_return_cancelled": 72,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 556469,
+        "FORM-2A": 23803,
+        "FORM-3A": 41
+      }
+    },
+    {
+      "file": "ONTIME.TD.202205.REL01.06JUL2022.zip",
+      "raw_rows": 602976,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 602970,
+      "duplicates": 6,
+      "valid": 589376,
+      "cancelled": 12013,
+      "diverted": 1581,
+      "fly_return_cancelled": 46,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 578813,
+        "FORM-2A": 24119,
+        "FORM-3A": 38
+      }
+    },
+    {
+      "file": "ONTIME.TD.202206.REL01.27JUL2022.ZIP",
+      "raw_rows": 602103,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 602085,
+      "duplicates": 18,
+      "valid": 581836,
+      "cancelled": 18501,
+      "diverted": 1748,
+      "fly_return_cancelled": 65,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 577265,
+        "FORM-2A": 24771,
+        "FORM-3A": 49
+      }
+    },
+    {
+      "file": "ONTIME.TD.202207.REL01.07SEP2022.zip",
+      "raw_rows": 618817,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 618798,
+      "duplicates": 19,
+      "valid": 605705,
+      "cancelled": 11141,
+      "diverted": 1952,
+      "fly_return_cancelled": 48,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 594938,
+        "FORM-2A": 23832,
+        "FORM-3A": 28
+      }
+    },
+    {
+      "file": "ONTIME.TD.202208.REL01.27SEP2022.zip",
+      "raw_rows": 613667,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 613663,
+      "duplicates": 4,
+      "valid": 596284,
+      "cancelled": 15497,
+      "diverted": 1882,
+      "fly_return_cancelled": 51,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 589806,
+        "FORM-2A": 23835,
+        "FORM-3A": 22
+      }
+    },
+    {
+      "file": "ONTIME.TD.202209.REL01.03NOV2022.zip",
+      "raw_rows": 580465,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 580444,
+      "duplicates": 21,
+      "valid": 570418,
+      "cancelled": 8911,
+      "diverted": 1115,
+      "fly_return_cancelled": 29,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 557473,
+        "FORM-2A": 22875,
+        "FORM-3A": 96
+      }
+    },
+    {
+      "file": "ONTIME.TD.202210.REL01.30NOV2022.zip",
+      "raw_rows": 595340,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 595337,
+      "duplicates": 3,
+      "valid": 589438,
+      "cancelled": 4893,
+      "diverted": 1006,
+      "fly_return_cancelled": 34,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 572284,
+        "FORM-2A": 22948,
+        "FORM-3A": 105
+      }
+    },
+    {
+      "file": "ONTIME.TD.202211.REL01.10JAN2023.zip",
+      "raw_rows": 567518,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 567516,
+      "duplicates": 2,
+      "valid": 559983,
+      "cancelled": 6449,
+      "diverted": 1084,
+      "fly_return_cancelled": 43,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 546408,
+        "FORM-2A": 21022,
+        "FORM-3A": 86
+      }
+    },
+    {
+      "file": "ONTIME.TD.202212.REL03.10MAR2023.zip",
+      "raw_rows": 578326,
+      "invalid_key_rows": 0,
+      "deduplicated_rows": 578326,
+      "duplicates": 0,
+      "valid": 545768,
+      "cancelled": 31192,
+      "diverted": 1366,
+      "fly_return_cancelled": 127,
+      "missing_arrival_delay": 0,
+      "forms": {
+        "FORM-1": 557095,
+        "FORM-2A": 21210,
+        "FORM-3A": 21
+      }
+    }
+  ],
+  "bulk_marker": 99999,
+  "credible_marker": "",
+  "std_ddof": 1,
+  "fare_rule": "ItinFare * coupon MilesFlown / itinerary MilesFlown, for one-coupon directional markets",
+  "provenance_note": "Official product encoding; not a byte-identical copy of PREZIP CSV"
+}
