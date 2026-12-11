@@ -1,0 +1,11 @@
+--- baseline/evaluation.cpp
++++ modified/evaluation.cpp
+@@ -52,7 +52,7 @@
+     Json result = {{"selection", selection}, {"lower_numerator", lower.get_str()},
+         {"upper_numerator", upper.get_str()}, {"denominator", denominator.get_str()},
+         {"lower", probability()}, {"upper", ratio(upper, denominator)}, {"accepted", accepted()},
+-        {"infeasible", infeasible()}, {"search_threshold", "99/100"}, {"all_original_samples", true},
++        {"infeasible", infeasible()}, {"search_threshold", search_probability_target.get_str()}, {"all_original_samples", true},
+         {"strict_event", "sum<T"}, {"method", "exact_integer_upward_grid_count"},
+         {"bins", bins}, {"certificate_seconds", seconds}};
+     return result;

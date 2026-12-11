@@ -1,0 +1,2619 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_AUDIT",
+  "scientific_status": "Completed fixed .995 SFE comparison; temporal calibration blocked by preregistered 2022-only SLA prerequisite failure.",
+  "calibration_status": {
+    "status": "NOT_RUN_PRECONDITION_FAILED",
+    "reason": "Strict 2022-only SLA construction failed under both predeclared global safe-anchor rules. No valid 8-case inner benchmark; no p-star selected; no 2023 validation accessed.",
+    "selected_probability": null,
+    "attempts": {
+      "mean_plus_2.33_std": {
+        "10": {
+          "status": "FAIL",
+          "L_safe": 475,
+          "U_cheap": 466,
+          "T_tight": 473,
+          "T_loose": 471
+        },
+        "20": {
+          "status": "PASS",
+          "L_safe": 700,
+          "U_cheap": 755,
+          "T_tight": 714,
+          "T_loose": 731
+        },
+        "30": {
+          "status": "PASS",
+          "L_safe": 872,
+          "U_cheap": 949,
+          "T_tight": 892,
+          "T_loose": 915
+        },
+        "50": {
+          "status": "PASS",
+          "L_safe": 1247,
+          "U_cheap": 1530,
+          "T_tight": 1318,
+          "T_loose": 1403
+        }
+      },
+      "p99": {
+        "10": {
+          "status": "FAIL",
+          "L_safe": 526,
+          "U_cheap": 466,
+          "T_tight": 511,
+          "T_loose": 493
+        },
+        "20": {
+          "status": "FAIL",
+          "L_safe": 770,
+          "U_cheap": 755,
+          "T_tight": 767,
+          "T_loose": 762
+        },
+        "30": {
+          "status": "PASS",
+          "L_safe": 939,
+          "U_cheap": 949,
+          "T_tight": 942,
+          "T_loose": 945
+        },
+        "50": {
+          "status": "FAIL",
+          "L_safe": 1570,
+          "U_cheap": 1530,
+          "T_tight": 1560,
+          "T_loose": 1548
+        }
+      }
+    },
+    "policy": "Do not modify market/sample selection, thresholds, safe rule or eligibility in response. Continue predeclared fixed .995 SFE and .990 baseline on final benchmark."
+  },
+  "protocol_sha256": "c3fea773fa13a3ae77725b752aea9a65f98176c11de8add716c0dad822b03fb3",
+  "runs": 480,
+  "independently_audited_native_certificates": 480,
+  "unique_solution_threshold_audits": 32,
+  "nominal_search_matches_original": 240,
+  "paired_search_comparisons": 240,
+  "overall": {
+    "B1_original": {
+      "runs": 240,
+      "internal_certified": 240,
+      "oos_qualified": 0,
+      "all_seeds_qualified_cases": 0,
+      "distinct_returned_selections": 8
+    },
+    "B1_SFE_fixed_0995": {
+      "runs": 240,
+      "internal_certified": 240,
+      "oos_qualified": 90,
+      "all_seeds_qualified_cases": 3,
+      "distinct_returned_selections": 8
+    }
+  },
+  "summary": [
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 1,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 456,
+        "label": "tight",
+        "m": 10,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 1417.5253512017255,
+        "std": 0.0,
+        "minimum": 1417.5253512017255,
+        "maximum": 1417.5253512017255,
+        "median": 1417.5253512017255
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9737471186038261,
+        "std": 0.0,
+        "minimum": 0.9737471186038261,
+        "maximum": 0.9737471186038261,
+        "median": 0.9737471186038261
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.07463660183284826,
+        "std": 0.0,
+        "minimum": 0.07463660183284826,
+        "maximum": 0.07463660183284826,
+        "median": 0.07463660183284826
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 3.0502377655667563,
+        "std": 0.01809421406379436,
+        "minimum": 3.033981496002525,
+        "maximum": 3.099423186999047,
+        "median": 3.041140049492242
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 1531.858028974767,
+      "safe_oos_probability": 0.9758741677804862,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 2,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 458,
+        "label": "loose",
+        "m": 10,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 1359.0659732010474,
+        "std": 0.0,
+        "minimum": 1359.0659732010474,
+        "maximum": 1359.0659732010474,
+        "median": 1359.0659732010474
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9733148758306779,
+        "std": 0.0,
+        "minimum": 0.9733148758306779,
+        "maximum": 0.9733148758306779,
+        "median": 0.9733148758306779
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.11279900128170806,
+        "std": 0.0,
+        "minimum": 0.11279900128170806,
+        "maximum": 0.11279900128170806,
+        "median": 0.11279900128170806
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 3.0929065277334304,
+        "std": 0.03677961065856324,
+        "minimum": 3.0381231070205104,
+        "maximum": 3.178518057015026,
+        "median": 3.0975538640050218
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 1531.858028974767,
+      "safe_oos_probability": 0.9763602409454425,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 3,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 761,
+        "label": "tight",
+        "m": 20,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 30,
+      "oos_FSR": 1.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 3082.8594479601843,
+        "std": 0.0,
+        "minimum": 3082.8594479601843,
+        "maximum": 3082.8594479601843,
+        "median": 3082.8594479601843
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9916926845554153,
+        "std": 0.0,
+        "minimum": 0.9916926845554153,
+        "maximum": 0.9916926845554153,
+        "median": 0.9916926845554153
+      },
+      "cost_oos_qualified": {
+        "n": 30,
+        "mean": 3082.8594479601843,
+        "std": 0.0,
+        "minimum": 3082.8594479601843,
+        "maximum": 3082.8594479601843,
+        "median": 3082.8594479601843
+      },
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.16602253045045623,
+        "std": 0.0,
+        "minimum": 0.16602253045045623,
+        "maximum": 0.16602253045045623,
+        "median": 0.16602253045045623
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 11.06541887516602,
+        "std": 0.29993665809420045,
+        "minimum": 10.20783802200458,
+        "maximum": 11.267479237983935,
+        "median": 11.17247639951529
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 3696.574020908897,
+      "safe_oos_probability": 0.9846141426305259,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 4,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 788,
+        "label": "loose",
+        "m": 20,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 30,
+      "oos_FSR": 1.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 3082.8594479601843,
+        "std": 0.0,
+        "minimum": 3082.8594479601843,
+        "maximum": 3082.8594479601843,
+        "median": 3082.8594479601843
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9933408059081684,
+        "std": 0.0,
+        "minimum": 0.9933408059081684,
+        "maximum": 0.9933408059081684,
+        "median": 0.9933408059081684
+      },
+      "cost_oos_qualified": {
+        "n": 30,
+        "mean": 3082.8594479601843,
+        "std": 0.0,
+        "minimum": 3082.8594479601843,
+        "maximum": 3082.8594479601843,
+        "median": 3082.8594479601843
+      },
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.16602253045045623,
+        "std": 0.0,
+        "minimum": 0.16602253045045623,
+        "maximum": 0.16602253045045623,
+        "median": 0.16602253045045623
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 115.16461039299902,
+        "std": 0.9772662065103707,
+        "minimum": 113.76469680800801,
+        "maximum": 117.37011170698679,
+        "median": 114.75393118298962
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 3696.574020908897,
+      "safe_oos_probability": 0.9871324570056448,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 5,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 938,
+        "label": "tight",
+        "m": 30,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 4767.746853038697,
+        "std": 0.0,
+        "minimum": 4767.746853038697,
+        "maximum": 4767.746853038697,
+        "median": 4767.746853038697
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9882031402487359,
+        "std": 0.0,
+        "minimum": 0.9882031402487359,
+        "maximum": 0.9882031402487359,
+        "median": 0.9882031402487359
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.13509291247219513,
+        "std": 0.0,
+        "minimum": 0.13509291247219513,
+        "maximum": 0.13509291247219513,
+        "median": 0.13509291247219513
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 113.99254388073459,
+        "std": 0.4493422061250663,
+        "minimum": 113.13490841398016,
+        "maximum": 114.67183230398223,
+        "median": 113.78032416650967
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 5512.438181847393,
+      "safe_oos_probability": 0.9834084059085131,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 6,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 1022,
+        "label": "loose",
+        "m": 30,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 30,
+      "oos_FSR": 1.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 4646.332588226093,
+        "std": 0.0,
+        "minimum": 4646.332588226093,
+        "maximum": 4646.332588226093,
+        "median": 4646.332588226093
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9929674210079853,
+        "std": 0.0,
+        "minimum": 0.9929674210079853,
+        "maximum": 0.9929674210079853,
+        "median": 0.9929674210079853
+      },
+      "cost_oos_qualified": {
+        "n": 30,
+        "mean": 4646.332588226093,
+        "std": 0.0,
+        "minimum": 4646.332588226093,
+        "maximum": 4646.332588226093,
+        "median": 4646.332588226093
+      },
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.15711842292824407,
+        "std": 0.0,
+        "minimum": 0.15711842292824407,
+        "maximum": 0.15711842292824407,
+        "median": 0.15711842292824407
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 118.76063734256508,
+        "std": 0.1820582068554744,
+        "minimum": 118.40571734600235,
+        "maximum": 119.17089104899787,
+        "median": 118.74859747648588
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 5512.438181847393,
+      "safe_oos_probability": 0.9888878741836148,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 7,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1395,
+        "label": "tight",
+        "m": 50,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 8033.867877668939,
+        "std": 0.0,
+        "minimum": 8033.867877668939,
+        "maximum": 8033.867877668939,
+        "median": 8033.867877668939
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9871235949117566,
+        "std": 0.0,
+        "minimum": 0.9871235949117566,
+        "maximum": 0.9871235949117566,
+        "median": 0.9871235949117566
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.14449743675266957,
+        "std": 0.0,
+        "minimum": 0.14449743675266957,
+        "maximum": 0.14449743675266957,
+        "median": 0.14449743675266957
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 196.0863665720671,
+        "std": 0.3936844368246237,
+        "minimum": 195.27504384098575,
+        "maximum": 196.84443674699287,
+        "median": 196.15820168449136
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 9390.816840073341,
+      "safe_oos_probability": 0.9830991942522721,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_SFE_fixed_0995",
+      "case": {
+        "index": 8,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1534,
+        "label": "loose",
+        "m": 50,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 7209.209152798719,
+        "std": 0.0,
+        "minimum": 7209.209152798719,
+        "maximum": 7209.209152798719,
+        "median": 7209.209152798719
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9886629968735559,
+        "std": 0.0,
+        "minimum": 0.9886629968735559,
+        "maximum": 0.9886629968735559,
+        "median": 0.9886629968735559
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.23231287804113798,
+        "std": 0.0,
+        "minimum": 0.23231287804113798,
+        "maximum": 0.23231287804113798,
+        "median": 0.23231287804113798
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 100.37218907733428,
+        "std": 0.3630087666641385,
+        "minimum": 99.69857451401185,
+        "maximum": 100.79182216801564,
+        "median": 100.50609057198744
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 30,
+      "safe_cost": 9390.816840073341,
+      "safe_oos_probability": 0.9905062394079167,
+      "safe_oos_qualified": true
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 1,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 456,
+        "label": "tight",
+        "m": 10,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 1114.4146222189618,
+        "std": 0.0,
+        "minimum": 1114.4146222189618,
+        "maximum": 1114.4146222189618,
+        "median": 1114.4146222189618
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9623366505641979,
+        "std": 0.0,
+        "minimum": 0.9623366505641979,
+        "maximum": 0.9623366505641979,
+        "median": 0.9623366505641979
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.2725078948962322,
+        "std": 0.0,
+        "minimum": 0.2725078948962322,
+        "maximum": 0.2725078948962322,
+        "median": 0.2725078948962322
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 3.0475767108311023,
+        "std": 0.018217315066776835,
+        "minimum": 3.0320779090106953,
+        "maximum": 3.0911791819962673,
+        "median": 3.0390576380013954
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 1531.858028974767,
+      "safe_oos_probability": 0.9758741677804862,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 2,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 458,
+        "label": "loose",
+        "m": 10,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 1111.1928488963856,
+        "std": 0.0,
+        "minimum": 1111.1928488963856,
+        "maximum": 1111.1928488963856,
+        "median": 1111.1928488963856
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9675302952415056,
+        "std": 0.0,
+        "minimum": 0.9675302952415056,
+        "maximum": 0.9675302952415056,
+        "median": 0.9675302952415056
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.2746110749962395,
+        "std": 0.0,
+        "minimum": 0.2746110749962395,
+        "maximum": 0.2746110749962395,
+        "median": 0.2746110749962395
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 3.080817008736388,
+        "std": 0.03932224771944784,
+        "minimum": 3.0332164900028147,
+        "maximum": 3.2226163130253553,
+        "median": 3.074938434496289
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 1531.858028974767,
+      "safe_oos_probability": 0.9763602409454425,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 3,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 761,
+        "label": "tight",
+        "m": 20,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 2413.2938832203713,
+        "std": 0.0,
+        "minimum": 2413.2938832203713,
+        "maximum": 2413.2938832203713,
+        "median": 2413.2938832203713
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9783420475470301,
+        "std": 0.0,
+        "minimum": 0.9783420475470301,
+        "maximum": 0.9783420475470301,
+        "median": 0.9783420475470301
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.34715391344253366,
+        "std": 0.0,
+        "minimum": 0.34715391344253366,
+        "maximum": 0.34715391344253366,
+        "median": 0.34715391344253366
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 6.960908549064576,
+        "std": 0.3471548457530383,
+        "minimum": 6.101383948989678,
+        "maximum": 7.206808069982799,
+        "median": 7.094992958489456
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 3696.574020908897,
+      "safe_oos_probability": 0.9846141426305259,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 4,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 788,
+        "label": "loose",
+        "m": 20,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 2309.4076068436243,
+        "std": 0.0,
+        "minimum": 2309.4076068436243,
+        "maximum": 2309.4076068436243,
+        "median": 2309.4076068436243
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9786400007129238,
+        "std": 0.0,
+        "minimum": 0.9786400007129238,
+        "maximum": 0.9786400007129238,
+        "median": 0.9786400007129238
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.3752573075012312,
+        "std": 0.0,
+        "minimum": 0.3752573075012312,
+        "maximum": 0.3752573075012312,
+        "median": 0.3752573075012312
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 110.86105601163484,
+        "std": 1.1164260003396578,
+        "minimum": 109.36023550000391,
+        "maximum": 113.4473671700107,
+        "median": 110.68406853300985
+      },
+      "sparse_selected_runs": 0,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 3696.574020908897,
+      "safe_oos_probability": 0.9871324570056448,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 5,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 938,
+        "label": "tight",
+        "m": 30,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 3833.6287481595677,
+        "std": 0.0,
+        "minimum": 3833.6287481595677,
+        "maximum": 3833.6287481595677,
+        "median": 3833.6287481595677
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9806127450885251,
+        "std": 0.0,
+        "minimum": 0.9806127450885251,
+        "maximum": 0.9806127450885251,
+        "median": 0.9806127450885251
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.30454934428402114,
+        "std": 0.0,
+        "minimum": 0.30454934428402114,
+        "maximum": 0.30454934428402114,
+        "median": 0.30454934428402114
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 99.825870707537,
+        "std": 0.41688121927093263,
+        "minimum": 99.2460950880195,
+        "maximum": 100.47818303000531,
+        "median": 99.62068434699904
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 5512.438181847393,
+      "safe_oos_probability": 0.9834084059085131,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 6,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 1022,
+        "label": "loose",
+        "m": 30,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 3628.443903972181,
+        "std": 0.0,
+        "minimum": 3628.443903972181,
+        "maximum": 3628.443903972181,
+        "median": 3628.443903972181
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9786633973938603,
+        "std": 0.0,
+        "minimum": 0.9786633973938603,
+        "maximum": 0.9786633973938603,
+        "median": 0.9786633973938603
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.34177150214205676,
+        "std": 0.0,
+        "minimum": 0.34177150214205676,
+        "maximum": 0.34177150214205676,
+        "median": 0.34177150214205676
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 101.57656650829789,
+        "std": 0.3615019252015724,
+        "minimum": 100.92085881700041,
+        "maximum": 102.44451958400896,
+        "median": 101.50996121049684
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 5512.438181847393,
+      "safe_oos_probability": 0.9888878741836148,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 7,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1395,
+        "label": "tight",
+        "m": 50,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 6510.067952872991,
+        "std": 0.0,
+        "minimum": 6510.067952872991,
+        "maximum": 6510.067952872991,
+        "median": 6510.067952872991
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9619743295259171,
+        "std": 0.0,
+        "minimum": 0.9619743295259171,
+        "maximum": 0.9619743295259171,
+        "median": 0.9619743295259171
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.3067623334859816,
+        "std": 0.0,
+        "minimum": 0.3067623334859816,
+        "maximum": 0.3067623334859816,
+        "median": 0.3067623334859816
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 123.00228249093246,
+        "std": 0.28417868194884643,
+        "minimum": 122.550340745016,
+        "maximum": 123.77065208600834,
+        "median": 122.97372484100924
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 9390.816840073341,
+      "safe_oos_probability": 0.9830991942522721,
+      "safe_oos_qualified": false
+    },
+    {
+      "method": "B1_original",
+      "case": {
+        "index": 8,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1534,
+        "label": "loose",
+        "m": 50,
+        "p0": 0.99
+      },
+      "runs": 30,
+      "distinct_returned_selections": 1,
+      "internal_certified": 30,
+      "internal_FSR": 1.0,
+      "oos_qualified": 0,
+      "oos_FSR": 0.0,
+      "cost_all_internal_certified": {
+        "n": 30,
+        "mean": 6109.252416474791,
+        "std": 0.0,
+        "minimum": 6109.252416474791,
+        "maximum": 6109.252416474791,
+        "median": 6109.252416474791
+      },
+      "oos_probability_all_returned": {
+        "n": 30,
+        "mean": 0.9751321150358889,
+        "std": 0.0,
+        "minimum": 0.9751321150358889,
+        "maximum": 0.9751321150358889,
+        "median": 0.9751321150358889
+      },
+      "cost_oos_qualified": null,
+      "relative_saving_vs_safe_all_internal": {
+        "n": 30,
+        "mean": 0.34944398123016973,
+        "std": 0.0,
+        "minimum": 0.34944398123016973,
+        "maximum": 0.34944398123016973,
+        "median": 0.34944398123016973
+      },
+      "wall_seconds": {
+        "n": 30,
+        "mean": 15.327389097030391,
+        "std": 0.1579937396952575,
+        "minimum": 15.162575900001684,
+        "maximum": 16.109606688987697,
+        "median": 15.303147354003158
+      },
+      "sparse_selected_runs": 30,
+      "sfe_archive_complete_runs": 0,
+      "safe_cost": 9390.816840073341,
+      "safe_oos_probability": 0.9905062394079167,
+      "safe_oos_qualified": true
+    }
+  ],
+  "baselines": {
+    "1": {
+      "case": {
+        "index": 1,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 456,
+        "label": "tight",
+        "m": 10,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164
+        ],
+        "cost_usd": 1531.858028974767,
+        "train": {
+          "defined": true,
+          "numerator": "971824444544813293752482578",
+          "denominator": "976562500000000000000000000",
+          "probability": 0.9951482312138888,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "819449192025068935673055235112",
+          "denominator": "839707842547786719071055697920",
+          "probability": 0.9758741677804862,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157
+        ],
+        "cost_usd": 1002.7021020628654,
+        "train": {
+          "defined": true,
+          "numerator": "926737854407971059053310513",
+          "denominator": "976562500000000000000000000",
+          "probability": 0.9489795629137624,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "2639057621398822704206446123",
+          "denominator": "2800241608743348357615310080",
+          "probability": 0.942439257083656,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217
+        ],
+        "sparse_options": []
+      }
+    },
+    "2": {
+      "case": {
+        "index": 2,
+        "instance": "BTS_10_VARN_500_",
+        "tmax": 458,
+        "label": "loose",
+        "m": 10,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164
+        ],
+        "cost_usd": 1531.858028974767,
+        "train": {
+          "defined": true,
+          "numerator": "971970072060094230828237355",
+          "denominator": "976562500000000000000000000",
+          "probability": 0.9952973537895365,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "819857351473734717414083668239",
+          "denominator": "839707842547786719071055697920",
+          "probability": 0.9763602409454425,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157
+        ],
+        "cost_usd": 1002.7021020628654,
+        "train": {
+          "defined": true,
+          "numerator": "927464149662193044827937603",
+          "denominator": "976562500000000000000000000",
+          "probability": 0.9497232892540857,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "2640886460508609805584495118",
+          "denominator": "2800241608743348357615310080",
+          "probability": 0.9430923575533,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217
+        ],
+        "sparse_options": []
+      }
+    },
+    "3": {
+      "case": {
+        "index": 3,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 761,
+        "label": "tight",
+        "m": 20,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269
+        ],
+        "cost_usd": 3696.574020908897,
+        "train": {
+          "defined": true,
+          "numerator": "949878008090389508574142916910172017665499949606686202",
+          "denominator": "953674316406250000000000000000000000000000000000000000",
+          "probability": 0.9960192822113882,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "254619505796865237351233548819566788726669828651338590174398899",
+          "denominator": "258598261768428183061801594933336286046636361246246076153856000",
+          "probability": 0.9846141426305259,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270
+        ],
+        "cost_usd": 2172.651324628034,
+        "train": {
+          "defined": true,
+          "numerator": "886902333060373778473147118801004276155013647535418686",
+          "denominator": "953674316406250000000000000000000000000000000000000000",
+          "probability": 0.9299845007911145,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "44936702582424903475110531288576239608845252576223242263",
+          "denominator": "47364700841688353470843327577073538069837922097753600000",
+          "probability": 0.9487382329853875,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          }
+        ]
+      }
+    },
+    "4": {
+      "case": {
+        "index": 4,
+        "instance": "BTS_20_VARN_500_",
+        "tmax": 788,
+        "label": "loose",
+        "m": 20,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269
+        ],
+        "cost_usd": 3696.574020908897,
+        "train": {
+          "defined": true,
+          "numerator": "950784668438693831928530902995844440384193846640500250",
+          "denominator": "953674316406250000000000000000000000000000000000000000",
+          "probability": 0.9969699844927719,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "255270737516857408113934284667371585923885540023548558564569371",
+          "denominator": "258598261768428183061801594933336286046636361246246076153856000",
+          "probability": 0.9871324570056448,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270
+        ],
+        "cost_usd": 2172.651324628034,
+        "train": {
+          "defined": true,
+          "numerator": "895676618615721852041828869264077133699044652760078906",
+          "denominator": "953674316406250000000000000000000000000000000000000000",
+          "probability": 0.9391850060415992,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "45139863196349850465868643705796270029308542886621333790",
+          "denominator": "47364700841688353470843327577073538069837922097753600000",
+          "probability": 0.9530275161501643,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          }
+        ]
+      }
+    },
+    "5": {
+      "case": {
+        "index": 5,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 938,
+        "label": "tight",
+        "m": 30,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269,
+          287,
+          297,
+          308,
+          316,
+          329,
+          338,
+          343,
+          360,
+          361,
+          371
+        ],
+        "cost_usd": 5512.438181847393,
+        "train": {
+          "defined": true,
+          "numerator": "929011365680489755544092122822935633056594336756825188493272450784654241671995766",
+          "denominator": "931322574615478515625000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.9975183583025,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "19793914256653804899554488692319045410140782283309621603087409921188644151524323691270566",
+          "denominator": "20127867666910345154838538604981277733707854520626943256902853562844438638415052800000000",
+          "probability": 0.9834084059085131,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890,
+          8,
+          8,
+          325,
+          2051,
+          808,
+          2050,
+          378,
+          2631,
+          1571,
+          705
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          },
+          {
+            "fid": 287,
+            "key": [
+              30397,
+              30852,
+              "ATL",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 8
+          },
+          {
+            "fid": 297,
+            "key": [
+              30852,
+              30397,
+              "IAD",
+              "ATL",
+              "WN"
+            ],
+            "holdout_n": 8
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270,
+          279,
+          289,
+          305,
+          318,
+          326,
+          340,
+          348,
+          355,
+          365,
+          375
+        ],
+        "cost_usd": 3360.5405367432227,
+        "train": {
+          "defined": true,
+          "numerator": "835279275374945732454418834128635451116458168376853196821812725818156330694955520",
+          "denominator": "931322574615478515625000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.8968742926904926,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "125352086651258533926413972542376998158598764095838698989270902433630252958758997440",
+          "denominator": "134198136050735641458087410212084532942589863491403973502378052122402386739200000000",
+          "probability": 0.9340821738676555,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494,
+          626,
+          628,
+          701,
+          697,
+          12,
+          1118,
+          1119,
+          1114,
+          700,
+          1260
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          },
+          {
+            "fid": 326,
+            "key": [
+              30977,
+              30852,
+              "MDW",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 12
+          }
+        ]
+      }
+    },
+    "6": {
+      "case": {
+        "index": 6,
+        "instance": "BTS_30_VARN_500_",
+        "tmax": 1022,
+        "label": "loose",
+        "m": 30,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269,
+          287,
+          297,
+          308,
+          316,
+          329,
+          338,
+          343,
+          360,
+          361,
+          371
+        ],
+        "cost_usd": 5512.438181847393,
+        "train": {
+          "defined": true,
+          "numerator": "930343354938635273928130914909587386784396352587162154747738377305142033949214067",
+          "denominator": "931322574615478515625000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.9989485708780896,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "19904204268980085261515276342609324844585848028838421027782602165896640170704255709227548",
+          "denominator": "20127867666910345154838538604981277733707854520626943256902853562844438638415052800000000",
+          "probability": 0.9888878741836148,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890,
+          8,
+          8,
+          325,
+          2051,
+          808,
+          2050,
+          378,
+          2631,
+          1571,
+          705
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          },
+          {
+            "fid": 287,
+            "key": [
+              30397,
+              30852,
+              "ATL",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 8
+          },
+          {
+            "fid": 297,
+            "key": [
+              30852,
+              30397,
+              "IAD",
+              "ATL",
+              "WN"
+            ],
+            "holdout_n": 8
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270,
+          279,
+          289,
+          305,
+          318,
+          326,
+          340,
+          348,
+          355,
+          365,
+          375
+        ],
+        "cost_usd": 3360.5405367432227,
+        "train": {
+          "defined": true,
+          "numerator": "860967150703300896794009174057215979841902256775176423762666742041372206971641764",
+          "denominator": "931322574615478515625000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.9244564388002452,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "127295215159507427599596768624176683043710600744382898463279539532183690733409822134",
+          "denominator": "134198136050735641458087410212084532942589863491403973502378052122402386739200000000",
+          "probability": 0.9485617230285638,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494,
+          626,
+          628,
+          701,
+          697,
+          12,
+          1118,
+          1119,
+          1114,
+          700,
+          1260
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          },
+          {
+            "fid": 326,
+            "key": [
+              30977,
+              30852,
+              "MDW",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 12
+          }
+        ]
+      }
+    },
+    "7": {
+      "case": {
+        "index": 7,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1395,
+        "label": "tight",
+        "m": 50,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269,
+          287,
+          297,
+          308,
+          316,
+          329,
+          338,
+          343,
+          360,
+          361,
+          371,
+          383,
+          398,
+          400,
+          413,
+          420,
+          425,
+          430,
+          435,
+          441,
+          459,
+          464,
+          468,
+          478,
+          487,
+          492,
+          501,
+          508,
+          516,
+          521,
+          529
+        ],
+        "cost_usd": 9390.816840073341,
+        "train": {
+          "defined": true,
+          "numerator": "886468593692429925032253093586096406206613151701910243840168142600554169588290492203469756866164839997489530752214833592796540330352538",
+          "denominator": "888178419700125232338905334472656250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.9980749070572188,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "12432139276598523810493742442801280711705117730298041713368653252069590676762185012214033437597048552564292706681761281270471976192609666355330689302723",
+          "denominator": "12645864577332086491834792670740722486274012823386955170399537088027104122906605099651049931625714978085316783920125911529440456332845116293120000000000",
+          "probability": 0.9830991942522721,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890,
+          8,
+          8,
+          325,
+          2051,
+          808,
+          2050,
+          378,
+          2631,
+          1571,
+          705,
+          1072,
+          770,
+          949,
+          3308,
+          3296,
+          1539,
+          1443,
+          4036,
+          2583,
+          567,
+          1326,
+          1330,
+          1356,
+          1649,
+          362,
+          1169,
+          522,
+          924,
+          3647,
+          1909
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          },
+          {
+            "fid": 287,
+            "key": [
+              30397,
+              30852,
+              "ATL",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 8
+          },
+          {
+            "fid": 297,
+            "key": [
+              30852,
+              30397,
+              "IAD",
+              "ATL",
+              "WN"
+            ],
+            "holdout_n": 8
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270,
+          279,
+          289,
+          305,
+          318,
+          326,
+          340,
+          348,
+          355,
+          365,
+          375,
+          381,
+          391,
+          404,
+          407,
+          414,
+          422,
+          429,
+          437,
+          446,
+          453,
+          467,
+          475,
+          479,
+          486,
+          494,
+          498,
+          506,
+          518,
+          519,
+          526
+        ],
+        "cost_usd": 5700.112565495056,
+        "train": {
+          "defined": true,
+          "numerator": "766124531604346054273005310994674042386293900749111278352696386481543977628715240983514771304500647615512579452914920392760680064402372",
+          "denominator": "888178419700125232338905334472656250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.8625795387631822,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "58534868496364546984121467700464675044821287850795450608505931988598004101021628065394426521341386786363461382691247417151857821313343195079",
+          "denominator": "64678610785884821414682870256543526544736781114009471990307924616553478328107247186780164587500259520991408528058521901963673600000000000000",
+          "probability": 0.905011220635848,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494,
+          626,
+          628,
+          701,
+          697,
+          12,
+          1118,
+          1119,
+          1114,
+          700,
+          1260,
+          383,
+          383,
+          1993,
+          1230,
+          1226,
+          1579,
+          1555,
+          595,
+          241,
+          241,
+          378,
+          383,
+          833,
+          835,
+          688,
+          666,
+          683,
+          1228,
+          579,
+          575
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          },
+          {
+            "fid": 326,
+            "key": [
+              30977,
+              30852,
+              "MDW",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 12
+          }
+        ]
+      }
+    },
+    "8": {
+      "case": {
+        "index": 8,
+        "instance": "BTS_50_VARN_500_",
+        "tmax": 1534,
+        "label": "loose",
+        "m": 50,
+        "p0": 0.99
+      },
+      "safe": {
+        "selection": [
+          4,
+          40,
+          72,
+          80,
+          106,
+          116,
+          129,
+          142,
+          147,
+          164,
+          174,
+          186,
+          195,
+          211,
+          219,
+          233,
+          235,
+          246,
+          264,
+          269,
+          287,
+          297,
+          308,
+          316,
+          329,
+          338,
+          343,
+          360,
+          361,
+          371,
+          383,
+          398,
+          400,
+          413,
+          420,
+          425,
+          430,
+          435,
+          441,
+          459,
+          464,
+          468,
+          478,
+          487,
+          492,
+          501,
+          508,
+          516,
+          521,
+          529
+        ],
+        "cost_usd": 9390.816840073341,
+        "train": {
+          "defined": true,
+          "numerator": "887655798449644497981468868236457379694615576963629489282058956268197092111296139526288735064336263110245791894634593323833309765100355",
+          "denominator": "888178419700125232338905334472656250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.9994115807827698,
+          "passes_99": true
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "12525807766554988836398964884612410267227120993370941173238836255190737892053681725160992480705023600691641059664278854993423757998093909081075683260290",
+          "denominator": "12645864577332086491834792670740722486274012823386955170399537088027104122906605099651049931625714978085316783920125911529440456332845116293120000000000",
+          "probability": 0.9905062394079167,
+          "passes_99": true
+        },
+        "holdout_sizes": [
+          1773,
+          86,
+          504,
+          1574,
+          2538,
+          2256,
+          706,
+          695,
+          1587,
+          1557,
+          1170,
+          4234,
+          674,
+          2022,
+          2448,
+          1387,
+          2128,
+          2136,
+          3321,
+          890,
+          8,
+          8,
+          325,
+          2051,
+          808,
+          2050,
+          378,
+          2631,
+          1571,
+          705,
+          1072,
+          770,
+          949,
+          3308,
+          3296,
+          1539,
+          1443,
+          4036,
+          2583,
+          567,
+          1326,
+          1330,
+          1356,
+          1649,
+          362,
+          1169,
+          522,
+          924,
+          3647,
+          1909
+        ],
+        "sparse_options": [
+          {
+            "fid": 40,
+            "key": [
+              32575,
+              32457,
+              "LAX",
+              "SJC",
+              "AA"
+            ],
+            "holdout_n": 86
+          },
+          {
+            "fid": 287,
+            "key": [
+              30397,
+              30852,
+              "ATL",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 8
+          },
+          {
+            "fid": 297,
+            "key": [
+              30852,
+              30397,
+              "IAD",
+              "ATL",
+              "WN"
+            ],
+            "holdout_n": 8
+          }
+        ]
+      },
+      "cheap": {
+        "selection": [
+          2,
+          32,
+          72,
+          91,
+          102,
+          119,
+          130,
+          139,
+          144,
+          157,
+          170,
+          180,
+          194,
+          212,
+          215,
+          225,
+          240,
+          251,
+          258,
+          270,
+          279,
+          289,
+          305,
+          318,
+          326,
+          340,
+          348,
+          355,
+          365,
+          375,
+          381,
+          391,
+          404,
+          407,
+          414,
+          422,
+          429,
+          437,
+          446,
+          453,
+          467,
+          475,
+          479,
+          486,
+          494,
+          498,
+          506,
+          518,
+          519,
+          526
+        ],
+        "cost_usd": 5700.112565495056,
+        "train": {
+          "defined": true,
+          "numerator": "808153417725288942817485392355534318050808922740397958719754755355587278510233729870565436066050446686565163624178599356797455646733774",
+          "denominator": "888178419700125232338905334472656250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "probability": 0.909899857731451,
+          "passes_99": false
+        },
+        "oos_2024": {
+          "defined": true,
+          "numerator": "60393789129940060935974072789933438457875377342762828771126686904477891754575632680280080927256709977719618244386526791261127821912911884187",
+          "denominator": "64678610785884821414682870256543526544736781114009471990307924616553478328107247186780164587500259520991408528058521901963673600000000000000",
+          "probability": 0.9337521074760026,
+          "passes_99": false
+        },
+        "holdout_sizes": [
+          482,
+          483,
+          504,
+          498,
+          1016,
+          245,
+          2023,
+          2021,
+          217,
+          217,
+          855,
+          855,
+          597,
+          182,
+          655,
+          651,
+          1430,
+          1434,
+          493,
+          494,
+          626,
+          628,
+          701,
+          697,
+          12,
+          1118,
+          1119,
+          1114,
+          700,
+          1260,
+          383,
+          383,
+          1993,
+          1230,
+          1226,
+          1579,
+          1555,
+          595,
+          241,
+          241,
+          378,
+          383,
+          833,
+          835,
+          688,
+          666,
+          683,
+          1228,
+          579,
+          575
+        ],
+        "sparse_options": [
+          {
+            "fid": 212,
+            "key": [
+              31703,
+              31454,
+              "LGA",
+              "MCO",
+              "F9"
+            ],
+            "holdout_n": 182
+          },
+          {
+            "fid": 326,
+            "key": [
+              30977,
+              30852,
+              "MDW",
+              "IAD",
+              "WN"
+            ],
+            "holdout_n": 12
+          }
+        ]
+      }
+    }
+  },
+  "interpretation": [
+    "2024 was already observed in the earlier baseline study; this entire follow-up is retrospective, not a fresh blind test.",
+    "Probabilities refer to independent empirical marginal products, conditional on completed non-diverted eligible flights. No population confidence bound.",
+    "Thirty seeds quantify solver randomness on fixed samples, not thirty independent validation years. Nested market instances share observations.",
+    "No globally calibrated p-star exists in this experiment. Five-point global-threshold calibration was not executed because no admissible full inner benchmark was produced.",
+    "SFE evaluates native-generated archive candidates after nominal search inside the same 600s budget. This is an adaptation of the output enhancement mechanism, not DDALS replication.",
+    "Cost statistics over internally certified solutions and OOS-qualified subsets are separately labelled; all failures remain in FSR denominators."
+  ]
+}

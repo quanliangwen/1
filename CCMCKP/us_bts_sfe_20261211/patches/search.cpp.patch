@@ -1,0 +1,36 @@
+--- baseline/search.cpp
++++ modified/search.cpp
+@@ -141,7 +141,7 @@
+ }
+ 
+ double Search::accept(const Selection& s, std::string source, const Certificate& c) {
+-    if (!c.accepted()) throw std::logic_error("Raw .99 certificate required");
++    if (!c.accepted()) throw std::logic_error("Configured rational certificate required");
+     Candidate record{s, instance.cost_of(s), c, std::move(source), now() - started};
+     const double p = c.probability();
+     pool.insert_or_assign(s, record);
+@@ -173,6 +173,7 @@
+ }
+ 
+ double Search::native_check(const Selection& s, const std::string& source) {
++    const double target_probability=search_probability_target.get_d();
+     instance.validate(s);
+     if (auto it = pool.find(s); it != pool.end()) return it->second.certificate.probability();
+     if (remaining() < 5) return 0;
+@@ -181,14 +182,14 @@
+     for (int bins : {1024, 4096, 16384, 65536, 262144, 1048576}) {
+         if (remaining() < 5 || (bins >= 262144 && remaining() < 45)) break;
+         const auto [lo, hi] = float_bounds(s, bins);
+-        if (hi < .99 - 1e-7 || lo >= .99 + 1e-8 || bins >= 262144) {
++        if (hi < target_probability - 1e-7 || lo >= target_probability + 1e-8 || bins >= 262144) {
+             const auto c = search_oracle().certify(s, bins);
+             if (c.infeasible()) {
+                 infeasible_proofs.insert_or_assign(s,c);
+                 if(transport)transport->add_native(s,c);
+                 return decisions[s] = c.probability();
+             }
+-            if (c.accepted() && (lo >= .99 + 1e-8 || bins >= 262144)) return accept(s, source, c);
++            if (c.accepted() && (lo >= target_probability + 1e-8 || bins >= 262144)) return accept(s, source, c);
+         }
+     }
+     return decisions[s] = 0;

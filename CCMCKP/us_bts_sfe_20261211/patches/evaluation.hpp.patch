@@ -1,0 +1,28 @@
+--- baseline/evaluation.hpp
++++ modified/evaluation.hpp
+@@ -5,14 +5,23 @@
+ #include <map>
+ 
+ namespace s10 {
++// Process-wide immutable configuration after CLI parsing; inherited by native fork.
++inline mpq_class search_probability_target(99,100), output_probability_target(99,100);
++inline bool sfe_archive_enabled=false;
++inline std::string probability_variant_name(){
++ if(sfe_archive_enabled)return "B1_v2_4_Eval_FFT_CDF_NoSubCap+SFE";
++ if(search_probability_target!=mpq_class(99,100))return "B1_v2_4_Eval_FFT_CDF_NoSubCap+Tightened";
++ return "B1_v2_4_Eval_FFT_CDF_NoSubCap";
++}
++
+ mpq_class rational_decimal(std::string value);
+ 
+ struct Certificate {
+     mpz_class lower, upper, denominator;
+     int bins = 0;
+     double seconds = 0;
+-    bool accepted() const { return lower * 100 >= denominator * 99; }
+-    bool infeasible() const { return upper * 100 < denominator * 99; }
++    bool accepted() const { return lower * search_probability_target.get_den() >= denominator * search_probability_target.get_num(); }
++    bool infeasible() const { return upper * search_probability_target.get_den() < denominator * search_probability_target.get_num(); }
+     double probability() const;
+     Json json(const Selection& selection) const;
+ };

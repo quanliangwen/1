@@ -1,0 +1,10 @@
+--- baseline/search.hpp
++++ modified/search.hpp
+@@ -67,6 +67,7 @@
+     Groups checks;
+     std::vector<std::uint16_t> indices;
+     std::map<Selection, Candidate> pool;
++    std::map<Selection, Candidate> sfe_pool;
+     std::map<Selection, double> decisions, guide_cache;
+     std::set<Selection> frontier_candidates;
+     std::optional<Candidate> best;

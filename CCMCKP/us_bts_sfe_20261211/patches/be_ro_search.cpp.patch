@@ -1,0 +1,91 @@
+--- baseline/be_ro_search.cpp
++++ modified/be_ro_search.cpp
+@@ -9,6 +9,7 @@
+ 
+ namespace s10 {
+ Json Search::be_ro_run(){
++ const double target_probability=search_probability_target.get_d();
+  BEROWitness w(instance,options.capacity_text);
+  BESumForward forward(instance,w);BEROWitness w_fwd=forward.witness;
+  BELinearMath math(instance,w),math_fwd(instance,w_fwd);BELinearSolver solver(instance,options.seed);
+@@ -121,7 +122,7 @@
+    oracle.calls+=z["calls_delta"].get<int>();oracle.seconds+=z["seconds_delta"].get<double>();
+    if(z.contains("certificate")){auto q=z["certificate"];c["certificate"]=q;
+     Certificate proof{mpz_class(q["lower_numerator"].get<std::string>()),mpz_class(q["upper_numerator"].get<std::string>()),mpz_class(q["denominator"].get<std::string>()),q["bins"].get<int>(),q["certificate_seconds"].get<double>()};
+-    if(z["state"]=="accepted"){accept(s,"BE_RO_Pure",proof);epsilon=std::max({epsilon,B1_MIN_EPS,.99-a.score});}
++    if(z["state"]=="accepted"){accept(s,"BE_RO_Pure",proof);epsilon=std::max({epsilon,B1_MIN_EPS,target_probability-a.score});}
+     else if(z["state"]=="infeasible"){infeasible_proofs.insert_or_assign(s,proof);decisions[s]=proof.probability();}
+    }
+   }
+@@ -135,7 +136,7 @@
+    {"archive",all},{"anchor_trials",Json::array()},{"native_begin",be_ro_log["native_calls"].size()},{"complete",false}});
+   for(const auto&tier:{std::string("tier1_ge_099"),std::string("tier2_band")}){
+    for(const auto&s:all){check_budget();if(tried.count(s)||pool.count(s))continue;const auto&a=archive.at(s);
+-    if(tier=="tier1_ge_099"?a.score<.99:!(a.score<.99&&a.score>=.99-epsilon))continue;
++    if(tier=="tier1_ge_099"?a.score<target_probability:!(a.score<target_probability&&a.score>=target_probability-epsilon))continue;
+     if(!cutoff().permits(b1_exact_cost(instance,s)))break;
+     certify(s,tier,fi);if(pool.count(s))break;
+    }
+@@ -177,8 +178,8 @@
+     {"top1_private_feasible",false},{"no_returned_candidate",found.empty()}};
+    if(!found.empty()){
+     const auto&s=found.front();log["selection"]=s;log["private_probability"]=archive.at(s).score;
+-    log["top1_cost"]=instance.cost_of(s);log["top1_private_feasible"]=archive.at(s).score>=.99;
+-    if(archive.at(s).score>=.99)grid_cost=std::min(grid_cost,instance.cost_of(s));
++    log["top1_cost"]=instance.cost_of(s);log["top1_private_feasible"]=archive.at(s).score>=target_probability;
++    if(archive.at(s).score>=target_probability)grid_cost=std::min(grid_cost,instance.cost_of(s));
+    }
+    state["calibration"].push_back(log);return log;
+   };
+@@ -230,6 +231,28 @@
+    if(esc==maximum)break;
+   }
+  }catch(const BudgetExpired&){be_ro_log["partial"]="global_new_call_deadline";}
++
++ if(sfe_archive_enabled){
++  const double begin=now();std::size_t evaluated=0;bool complete=true;
++  // Native-generated candidates only. Full-minute lattice makes both bounds exact.
++  const auto exact_capacity=rational_decimal(options.capacity_text);
++  if(exact_capacity.get_den()!=1||exact_capacity<=0||exact_capacity>1048576)throw std::logic_error("SFE BTS lattice requires integer capacity");
++  for(const auto&row:instance.samples)for(double v:row)if(v<0||v!=std::floor(v))throw std::logic_error("SFE BTS lattice requires integer observations");
++  try{for(const auto&q:archive){
++   check_budget();if(remaining()<5){complete=false;break;}
++   auto cert=oracle.certify(q.first,static_cast<int>(exact_capacity.get_num().get_si()));++evaluated;
++   if(cert.lower!=cert.upper)throw std::logic_error("Integer-minute certificate must be exact");
++   if(!cert.accepted())continue;
++   sfe_pool.insert_or_assign(q.first,Candidate{q.first,instance.cost_of(q.first),cert,"SFE_native_archive",now()-started});
++   Groups cost,prob;for(const auto&x:sfe_pool)cost.push_back(x.first);prob=cost;
++   std::sort(cost.begin(),cost.end(),[&](const Selection&a,const Selection&b){const auto&x=sfe_pool.at(a);const auto&y=sfe_pool.at(b);return x.cost!=y.cost?x.cost<y.cost:a<b;});
++   std::sort(prob.begin(),prob.end(),[&](const Selection&a,const Selection&b){const auto&x=sfe_pool.at(a).certificate;const auto&y=sfe_pool.at(b).certificate;mpz_class left=x.lower*y.denominator,right=y.lower*x.denominator;return left!=right?left>right:(instance.cost_of(a)!=instance.cost_of(b)?instance.cost_of(a)<instance.cost_of(b):a<b);});
++   std::set<Selection>keep;for(std::size_t i=0;i<std::min<std::size_t>(30,cost.size());++i)keep.insert(cost[i]);for(std::size_t i=0;i<std::min<std::size_t>(30,prob.size());++i)keep.insert(prob[i]);
++   for(auto it=sfe_pool.begin();it!=sfe_pool.end();)if(!keep.count(it->first))it=sfe_pool.erase(it);else ++it;
++  }}catch(const BudgetExpired&){complete=false;}
++  be_ro_log["sfe"]={{"enabled",true},{"cost_list_limit",30},{"probability_list_limit",30},{"candidate_scope","native search archive only; SFE exact evaluation after search within global budget"},
++   {"evaluated",evaluated},{"archive_size",archive.size()},{"complete",complete},{"retained_union",sfe_pool.size()},{"seconds",now()-begin},{"output_threshold",output_probability_target.get_str()}};
++ }
+  be_ro_log["archive"]=Json::array();
+  for(const auto&q:archive){const auto&a=q.second;be_ro_log["archive"].push_back({{"selection",a.s},
+   {"cost",instance.cost_of(a.s)},{"omega",a.omega.get_str()},{"lambda",a.lambda.get_str()},
+@@ -249,6 +272,13 @@
+ Json Search::be_ro_final_shortlist(){
+  // No Search::shortlist(), LSS sampling, protected anchor, or backup pool.
+  Json view=Json::array();Groups keys;std::map<Selection,double>p;
++ if(sfe_archive_enabled){
++  for(const auto&q:sfe_pool){const auto&c=q.second.certificate;if(c.lower*output_probability_target.get_den()>=c.denominator*output_probability_target.get_num())keys.push_back(q.first);}
++  std::sort(keys.begin(),keys.end(),[&](const Selection&a,const Selection&b){const auto&x=sfe_pool.at(a);const auto&y=sfe_pool.at(b);if(x.cost!=y.cost)return x.cost<y.cost;mpz_class l=x.certificate.lower*y.certificate.denominator,r=y.certificate.lower*x.certificate.denominator;return l!=r?l>r:a<b;});
++  if(!keys.empty())view.push_back(sfe_pool.at(keys.front()).json());
++  be_ro_log["sfe_retained_candidates"]=Json::array();for(const auto&q:sfe_pool)be_ro_log["sfe_retained_candidates"].push_back(q.second.json());
++  return view;
++ }
+  for(const auto&q:pool)keys.push_back(q.first);
+  for(const auto&a:be_ro_log.value("archive",Json::array()))if(!a["private_probability"].is_null())p[a["selection"].get<Selection>()]=a["private_probability"];
+  keys=b1_final_order(instance,keys,p);
+@@ -261,7 +291,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF_NoSubCap";
++ data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]=probability_variant_name();data["search_probability_target"]=search_probability_target.get_str();data["output_probability_target"]=output_probability_target.get_str();
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);

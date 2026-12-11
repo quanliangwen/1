@@ -1,0 +1,45 @@
+--- baseline/main.cpp
++++ modified/main.cpp
+@@ -78,7 +78,7 @@
+         std::set<std::string> flags;
+         const std::set<std::string> keys{"instance", "capacity", "seed", "out", "index", "rep", "benchmark-root",
+             "seconds", "local-phases", "cases", "manifest", "evaluate", "bins", "draws", "lss-repeats",
+-            "search-flow", "ellipsoid-gamma", "ellipsoid-slice"};
++            "search-flow", "ellipsoid-gamma", "ellipsoid-slice", "p-in", "p-out", "sfe-archive"};
+         for (int i = 1; i < argc; ++i) {
+             const std::string option = argv[i];
+             if (option == "--help") { usage(); return 0; }
+@@ -103,6 +103,13 @@
+         const std::string search_flow = arg("search-flow", "ellipsoid_dominance");
+         if (search_flow != "be_ro_pure" && search_flow != "adaptive_dual_gated" && search_flow != "quality_dual_gated" && search_flow != "dual_budget_gated" && search_flow != "cvar_budget_polish" && search_flow != "entropy_cdf_calibrated" && search_flow != "cvar_budget_calibrated" && search_flow != "budget_robust" && search_flow != "block_winf_transport" && search_flow != "block_insurance" && search_flow != "block_winf_dro" && search_flow != "block_mitm" && search_flow != "frontier_mitm_zero" && search_flow != "ellipsoid_oa" && search_flow != "frontier_mitm" && search_flow != "ellipsoid_costfront" && (search_flow != "ellipsoid_dominance" && search_flow != "ellipsoid_costpriority" && search_flow != "ellipsoid_momentbound" && search_flow != "ellipsoid_corecuts"))
+             throw std::runtime_error("Invalid search flow");
++        const auto probability_arg=[&](const std::string&text){mpq_class p=text.find('/')==std::string::npos?rational_decimal(text):mpq_class(text);p.canonicalize();if(p<=0||p>=1)throw std::runtime_error("Probability must be strictly between zero and one");return p;};
++        search_probability_target=probability_arg(arg("p-in","99/100"));
++        output_probability_target=probability_arg(arg("p-out",search_probability_target.get_str()));
++        const auto sfe=arg("sfe-archive","0");if(sfe!="0"&&sfe!="1")throw std::runtime_error("sfe-archive must be 0 or 1");sfe_archive_enabled=sfe=="1";
++        if((sfe_archive_enabled||search_probability_target!=mpq_class(99,100)||output_probability_target!=search_probability_target)&&search_flow!="be_ro_pure")throw std::runtime_error("Probability extension is scoped to B1 be_ro_pure");
++        if(sfe_archive_enabled&&search_probability_target!=mpq_class(99,100))throw std::runtime_error("SFE preserves nominal .99 search");
++        if(!sfe_archive_enabled&&output_probability_target!=search_probability_target)throw std::runtime_error("Tightened search and output targets must match");
+         const double gamma = number(arg("ellipsoid-gamma", "2.4"));
+         const double slice = number(arg("ellipsoid-slice", "5"));
+         if (gamma < 0 || gamma > 100) throw std::runtime_error("ellipsoid-gamma must be 0..100");
+@@ -190,15 +197,15 @@
+ 
+         if (!metadata.at("within_budget").get<bool>()) throw std::runtime_error("S10 search exceeded its wall-clock budget");
+         if(search_flow=="be_ro_pure" && !flags.count("--search-only")) {
+-            if(raw.at("selected").is_null())throw std::runtime_error("No exact CDF-accepted candidate before the wall deadline");
++            if(raw.at("candidate_shortlist").empty())throw std::runtime_error("No candidate certified at configured output threshold before wall deadline");
+             const auto selected=raw.at("candidate_shortlist").at(0);
+             const auto cert=selected.at("certificate");
+-            if(mpz_class(cert.at("lower_numerator").get<std::string>())*100 < mpz_class(cert.at("denominator").get<std::string>())*99)
++            if(mpz_class(cert.at("lower_numerator").get<std::string>())*output_probability_target.get_den() < mpz_class(cert.at("denominator").get<std::string>())*output_probability_target.get_num())
+                 throw std::logic_error("Exact CDF final invariant violated");
+             Json result={{"schema","B1_FFT_CDF_only_v1"},{"status","completed"},{"valid",true},
+-                {"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"subproblem_wall_cap_policy","global_remaining_only"},{"eval_mode","fft_plus_exact_cdf_only"},
++                {"algorithm_version",probability_variant_name()},{"subproblem_wall_cap_policy","global_remaining_only"},{"eval_mode","fft_plus_exact_cdf_only"},
+                 {"lss_called",false},{"lss_evaluation_calls",0},{"LSS_finalization_seconds",0.},
+-                {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"final_lss_enforced",false},
++                {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",output_probability_target.get_d()},{"search_probability_target",search_probability_target.get_str()},{"output_probability_target",output_probability_target.get_str()},{"sfe_archive_enabled",sfe_archive_enabled},{"final_lss_enforced",false},
+                 {"certificate_scope","nominal_empirical_product_probability"},{"real_probability_reporting",false},
+                 {"selection",selected.at("selection")},{"cost",selected.at("cost")},{"certificate",cert},
+                 {"exact_cdf_lo",cert.at("lower")},{"exact_cdf_hi",cert.at("upper")},

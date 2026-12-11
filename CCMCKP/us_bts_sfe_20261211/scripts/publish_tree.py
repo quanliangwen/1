@@ -1,6 +1,6 @@
 """Task-scoped GitHub checkpoint, optimistic non-forced main update."""
 from pathlib import Path
-import subprocess,json,time,hashlib,sys,urllib.parse
+import subprocess,json,time,hashlib,sys,urllib.parse,base64
 from concurrent.futures import ThreadPoolExecutor
 from curl_cffi import requests
 W=Path(__file__).resolve().parents[1];D=W/'repository_stage';P='CCMCKP/us_bts_sfe_20261211'
@@ -12,7 +12,12 @@ def api(path,data=None,method=None):
  if r.status_code>=400:raise RuntimeError('GitHub HTTP '+str(r.status_code)+' '+r.text[:180])
  return r.json() if r.content else {}
 paths=sorted(x for x in D.rglob('*') if x.is_file());assert paths
-tree=[dict(path=P+'/'+p.relative_to(D).as_posix(),mode='100644',type='blob',content=p.read_bytes().decode('utf-8')) for p in paths]
+tree=[]
+for p in paths:
+ entry=dict(path=P+'/'+p.relative_to(D).as_posix(),mode='100644',type='blob');data=p.read_bytes()
+ try:entry['content']=data.decode('utf-8')
+ except UnicodeDecodeError:entry['sha']=api('/git/blobs',dict(content=base64.b64encode(data).decode(),encoding='base64'))['sha']
+ tree.append(entry)
 for retry in range(3):
  head=api('/git/ref/heads/main')['object']['sha'];base=api('/git/commits/'+head)['tree']['sha']
  new=api('/git/trees',dict(base_tree=base,tree=tree))['sha'];commit=api('/git/commits',dict(message=sys.argv[1] if len(sys.argv)>1 else 'CCMCKP B1 SFE experiment checkpoint',tree=new,parents=[head]))['sha']
