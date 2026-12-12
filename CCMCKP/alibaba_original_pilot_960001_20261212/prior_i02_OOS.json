@@ -1,0 +1,40 @@
+{
+  "instance": "ALI3D_15_20_1000_",
+  "capacity": 80,
+  "selection": [
+    270,
+    286,
+    287,
+    228,
+    184,
+    290,
+    246,
+    127,
+    293,
+    294,
+    235,
+    251,
+    267,
+    298,
+    254
+  ],
+  "cost_proxy": 76.48838773346786,
+  "train": {
+    "numerator": "990342314915879556554231802498942498462530430",
+    "denominator": "1000000000000000000000000000000000000000000000",
+    "probability": 0.9903423149158795,
+    "strict_p99_pass": true,
+    "tolerance_985_pass": true
+  },
+  "future": {
+    "numerator": "4875693180944443691005296794531220948336460656062552668373489",
+    "denominator": "4889206829564029880396343067883592037731559538717777382604800",
+    "probability": 0.9972360243510519,
+    "strict_p99_pass": true,
+    "tolerance_985_pass": true
+  },
+  "evaluation_scope": "Exact empirical independent product, not actual request-chain P99 or population lower confidence bound",
+  "proxy_cost_saving_vs_safe": 0.6967843495708759,
+  "native_certificate_interval_check": "PASS",
+  "reported_solver_runtime_seconds": 45.49631879403023
+}

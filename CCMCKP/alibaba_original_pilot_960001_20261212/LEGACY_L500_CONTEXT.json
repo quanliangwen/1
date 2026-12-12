@@ -1,0 +1,164 @@
+{
+  "status": "DESCRIPTIVE_HISTORICAL_CONTEXT_ONLY",
+  "historical_solver_version": "B1_v2_4_A3",
+  "current_solver_version": "B1_v2_4_Eval_FFT_CDF_NoSubCap",
+  "historical_training_metric": "LSS estimate, different acceptance pipeline",
+  "historical_training_window_ms": [
+    0,
+    180000
+  ],
+  "historical_future_window_ms": [
+    180000,
+    1800000
+  ],
+  "current_training_window_ms": [
+    0,
+    1260000
+  ],
+  "current_future_window_ms": [
+    1260000,
+    1800000
+  ],
+  "historical_min_future_n": 4098,
+  "current_min_future_n": 683,
+  "historical_scales": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "historical_N": 10,
+  "historical_L": 500,
+  "current_N": 20,
+  "current_L": [
+    1000,
+    1500,
+    1800
+  ],
+  "old_and_new_cases_are_identical": false,
+  "formal_L_only_ablation": false,
+  "causal_effect_of_L_or_significance_test_supported": false,
+  "confounds": [
+    "service sets and qualification filters",
+    "m",
+    "N and whole-Pod tier mapping",
+    "training window length3 versus21minutes",
+    "future window27 versus9minutes",
+    "cost and T construction",
+    "solver revision and LSS versus exact-CDF acceptance",
+    "MC versus exact future estimator"
+  ],
+  "historical_groups": [
+    {
+      "case_index": 1,
+      "instance": "ALI_10_10_500_",
+      "T_ms": 23,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9902300333333334,
+      "future_MC_mean": 0.9622269999999999,
+      "future_MC_min": 0.962075,
+      "future_MC_max": 0.962455,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 2,
+      "instance": "ALI_10_10_500_",
+      "T_ms": 34,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.990354,
+      "future_MC_mean": 0.985179,
+      "future_MC_min": 0.985179,
+      "future_MC_max": 0.985179,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 3,
+      "instance": "ALI_20_10_500_",
+      "T_ms": 48,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9907921,
+      "future_MC_mean": 0.975602,
+      "future_MC_min": 0.975602,
+      "future_MC_max": 0.975602,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 4,
+      "instance": "ALI_20_10_500_",
+      "T_ms": 69,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9901871333333333,
+      "future_MC_mean": 0.9921066,
+      "future_MC_min": 0.992096,
+      "future_MC_max": 0.992255,
+      "future_pass_count": 30,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 5,
+      "instance": "ALI_30_10_500_",
+      "T_ms": 261,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9904211666666667,
+      "future_MC_mean": 0.956256,
+      "future_MC_min": 0.956256,
+      "future_MC_max": 0.956256,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 6,
+      "instance": "ALI_30_10_500_",
+      "T_ms": 349,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9908626,
+      "future_MC_mean": 0.967757,
+      "future_MC_min": 0.967757,
+      "future_MC_max": 0.967757,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 7,
+      "instance": "ALI_50_10_500_",
+      "T_ms": 5238,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9999739333333333,
+      "future_MC_mean": 0.960403,
+      "future_MC_min": 0.960403,
+      "future_MC_max": 0.960403,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    },
+    {
+      "case_index": 8,
+      "instance": "ALI_50_10_500_",
+      "T_ms": 9389,
+      "registered": 30,
+      "valid": 30,
+      "training_LSS_mean": 0.9999720333333333,
+      "future_MC_mean": 0.961678,
+      "future_MC_min": 0.961678,
+      "future_MC_max": 0.961678,
+      "future_pass_count": 0,
+      "future_estimator": "1,000,000 independent empirical product Monte Carlo draws per unique scheme; not exact integer counts"
+    }
+  ],
+  "sources": {
+    "E:\\codex\\CCMCKP\\B1_v2_4_跨分片去重数据_8例30seed_600s_20261205\\SOLVER_PROTOCOL.json": "ae4c1f839385640801548d5fee92c8ea6822e59447dfbfa3843a30d009e3f087",
+    "E:\\codex\\CCMCKP\\B1_v2_4_跨分片去重数据_8例30seed_600s_20261205\\case_summary_8.csv": "e5fda72199b7b62bbf8bf2459c0a9327a3548842e1ec1a75229e49bf8d6203ed",
+    "E:\\codex\\CCMCKP\\B1_v2_4_跨分片去重数据_8例30seed_600s_20261205\\run_results_240.csv": "e998ed3265439da403c335b3ac755e8bb80eb8dae4df4dcd8f577b662bbc8388",
+    "E:\\codex\\CCMCKP\\B1_v2_4_跨分片去重数据_8例30seed_600s_20261205\\OOS_PROTOCOL.json": "169b56857c34b2756f6e9a59029bb6601c7f816cf384ce15898f2ca42a78188f",
+    "E:\\CCMCKP\\10.28\\统一\\B1\\数据处理\\Alibaba_微服务数据_路线1跨分片去重冻结版_20261205\\DATASET_METADATA.json": "c33f68834a40e1d80a680d0960132ab253e514377a79400935126bbce5f89502"
+  }
+}
