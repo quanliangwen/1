@@ -1,0 +1,93 @@
+{
+  "status": "PASS_ACCOUNTING_AND_EXACT_OOS_WITH_RECORDED_FAILURES",
+  "registered_runs": 180,
+  "complete": true,
+  "valid_final_solutions": 151,
+  "technical_failures_retained": [
+    {
+      "identity": "i06_r15",
+      "reason": "hard_wall_guard"
+    }
+  ],
+  "failed_audit_issues_retained": [
+    {
+      "identity": "i06_r24",
+      "issue": "CDF_timeout_cleanup_exceeded_original_598p1_reader_bound"
+    }
+  ],
+  "unexplained_technical_errors": 0,
+  "over_600_count": 0,
+  "optimizer_binary_unchanged": true,
+  "actual_source_and_binary_pins_verified": 23,
+  "all_training_input_pins_verified": 2108,
+  "algorithm": "B1_v2_4_Eval_FFT_CDF_NoSubCap",
+  "training_acceptance": "99/100 unchanged",
+  "no_future_selection": true,
+  "all_valid_training_exact_counts_match_native_certificate_bounds": true,
+  "frozen_solutions_sha256": "b2bfdb7ba84112a29455fb057059cd1331e6b07bf565ce83cf6c8bb587a53708",
+  "independent_ordinary_integer_DP": [
+    {
+      "identity": "i01_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i01_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i02_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i02_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i03_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i03_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i04_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i04_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i05_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i05_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i06_r01",
+      "window": "training",
+      "exact_integer_dp_matches": true
+    },
+    {
+      "identity": "i06_r01",
+      "window": "future",
+      "exact_integer_dp_matches": true
+    }
+  ],
+  "original_frozen_dataset_files_unchanged": 273,
+  "scientific_failures": 28,
+  "audit_only_roundoff_fix": "RECOVERY_ADDENDUM.json; optimizer runs not repeated"
+}

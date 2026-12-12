@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-12T01:03:21.479595+00:00",
+  "reason": "Audit compared two equivalent positive-double sums with bitwise equality. Observed discrepancy 5.684341886080802e-14. Algorithm output and exact rational minimum policy unchanged.",
+  "cost_tolerance": "8*m*IEEE_double_epsilon*max(1,abs(cost))",
+  "original_protocol_sha256": "48e9c5add08c16aad43b5528c19df3ed76d9a8f4048056bd1e401689f42a09d7",
+  "optimizer_reruns": 0,
+  "remaining_runs": 174,
+  "corrections": [
+    {
+      "identity": "i05_r01",
+      "original_outcome_sha256": "04ac380a0f43bda5ec376c48acf8bbf69ef8ef0713351fc467576f9807a3bfb2",
+      "unchanged_raw_archive_sha256": "9b0615762e7a10c3a5ec856b6aebaf73d9607797c5cf1825fc0f3ab3e78a1049"
+    }
+  ],
+  "new_source_pins": {
+    "audit_cost_roundoff_fix.py": "c3a13a97ab512163f4f8dd5f83d2009bccdfee7635e73de3e35ae97b67586f64",
+    "controller_resume.py": "a67ae8702891aea75c91d19e8ed93b978c20973c976588ee1508abd24891aa95",
+    "recover_and_resume.py": "85941e5bc4cccff76d57e7edb27c5f0ee4a1ba3cdd8630691bedca67ca5a328f"
+  }
+}
