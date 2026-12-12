@@ -1,0 +1,56 @@
+{
+  "status": "PARTIAL_TERMINAL_NOT_FULL",
+  "registered": 2400,
+  "terminal": 80,
+  "never_started": 2320,
+  "valid": 8,
+  "scientific": 70,
+  "technical": 2,
+  "whole_over600": 0,
+  "full_30_valid_groups": 0,
+  "modes": {
+    "ji_exact": {
+      "registered": 1200,
+      "terminal": 40,
+      "never_started": 1160,
+      "valid": 7,
+      "scientific": 32,
+      "technical": 1,
+      "reasons": {
+        "dro_milp_infeasible": 3,
+        "valid": 7,
+        "dro_solution_exact_cdf_infeasible": 6,
+        "global_wall_deadline_reached": 23,
+        "hard_wall_guard": 1
+      },
+      "whole_mean_observed": 360.8186541079758,
+      "whole_min_observed": 0.21443526100483723,
+      "whole_max_observed": 599.1005921530013,
+      "stage1_completed_runs": 16
+    },
+    "paper_literal": {
+      "registered": 1200,
+      "terminal": 40,
+      "never_started": 1160,
+      "valid": 1,
+      "scientific": 38,
+      "technical": 1,
+      "reasons": {
+        "dro_milp_infeasible": 14,
+        "global_wall_deadline_reached": 23,
+        "hard_wall_guard": 1,
+        "valid": 1,
+        "dro_solution_exact_cdf_infeasible": 1
+      },
+      "whole_mean_observed": 360.4474090492251,
+      "whole_min_observed": 0.1283544639882166,
+      "whole_max_observed": 599.0813913750026,
+      "stage1_completed_runs": 16
+    }
+  },
+  "launch_utc": "2026-12-10T05:52:19.141217+00:00",
+  "stop_utc": "2026-12-10T06:22:17.620034+00:00",
+  "checked_date": "2026-12-12",
+  "protocol_sha256": "2d1401953fa9606390bf45662646403953a4fe7a41733a1eac6cf274bd05a377",
+  "no_new_solver_or_probability_evaluation": true
+}
