@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-12T08:12:31.764942+00:00",
+  "root": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_ji_globalub_v2_20261212",
+  "campaign": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_ji_globalub_v2_20261212/full40_20261212",
+  "state": {
+    "utc": "2026-12-12T08:12:28.874144+00:00",
+    "pid": 507984,
+    "completed": 16,
+    "active": 18,
+    "auditing": 0,
+    "pending": 1166,
+    "valid": 7,
+    "scientific_failures": 9,
+    "technical_errors": 0,
+    "peak_active": 18,
+    "available_GiB": 102.00306701660156,
+    "disk_free_GiB": 27.075759887695312,
+    "first_wave_passed": false,
+    "stop_requested": false,
+    "active_identities": [
+      "ji_exact/i09_r01",
+      "ji_exact/i10_r01",
+      "ji_exact/i11_r01",
+      "ji_exact/i12_r01",
+      "ji_exact/i13_r01",
+      "ji_exact/i14_r01",
+      "ji_exact/i15_r01",
+      "ji_exact/i16_r01",
+      "ji_exact/i17_r01",
+      "ji_exact/i18_r01",
+      "ji_exact/i19_r01",
+      "ji_exact/i20_r01",
+      "ji_exact/i29_r01",
+      "ji_exact/i30_r01",
+      "ji_exact/i31_r01",
+      "ji_exact/i32_r01",
+      "ji_exact/i33_r01",
+      "ji_exact/i34_r01"
+    ]
+  },
+  "controller": {
+    "pid": 507984,
+    "cmdline": [
+      "python3",
+      "-u",
+      "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_ji_globalub_v2_20261212/controller.py"
+    ],
+    "ppid": "1",
+    "session": "507984",
+    "tty": "0",
+    "stdin": "/dev/null"
+  },
+  "pin_errors": [],
+  "technical_errors": [],
+  "over600": [],
+  "protocol_sha256": "9ea2b72b67759ffd42e2724f726b6785380fa2958fd97a76f3755534df5d532f",
+  "source_pins": 132,
+  "input_pins": 3660,
+  "controller_log_tail": "",
+  "status": "IMPLEMENTED_VALIDATED_OFFLINE_RUNNING",
+  "version": "Paper_DRO_Eval_FFT_CDF_JI_GlobalUB_v2",
+  "registered_runs": 1200,
+  "modes": [
+    "ji_exact"
+  ],
+  "max_parallel": 24,
+  "full_results_complete": false
+}

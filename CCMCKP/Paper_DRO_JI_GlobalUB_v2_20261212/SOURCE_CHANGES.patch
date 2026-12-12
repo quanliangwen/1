@@ -1,0 +1,1098 @@
+--- parent/CMakeLists.txt
++++ source/CMakeLists.txt
+@@ -167,3 +167,9 @@
+ target_compile_features(be_ro_final_policy_test PRIVATE cxx_std_17)
+ target_include_directories(be_ro_final_policy_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${S10_GMP_INCLUDE}")
+ target_link_libraries(be_ro_final_policy_test PRIVATE "${S10_GMPXX}" "${S10_GMP}")
++
++add_executable(ccmckp_paper_dro_solver paper_dro_solver.cpp model.cpp)
++target_compile_features(ccmckp_paper_dro_solver PRIVATE cxx_std_17)
++target_include_directories(ccmckp_paper_dro_solver SYSTEM PRIVATE "${S10_GUROBI_INCLUDE}" "${S10_GMP_INCLUDE}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
++target_compile_options(ccmckp_paper_dro_solver PRIVATE -Wall -Wextra -ffp-contract=off)
++target_link_libraries(ccmckp_paper_dro_solver PRIVATE "${S10_GUROBI_LIBRARY}" "${S10_GMPXX}" "${S10_GMP}")
+--- parent/main.cpp
++++ source/main.cpp
+@@ -1,6 +1,7 @@
+ #include "be_ro_time_budget.hpp"
+ #include "report.hpp"
+ #include "search.hpp"
++#include "paper_dro_output.hpp"
+ #include <cmath>
+ #include <iostream>
+ #include <limits>
+@@ -109,7 +110,7 @@
+         dro_opts.u_mode=arg("dro-u-mode","ji_exact");dro_opts.pool_solutions=static_cast<int>(natural(arg("dro-pool-solutions","1")));
+         dro_opts.eval_reserve_sec=number(arg("dro-eval-reserve","92"));
+         if(dro_opts.radius<=0 || dro_opts.epsilon<=0 || dro_opts.epsilon>=1 || dro_opts.delta<=0 || dro_opts.tau<=0 || dro_opts.pool_solutions<1 || dro_opts.pool_solutions>100 || dro_opts.eval_reserve_sec<0 || dro_opts.eval_reserve_sec>300 || (dro_opts.u_mode!="ji_exact" && dro_opts.u_mode!="paper_literal"))throw std::runtime_error("Invalid positive-radius DRO parameters");
+-        if(search_flow=="paper_dro" && (flags.count("--search-only") || args.count("evaluate")))throw std::runtime_error("Paper DRO requires its complete FFT/CDF pipeline");
++        if(search_flow=="paper_dro" && (dro_opts.u_mode!="ji_exact" || dro_opts.pool_solutions!=1 || flags.count("--search-only") || args.count("evaluate")))throw std::runtime_error("Paper DRO requires its complete FFT/CDF pipeline");
+         const double gamma = number(arg("ellipsoid-gamma", "2.4"));
+         const double slice = number(arg("ellipsoid-slice", "5"));
+         if (gamma < 0 || gamma > 100) throw std::runtime_error("ellipsoid-gamma must be 0..100");
+@@ -235,93 +236,7 @@
+             std::cout<<Json({{"status","completed"},{"cost",result["cost"]},{"elapsed",now()-started},{"lss_called",false}}).dump()<<'\n';
+             return 0;
+         }
+-        if (search_flow == "paper_dro" && !flags.count("--search-only")) {
+-            // 先落盘 DRO_TIMING.json (无论是否有 Exact CDF 接受解均保留完整时间账本)
+-            const auto& dro_m = raw.at("Paper_DRO_model");
+-            if (raw.at("selected").is_null()) {
+-                auto timing = dro_m.at("timing");
+-                timing["final_lss"] = 0.0;
+-                timing["save_and_fsync"] = 0.0;
+-                double accounted = 0.0;
+-                for (const auto& z : timing.items()) accounted += z.value().get<double>();
+-                timing["unaccounted_overhead"] = now() - started - accounted;
+-                write_json(output / "DRO_TIMING.json", {{"timing", timing}, {"elapsed_before_timing_save", now() - started}, {"elapsed_includes_launch", true}});
+-                for (const auto& e : fs::recursive_directory_iterator(output)) if (e.is_regular_file()) {
+-                    const int fd = ::open(e.path().c_str(), O_RDONLY);
+-                    if (fd >= 0) { ::fsync(fd); ::close(fd); }
+-                }
+-                const std::string reason = dro_m["scientific_failure_reason"].is_string()?dro_m["scientific_failure_reason"].get<std::string>():"no_exact_CDF_accepted_solution";
+-                write_json(output/"FAILED.json",{{"status","scientific_failure"},{"reason",reason},{"no_external_fallback",true}});
+-                write_json(output/"COMPLETION.json",{{"elapsed_before_completion_save",now()-started},{"budget",seconds},{"all_output_files_fsynced",true},{"start_includes_process_launch",true},{"scientific_failure",true}});
+-                for(const auto&e:fs::recursive_directory_iterator(output))if(e.is_regular_file()){int fd=::open(e.path().c_str(),O_RDONLY);if(fd<0||::fsync(fd))throw std::runtime_error("Failure fsync");::close(fd);}
+-                int df=::open(output.c_str(),O_RDONLY|O_DIRECTORY);if(df<0||::fsync(df))throw std::runtime_error("Failure directory fsync");::close(df);
+-                return 1;
+-            }
+-            const auto selected = raw.at("candidate_shortlist").at(0);
+-            const auto cert = selected.at("certificate");
+-            if (mpz_class(cert.at("lower_numerator").get<std::string>()) * 100 <
+-                mpz_class(cert.at("denominator").get<std::string>()) * 99) {
+-                throw std::logic_error("Exact CDF final invariant violated");
+-            }
+-            Json result = {
+-                {"schema", "Paper_DRO_FFT_CDF_v1"}, {"status", "completed"}, {"valid", true},
+-                {"algorithm_version", "Paper_DRO_Eval_FFT_CDF"},
+-                {"subproblem_wall_cap_policy", "global_remaining_only"},
+-                {"eval_mode", "fft_plus_exact_cdf_only"},
+-                {"lss_called", false}, {"lss_evaluation_calls", 0}, {"LSS_finalization_seconds", 0.0},
+-                {"acceptance_evaluator", "exact_integer_CDF"}, {"acceptance_threshold", 0.99},
+-                {"final_lss_enforced", false},
+-                {"certificate_scope", "nominal_empirical_product_probability"},
+-                {"real_probability_reporting", false},
+-                {"dro_params", dro_m.at("params")},
+-                {"dro_status", dro_m.at("stage2_milp").at("dro_status")},
+-                {"selection", selected.at("selection")}, {"cost", selected.at("cost")},
+-                {"certificate", cert}, {"exact_cdf_lo", cert.at("lower")}, {"exact_cdf_hi", cert.at("upper")},
+-                {"found_seconds", selected.at("found_seconds")},
+-                {"instance", instance.name}, {"capacity", capacity}, {"search_seed", seed},
+-                {"rep", rep}, {"search_flow", search_flow}, {"total_budget_seconds", seconds},
+-                {"io_tail_reserve_sec", B1FinalBudget::tail(seconds)},
+-                {"search_deadline_sec", B1FinalBudget::search_end(seconds)},
+-                {"clock_policy", "launch_to_exit_total_wall"},
+-                {"S10_worker_search_seconds", elapsed}
+-            };
+-            for (const auto& a : dro_m.at("dro_candidates")) {
+-                if (a.at("selection") == result.at("selection")) {
+-                    result["p_fft"] = a.at("private_probability");
+-                    result["milp_obj"] = a.at("milp_obj");
+-                    result["milp_budget_violation"] = a.at("milp_budget_violation");
+-                    break;
+-                }
+-            }
+-            const double save_started = now();
+-            write_json(output / "RESULT.json", result);
+-            for (const auto& e : fs::recursive_directory_iterator(output)) if (e.is_regular_file()) {
+-                const int fd = ::open(e.path().c_str(), O_RDONLY);
+-                if (fd < 0 || ::fsync(fd) != 0) throw std::runtime_error("Output fsync failed");
+-                ::close(fd);
+-            }
+-            auto timing = dro_m.at("timing");
+-            timing["final_lss"] = 0.0;
+-            timing["save_and_fsync"] = now() - save_started;
+-            double accounted = 0.0;
+-            for (const auto& z : timing.items()) accounted += z.value().get<double>();
+-            timing["unaccounted_overhead"] = now() - started - accounted;
+-            write_json(output / "DRO_TIMING.json", {{"timing", timing}, {"elapsed_before_timing_save", now() - started}, {"elapsed_includes_launch", true}});
+-            const int tf = ::open((output / "DRO_TIMING.json").c_str(), O_RDONLY);
+-            if (tf < 0 || ::fsync(tf) != 0) throw std::runtime_error("Timing fsync failed");
+-            ::close(tf);
+-            if (now() - started >= seconds - 0.5) throw std::runtime_error("Full pipeline exceeded guarded total wall allowance");
+-            write_json(output / "COMPLETION.json", {{"elapsed_before_completion_save", now() - started}, {"budget", seconds},
+-                {"all_output_files_fsynced", true}, {"start_includes_process_launch", true}, {"clock_policy", "launch_to_exit_total_wall"}});
+-            const int fd = ::open((output / "COMPLETION.json").c_str(), O_RDONLY);
+-            if (fd < 0 || ::fsync(fd) != 0) throw std::runtime_error("Completion fsync failed");
+-            ::close(fd);
+-            const int df = ::open(output.c_str(), O_RDONLY | O_DIRECTORY);
+-            if (df < 0 || ::fsync(df) != 0) throw std::runtime_error("Directory fsync failed");
+-            ::close(df);
+-            std::cout << Json({{"status", "completed"}, {"cost", result["cost"]}, {"elapsed", now() - started}, {"lss_called", false}}).dump() << '\n';
+-            return 0;
+-        }
++        if(search_flow=="paper_dro"&&!flags.count("--search-only"))return paper_finalize(output,raw,started,seconds,instance.name,capacity,seed,static_cast<int>(rep),elapsed);
+ 
+         if (lss) {
+             phase_deadline=started+seconds-std::min(10.,seconds*.1);
+--- parent/paper_dro.cpp
++++ source/paper_dro.cpp
+@@ -1,590 +1,39 @@
+ #include "search.hpp"
+-#include "paper_dro.hpp"
++#include "paper_dro_runtime.hpp"
+ #include "be_ro_final_policy.hpp"
+ #include "be_ro_time_budget.hpp"
+-#include "gurobi_budget.hpp"
+ #include "isolated_native.hpp"
+-#include <gurobi_c.h>
+-#include <algorithm>
+-#include <cmath>
+-#include <limits>
+ #include <numeric>
+-#include <set>
+-#include <tuple>
+-#include <memory>
+-
++#include <iostream>
+ namespace s10 {
+-namespace {
+-
+-struct EnvDeleter { void operator()(GRBenv* p) const { if (p) GRBfreeenv(p); } };
+-struct ModelDeleter { void operator()(GRBmodel* p) const { if (p) GRBfreemodel(p); } };
+-
+-void grb_check(int rc, GRBenv* env, const char* where) {
+-    if (rc) {
+-        throw std::runtime_error(std::string("Paper DRO Gurobi [") + where + "] rc=" +
+-                                 std::to_string(rc) + ": " + (env ? GRBgeterrormsg(env) : "null env"));
+-    }
+-}
+-
+-struct DroCallbackCtx {
+-    double hard_deadline = 0.0;
+-    double handoff_deadline = 0.0;
+-    bool hard_triggered = false;
+-    bool handoff_triggered = false;
+-};
+-
+-int dro_mip_callback(GRBmodel* model, void* cbdata, int where, void* usrdata) {
+-    auto* ctx = static_cast<DroCallbackCtx*>(usrdata);
+-    const double t = now();
+-    if (t >= ctx->hard_deadline) {
+-        ctx->hard_triggered = true;
+-        GRBterminate(model);
+-        return 0;
+-    }
+-    if (t >= ctx->handoff_deadline) {
+-        if (where == GRB_CB_MIPSOL) {
+-            ctx->handoff_triggered = true;
+-            GRBterminate(model);
+-            return 0;
+-        }
+-        if (where == GRB_CB_MIP) {
+-            int solcnt = 0;
+-            if (GRBcbget(cbdata, where, GRB_CB_MIP_SOLCNT, &solcnt) == 0 && solcnt > 0) {
+-                ctx->handoff_triggered = true;
+-                GRBterminate(model);
+-            }
+-        }
+-    }
+-    return 0;
+-}
+-
+-std::string grb_status_name(int st) {
+-    switch (st) {
+-    case GRB_OPTIMAL: return "OPTIMAL";
+-    case GRB_INFEASIBLE: return "INFEASIBLE";
+-    case GRB_INF_OR_UNBD: return "INF_OR_UNBD";
+-    case GRB_UNBOUNDED: return "UNBOUNDED";
+-    case GRB_TIME_LIMIT: return "TIME_LIMIT";
+-    case GRB_INTERRUPTED: return "INTERRUPTED";
+-    case GRB_SUBOPTIMAL: return "SUBOPTIMAL";
+-    default: return "STATUS_" + std::to_string(st);
+-    }
+-}
+-
+-} // namespace
+-
+-Json Search::paper_dro_run() {
+-    const auto& cfg = options.paper_dro;
+-    const int n = instance.n();
+-    const int m_cls = instance.m();
+-    const int L = instance.sample_count;
+-    const double Tmax = options.capacity;
+-    const double b = -Tmax;
+-    const double b_prime = b - cfg.delta;
+-    const double search_end_abs = started + B1FinalBudget::search_end(options.seconds);
+-    const double eval_reserve = std::min(cfg.eval_reserve_sec, B1FinalBudget::search_end(options.seconds) * 0.25);
+-
+-    const double fft_begin=now();
+-    PolishFFT fft(instance.samples, instance.groups, options.capacity, 8192, 12);
+-    const double fft_setup_seconds = fft.seconds;
+-
+-    paper_dro_log = {
+-        {"model", "Paper_Wasserstein_DRO_MILP"},
+-        {"paper_reference", "Li et al. IEEE TCYB 2024 Sec.VI-B / Supp. Sec.3.2 Eqs.(7)-(11) (Ji & Lejeune 2021 Thm.10)"},
+-        {"revision", "Paper_DRO_Eval_FFT_CDF"},
+-        {"algorithm_version", "Paper_DRO_Eval_FFT_CDF"},
+-        {"subproblem_wall_cap_policy", "global_remaining_only"},
+-        {"eval_mode", "fft_plus_exact_cdf_only"},
+-        {"lss_called", false},
+-        {"global_time_limit_sec", options.seconds},
+-        {"io_tail_reserve_sec", B1FinalBudget::tail(options.seconds)},
+-        {"search_deadline_sec", B1FinalBudget::search_end(options.seconds)},
+-        {"eval_reserve_sec", eval_reserve},
+-        {"lss_tail_reserve_sec", 0.0},
+-        {"params", {
+-            {"radius_theta", cfg.radius},
+-            {"epsilon", cfg.epsilon},
+-            {"delta", cfg.delta},
+-            {"tau", cfg.tau},
+-            {"u_mode", cfg.u_mode},
+-            {"pool_solutions", cfg.pool_solutions},
+-            {"existence_check_method", "exact_O_n_group_min_sum"},
+-            {"redundant_quadratic_phi_eq_omitted", true}
+-        }},
+-        {"instance_dims", {{"m", m_cls}, {"n", n}, {"L", L}}},
+-        {"stage1_u_eta", Json::object()},
+-        {"stage2_milp", Json::object()},
+-        {"dro_candidates", Json::array()},
+-        {"dual_witnesses",Json::array()},
+-        {"native_calls", Json::array()},
+-        {"certified_pool", Json::array()},
+-        {"scientific_failure_reason", nullptr},
+-        {"timing", {{"load_and_model", fft_begin - started}, {"fft_setup", now()-fft_begin}}}
+-    };
+-
+-    double stage1_seconds = 0.0;
+-    double stage2_build_seconds = 0.0;
+-    double stage2_solve_seconds = 0.0;
+-    double native_seconds = 0.0;
+-    Json stage1_rows=Json::array();
+-
+-    struct DroCand {
+-        Selection selection;
+-        double cost = 0.0;
+-        double milp_obj = 0.0;
+-        double milp_lhs_violation = 0.0;
+-        double p_fft = -1.0;
+-        int pool_rank = 0;
+-    };
+-    std::vector<DroCand> dro_candidates;
+-
+-    try {
+-        // 初始化共享 Gurobi 环境 (单线程, 静默输出)
+-        GRBenv* raw_env = nullptr;
+-        grb_check(GRBemptyenv(&raw_env), raw_env, "emptyenv");
+-        std::unique_ptr<GRBenv, EnvDeleter> env(raw_env);
+-        grb_check(GRBsetintparam(env.get(), "OutputFlag", 0), env.get(), "OutputFlag");
+-        grb_check(GRBstartenv(env.get()), env.get(), "startenv");
+-
+-        // =====================================================================
+-        // Stage 1: 计算每个场景 l = 0..L-1 的 U_eta[l] (补充材料 Eq.10 & Eq.11)
+-        // =====================================================================
+-        const double s1_begin = now();
+-        Vector u_eta(L, 0.0), kprime_vals(L, 0.0);
+-        int cnt_no_feasible = 0, cnt_tau_gap = 0, cnt_kprime_opt = 0, cnt_kprime_other = 0;
+-        double u_eta_min_pos = std::numeric_limits<double>::infinity();
+-        double u_eta_max = 0.0;
+-
+-        for (int l = 0; l < L; ++l) {
+-            check_budget();
+-            // O(n) 精确等价判定: exists x in X_bar s.t. x^T xi_l - b > 0  <=>  sum_g min_{j in N_g} d_{j,l} < Tmax
+-            double min_sum = 0.0, max_sum=0.0;
+-            for (int g = 0; g < m_cls; ++g) {
+-                double best_d = std::numeric_limits<double>::infinity();
+-                for (int j : instance.groups[g]) best_d = std::min(best_d, instance.samples[j][l]);
+-                min_sum += best_d;
+-                double mx=0.;for(int j:instance.groups[g])mx=std::max(mx,instance.samples[j][l]);max_sum+=mx;
+-            }
+-            const double max_slack = Tmax - min_sum;
+-            const bool literal=cfg.u_mode=="paper_literal";
+-            if (max_slack <= (literal?0.0:-cfg.delta)) {
+-                u_eta[l] = 0.0;
+-                ++cnt_no_feasible;
+-                stage1_rows.push_back({{"l",l},{"min_sum",min_sum},{"max_sum",max_sum},{"u",0.},{"status","no_positive_shifted_margin"}});
+-                continue;
+-            }
+-            if (max_slack < cfg.tau) {
+-                ++cnt_tau_gap;
+-                if (cfg.u_mode == "paper_literal") {
+-                    kprime_vals[l] = 0.0;
+-                    u_eta[l] = 0.0;
+-                } else {
+-                    kprime_vals[l] = max_slack;
+-                    const double raw_u = cfg.epsilon / cfg.radius;
+-                    u_eta[l] = (cfg.radius > 0.0) ? std::min(raw_u, cfg.epsilon / cfg.radius) : raw_u;
+-                }
+-                if (u_eta[l] > 0.0) {
+-                    u_eta_min_pos = std::min(u_eta_min_pos, u_eta[l]);
+-                    u_eta_max = std::max(u_eta_max, u_eta[l]);
+-                }
+-                stage1_rows.push_back({{"l",l},{"min_sum",min_sum},{"max_sum",max_sum},{"u",u_eta[l]},{"status","tau_gap_global_cap"}});
+-                continue;
+-            }
+-
+-            // 求解 Eq.(11): min (Tmax - sum_q d_{q,l} x_q)  s.t.  sum_q d_{q,l} x_q <= Tmax - tau',  sum_{j in N_g} x_j = 1
+-            Vector obj(n), lb(n, 0.0), ub(n, 1.0), d_col(n);
+-            std::vector<char> vtype(n, GRB_BINARY);
+-            for (int q = 0; q < n; ++q) {
+-                d_col[q] = instance.samples[q][l];
+-                obj[q] = -d_col[q];
+-            }
+-            GRBmodel* raw_sub = nullptr;
+-            grb_check(GRBnewmodel(env.get(), &raw_sub, "Paper_DRO_KPrime",
+-                                  n, obj.data(), lb.data(), ub.data(), vtype.data(), nullptr),
+-                      env.get(), "newmodel_kprime");
+-            std::unique_ptr<GRBmodel, ModelDeleter> sub(raw_sub);
+-            GRBenv* sub_env = GRBgetenv(sub.get());
+-            auto ck = [&](int rc, const char* w) { grb_check(rc, sub_env, w); };
+-            ck(GRBsetdblattr(sub.get(), "ObjCon", Tmax), "ObjCon");
+-            ck(GRBsetcallbackfunc(sub.get(), budget_callback, nullptr), "cb_kprime");
+-            ck(GRBsetintparam(sub_env, "Threads", 1), "Threads");
+-            ck(GRBsetintparam(sub_env, "Seed", static_cast<int>(options.seed)), "Seed");
+-            ck(GRBsetdblparam(sub_env, "MIPGap", 0.0), "MIPGap");
+-            ck(GRBsetdblparam(sub_env, "MIPGapAbs", 0.0), "MIPGapAbs");
+-            ck(GRBsetdblparam(sub_env, "FeasibilityTol", 1e-9), "FeasibilityTol");
+-            ck(GRBsetdblparam(sub_env, "IntFeasTol", 1e-9), "IntFeasTol");
+-
+-            Selection all_ids(n);
+-            std::iota(all_ids.begin(), all_ids.end(), 0);
+-            ck(GRBaddconstr(sub.get(), n, all_ids.data(), d_col.data(), GRB_LESS_EQUAL, Tmax - cfg.tau, nullptr), "c0");
+-            for (const auto& g : instance.groups) {
+-                Vector ones(g.size(), 1.0);
+-                ck(GRBaddconstr(sub.get(), static_cast<int>(g.size()),
+-                                const_cast<int*>(g.data()), ones.data(), GRB_EQUAL, 1.0, nullptr), "mc");
+-            }
+-            const double left = budget_left();
+-            if (left <= 0.05) throw BudgetExpired();
+-            ck(GRBsetdblparam(sub_env, "TimeLimit", left), "TimeLimit_kprime");
+-            ck(GRBoptimize(sub.get()), "optimize_kprime");
+-            ++models;
+-
+-            int st = 0, solcnt = 0;
+-            ck(GRBgetintattr(sub.get(), "Status", &st), "Status_kprime");
+-            ck(GRBgetintattr(sub.get(), "SolCount", &solcnt), "SolCount_kprime");
+-
+-            if (st == GRB_OPTIMAL && solcnt > 0) {
+-                ++cnt_kprime_opt;
+-                Vector xval(n);
+-                ck(GRBgetdblattrarray(sub.get(), "X", 0, n, xval.data()), "X_kprime");
+-                double chosen_sum = 0.0;
+-                for (int g = 0; g < m_cls; ++g) {
+-                    const int best_j = *std::max_element(instance.groups[g].begin(), instance.groups[g].end(),
+-                                                         [&](int a, int c) { return xval[a] < xval[c]; });
+-                    chosen_sum += d_col[best_j];
+-                }
+-                const double kstar = std::max(cfg.tau, Tmax - chosen_sum);
+-                kprime_vals[l] = kstar;
+-                if (cfg.u_mode == "paper_literal") {
+-                    u_eta[l] = kstar;
+-                } else {
+-                    const double proposed_u=1.0/(kstar+cfg.delta);
+-                    const bool separated=max_sum<=Tmax-cfg.tau;
+-                    const double raw_u=separated?proposed_u:cfg.epsilon/cfg.radius;
+-                    u_eta[l] = (cfg.radius > 0.0) ? std::min(raw_u, cfg.epsilon / cfg.radius) : raw_u;
+-                }
+-            } else if (st == GRB_INFEASIBLE) {
+-                ++cnt_tau_gap;
+-                if (cfg.u_mode == "paper_literal") {
+-                    kprime_vals[l] = 0.0;
+-                    u_eta[l] = 0.0;
+-                } else {
+-                    kprime_vals[l] = max_slack;
+-                    const double raw_u = cfg.epsilon / cfg.radius;
+-                    u_eta[l] = (cfg.radius > 0.0) ? std::min(raw_u, cfg.epsilon / cfg.radius) : raw_u;
+-                }
+-            } else {
+-                ++cnt_kprime_other;
+-                if (now() >= phase_deadline) throw BudgetExpired();
+-                // 兜底: 若未最优但已有有效下界, 在 ji_exact 下取最安全上界 epsilon/radius
+-                if (cfg.u_mode == "paper_literal") {
+-                    throw BudgetExpired();
+-                } else {
+-                    const double fallback_u = cfg.epsilon / cfg.radius;
+-                    u_eta[l] = (cfg.radius > 0.0) ? std::min(fallback_u, cfg.epsilon / cfg.radius) : fallback_u;
+-                }
+-            }
+-            if (u_eta[l] > 0.0) {
+-                u_eta_min_pos = std::min(u_eta_min_pos, u_eta[l]);
+-                u_eta_max = std::max(u_eta_max, u_eta[l]);
+-            }
+-            stage1_rows.push_back({{"l",l},{"min_sum",min_sum},{"max_sum",max_sum},{"kprime",kprime_vals[l]},{"u",u_eta[l]},{"solver_status",st},{"sol_count",solcnt},{"tau_separation_proved",max_sum<=Tmax-cfg.tau}});
+-        }
+-        stage1_seconds = now() - s1_begin;
+-
+-        std::vector<int> active_scenarios;
+-        active_scenarios.reserve(L);
+-        for (int l = 0; l < L; ++l) if (u_eta[l] > 0.0) active_scenarios.push_back(l);
+-        const int A = static_cast<int>(active_scenarios.size());
+-        const int zero_scenarios = L - A;
+-
+-        paper_dro_log["stage1_u_eta"] = {
+-            {"completed", true},
+-            {"rows",stage1_rows},
+-            {"u_eta",u_eta},
+-            {"corrected_bound_policy","reciprocal_only_if_tau_separated_else_epsilon_over_theta"},
+-            {"seconds", stage1_seconds},
+-            {"active_scenarios", A},
+-            {"zero_u_scenarios", zero_scenarios},
+-            {"count_no_feasible_selection", cnt_no_feasible},
+-            {"count_tau_gap", cnt_tau_gap},
+-            {"count_kprime_optimal", cnt_kprime_opt},
+-            {"count_kprime_other", cnt_kprime_other},
+-            {"u_eta_min_positive", std::isfinite(u_eta_min_pos) ? Json(u_eta_min_pos) : Json(nullptr)},
+-            {"u_eta_max", u_eta_max}
+-        };
+-
+-        // =====================================================================
+-        // Stage 2: 构建并求解 Wasserstein DRO 主 MILP Z_LP^{MCKP} (补充材料 Eq.9)
+-        // =====================================================================
+-        check_budget();
+-        const double s2_build_begin = now();
+-
+-        // 变量排布:
+-        //   x[0..n-1]              : 0 .. n-1
+-        //   lambda                 : idx_lambda = n
+-        //   s[0..L-1]              : idx_s_base + l
+-        //   eta[0..A-1]            : idx_eta_base + a  (仅对 U_eta[l] > 0 的场景创建)
+-        //   phi[a, q]              : idx_phi_base + a*n + q
+-        const int idx_lambda = n;
+-        const int idx_s_base = n + 1;
+-        const int idx_eta_base = idx_s_base + L;
+-        const int idx_phi_base = idx_eta_base + A;
+-        const int num_vars = idx_phi_base + A * n;
+-
+-        Vector v_obj(num_vars, 0.0), v_lb(num_vars, 0.0), v_ub(num_vars, GRB_INFINITY);
+-        std::vector<char> v_type(num_vars, GRB_CONTINUOUS);
+-
+-        for (int q = 0; q < n; ++q) {
+-            v_obj[q] = instance.costs[q];
+-            v_lb[q] = 0.0;
+-            v_ub[q] = 1.0;
+-            v_type[q] = GRB_BINARY;
+-        }
+-        v_lb[idx_lambda] = 0.0;
+-        v_ub[idx_lambda] = (cfg.radius > 0.0) ? (cfg.epsilon / cfg.radius) : GRB_INFINITY;
+-
+-        for (int l = 0; l < L; ++l) {
+-            // 当 U_eta[l]==0 时 eta_l=0, phi_{q,l}=0, 约束 1 + 0 - 0 <= s_l 精确等价于 s_l >= 1
+-            v_lb[idx_s_base + l] = (u_eta[l] > 0.0) ? 0.0 : 1.0;
+-            v_ub[idx_s_base + l] = GRB_INFINITY;
+-        }
+-        for (int a = 0; a < A; ++a) {
+-            const double U = u_eta[active_scenarios[a]];
+-            v_lb[idx_eta_base + a] = 0.0;
+-            v_ub[idx_eta_base + a] = U;
+-            for (int q = 0; q < n; ++q) {
+-                v_lb[idx_phi_base + a * n + q] = 0.0;
+-                v_ub[idx_phi_base + a * n + q] = U;
+-            }
+-        }
+-
+-        GRBmodel* raw_milp = nullptr;
+-        grb_check(GRBnewmodel(env.get(), &raw_milp, "Paper_DRO_MILP",
+-                              num_vars, v_obj.data(), v_lb.data(), v_ub.data(), v_type.data(), nullptr),
+-                  env.get(), "newmodel_milp");
+-        std::unique_ptr<GRBmodel, ModelDeleter> milp(raw_milp);
+-        GRBenv* milp_env = GRBgetenv(milp.get());
+-        auto ck = [&](int rc, const char* w) { grb_check(rc, milp_env, w); };
+-
+-        // 批量 CSR 组装全部线性约束
+-        const std::size_t est_constrs = 1u + static_cast<std::size_t>(m_cls) +
+-                                        static_cast<std::size_t>(A) +
+-                                        4u * static_cast<std::size_t>(A) * static_cast<std::size_t>(n);
+-        std::vector<int> cbeg;
+-        std::vector<int> cind;
+-        std::vector<double> cval;
+-        std::vector<char> csense;
+-        std::vector<double> crhs;
+-        cbeg.reserve(est_constrs);
+-        csense.reserve(est_constrs);
+-        crhs.reserve(est_constrs);
+-        // 非零元估测: (1+L) + n + A*(n+2) + A*n*(2+2+2+3)
+-        const std::size_t est_nnz = static_cast<std::size_t>(1 + L + n) +
+-                                    static_cast<std::size_t>(A) * static_cast<std::size_t>(10 * n + 2);
+-        cind.reserve(est_nnz);
+-        cval.reserve(est_nnz);
+-
+-        auto push_row_begin = [&](char sense, double rhs) {
+-            cbeg.push_back(static_cast<int>(cind.size()));
+-            csense.push_back(sense);
+-            crhs.push_back(rhs);
+-        };
+-        auto push_term = [&](int col, double val) {
+-            cind.push_back(col);
+-            cval.push_back(val);
+-        };
+-
+-        // (1) 机会约束预算: theta * lambda + (1/L) * sum_l s_l <= epsilon
+-        push_row_begin(GRB_LESS_EQUAL, cfg.epsilon);
+-        if (cfg.radius != 0.0) push_term(idx_lambda, cfg.radius);
+-        const double inv_L = 1.0 / static_cast<double>(L);
+-        for (int l = 0; l < L; ++l) push_term(idx_s_base + l, inv_L);
+-
+-        // (2) 多选约束: sum_{j in N_g} x_j == 1
+-        for (const auto& g : instance.groups) {
+-            push_row_begin(GRB_EQUAL, 1.0);
+-            for (int j : g) push_term(j, 1.0);
+-        }
+-
+-        // (3) 场景上镜约束: b' * eta_a + sum_q d_{q,l} * phi_{a,q} - s_l <= -1
+-        for (int a = 0; a < A; ++a) {
+-            if ((a & 31) == 0) check_budget();
+-            const int l = active_scenarios[a];
+-            push_row_begin(GRB_LESS_EQUAL, -1.0);
+-            push_term(idx_eta_base + a, b_prime);
+-            for (int q = 0; q < n; ++q) {
+-                const double d_ql = instance.samples[q][l]; // -xi^0_{q,l} = d_{q,l}
+-                if (d_ql != 0.0) push_term(idx_phi_base + a * n + q, d_ql);
+-            }
+-            push_term(idx_s_base + l, -1.0);
+-        }
+-
+-        // (4) 对偶范数与 McCormick 精确线性化约束 (纯 MILP, 严格对齐 Eq.9)
+-        for (int a = 0; a < A; ++a) {
+-            if ((a & 15) == 0) check_budget();
+-            const int l = active_scenarios[a];
+-            const double U = u_eta[l];
+-            const int col_eta = idx_eta_base + a;
+-            for (int q = 0; q < n; ++q) {
+-                const int col_phi = idx_phi_base + a * n + q;
+-                // phi_{a,q} - lambda <= 0
+-                push_row_begin(GRB_LESS_EQUAL, 0.0);
+-                push_term(col_phi, 1.0);
+-                push_term(idx_lambda, -1.0);
+-                // phi_{a,q} - eta_a <= 0
+-                push_row_begin(GRB_LESS_EQUAL, 0.0);
+-                push_term(col_phi, 1.0);
+-                push_term(col_eta, -1.0);
+-                // phi_{a,q} - U * x_q <= 0
+-                push_row_begin(GRB_LESS_EQUAL, 0.0);
+-                push_term(col_phi, 1.0);
+-                push_term(q, -U);
+-                // eta_a + U * x_q - phi_{a,q} <= U
+-                push_row_begin(GRB_LESS_EQUAL, U);
+-                push_term(col_eta, 1.0);
+-                push_term(q, U);
+-                push_term(col_phi, -1.0);
+-            }
+-        }
+-
+-        check_budget();
+-        // 分块提交 GRBaddconstrs, 避免单次超大调用阻塞预算检查
+-        const std::size_t total_rows = cbeg.size();
+-        constexpr std::size_t chunk_rows = 50000;
+-        for (std::size_t r0 = 0; r0 < total_rows; r0 += chunk_rows) {
+-            check_budget();
+-            const std::size_t r1 = std::min(total_rows, r0 + chunk_rows);
+-            const int n_chunk = static_cast<int>(r1 - r0);
+-            const int nz_start = cbeg[r0];
+-            const int nz_end = (r1 < total_rows) ? cbeg[r1] : static_cast<int>(cind.size());
+-            std::vector<int> rel_beg(n_chunk);
+-            for (int k = 0; k < n_chunk; ++k) rel_beg[k] = cbeg[r0 + k] - nz_start;
+-            ck(GRBaddconstrs(milp.get(), n_chunk, nz_end - nz_start,
+-                             rel_beg.data(), cind.data() + nz_start, cval.data() + nz_start,
+-                             csense.data() + r0, crhs.data() + r0, nullptr),
+-               "addconstrs_chunk");
+-        }
+-        ck(GRBupdatemodel(milp.get()), "updatemodel");
+-        stage2_build_seconds = now() - s2_build_begin;
+-
+-        // 配置 Gurobi 求解器与智能评估交接回调
+-        DroCallbackCtx cb_ctx;
+-        cb_ctx.hard_deadline = search_end_abs;
+-        cb_ctx.handoff_deadline = std::max(started, search_end_abs - eval_reserve);
+-
+-        ck(GRBsetcallbackfunc(milp.get(), dro_mip_callback, &cb_ctx), "set_dro_callback");
+-        ck(GRBsetintparam(milp_env, "Threads", 1), "Threads");
+-        ck(GRBsetintparam(milp_env, "Seed", static_cast<int>(options.seed)), "Seed");
+-        ck(GRBsetdblparam(milp_env, "MIPGap", 0.0), "MIPGap");
+-        ck(GRBsetdblparam(milp_env, "MIPGapAbs", 0.0), "MIPGapAbs");
+-        ck(GRBsetdblparam(milp_env, "FeasibilityTol", 1e-9), "FeasibilityTol");
+-        ck(GRBsetdblparam(milp_env, "IntFeasTol", 1e-9), "IntFeasTol");
+-        const int pool_k = std::max(1, cfg.pool_solutions);
+-        ck(GRBsetintparam(milp_env, "PoolSearchMode", pool_k > 1 ? 2 : 0), "PoolSearchMode");
+-        ck(GRBsetintparam(milp_env, "PoolSolutions", pool_k), "PoolSolutions");
+-        if (pool_k > 1) ck(GRBsetdblparam(milp_env, "PoolGap", GRB_INFINITY), "PoolGap");
+-
+-        const double s2_solve_begin = now();
+-        const double time_left = std::max(0.0, search_end_abs - s2_solve_begin);
+-        if (time_left <= 0.05) throw BudgetExpired();
+-        ck(GRBsetdblparam(milp_env, "TimeLimit", time_left), "TimeLimit_milp");
+-        ck(GRBoptimize(milp.get()), "optimize_milp");
+-        stage2_solve_seconds = now() - s2_solve_begin;
+-        ++models;
+-
+-        int status = 0, solcnt = 0;
+-        double obj_bound = std::numeric_limits<double>::quiet_NaN();
+-        double node_count = 0.0;
+-        ck(GRBgetintattr(milp.get(), "Status", &status), "Status_milp");
+-        ck(GRBgetintattr(milp.get(), "SolCount", &solcnt), "SolCount_milp");
+-        const bool has_bound = (GRBgetdblattr(milp.get(), "ObjBound", &obj_bound) == 0 && std::isfinite(obj_bound));
+-        GRBgetdblattr(milp.get(), "NodeCount", &node_count);
+-
+-        // 提取 DRO 解并独立复核 DRO 约束
+-        std::set<Selection> seen_sels;
+-        for (int k = 0; k < solcnt; ++k) {
+-            ck(GRBsetintparam(milp_env, "SolutionNumber", k), "SolutionNumber");
+-            Vector x_sol(n);
+-            ck(GRBgetdblattrarray(milp.get(), "Xn", 0, n, x_sol.data()), "Xn_x");
+-            Selection s;
+-            s.reserve(m_cls);
+-            for (const auto& g : instance.groups) {
+-                s.push_back(*std::max_element(g.begin(), g.end(),
+-                                              [&](int a, int c) { return x_sol[a] < x_sol[c]; }));
+-            }
+-            instance.validate(s);
+-            if (!seen_sels.insert(s).second) continue;
+-
+-            double sol_obj = 0.0;
+-            GRBgetdblattr(milp.get(), "PoolObjVal", &sol_obj);
+-            double lam_val = 0.0;
+-            GRBgetdblattrelement(milp.get(), "Xn", idx_lambda, &lam_val);
+-            Vector s_vals(L);
+-            GRBgetdblattrarray(milp.get(), "Xn", idx_s_base, L, s_vals.data());
+-            const double lhs_budget = cfg.radius * lam_val + sum(s_vals) / static_cast<double>(L);
+-            const double lhs_viol = std::max(0.0, lhs_budget - cfg.epsilon);
+-
+-            Vector eta_vals(A);
+-            ck(GRBgetdblattrarray(milp.get(), "Xn", idx_eta_base,A,eta_vals.data()),"Xn_eta");
+-            double max_resid=lhs_viol;
+-            for(int l=0;l<L;++l){
+-                double eta=0.;auto it=std::lower_bound(active_scenarios.begin(),active_scenarios.end(),l);
+-                if(it!=active_scenarios.end()&&*it==l)eta=eta_vals[it-active_scenarios.begin()];
+-                double margin=Tmax+cfg.delta;for(int j:s)margin-=instance.samples[j][l];
+-                max_resid=std::max({max_resid,-eta,eta-u_eta[l],eta-lam_val,-s_vals[l],1.-margin*eta-s_vals[l]});
+-            }
+-            if(max_resid>1e-7)throw std::runtime_error("Extracted DRO witness violates represented MILP");
+-            paper_dro_log["dual_witnesses"].push_back({{"selection",s},{"lambda",lam_val},{"s",s_vals},{"eta",eta_vals},{"active_scenarios",active_scenarios},{"budget_lhs",lhs_budget}});
+-            dro_candidates.push_back(DroCand{s, instance.cost_of(s), sol_obj, lhs_viol, -1.0, k});
+-        }
+-
+-        std::string dro_status;
+-        if (status == GRB_OPTIMAL && !dro_candidates.empty()) dro_status = "optimal";
+-        else if (!dro_candidates.empty()) dro_status = cb_ctx.handoff_triggered ? "handoff_incumbent" : "time_limit_incumbent";
+-        else if (status == GRB_INFEASIBLE || status == GRB_INF_OR_UNBD) dro_status = "infeasible";
+-        else dro_status = "time_limit_no_solution";
+-
+-        paper_dro_log["stage2_milp"] = {
+-            {"num_vars", num_vars},
+-            {"num_constrs", total_rows},
+-            {"num_nnz", cind.size()},
+-            {"build_seconds", stage2_build_seconds},
+-            {"solve_seconds", stage2_solve_seconds},
+-            {"time_limit_sec", time_left},
+-            {"solver_status", status},
+-            {"solver_status_name", grb_status_name(status)},
+-            {"dro_status", dro_status},
+-            {"sol_count", solcnt},
+-            {"distinct_candidates", dro_candidates.size()},
+-            {"objective_bound", has_bound ? Json(obj_bound) : Json(nullptr)},
+-            {"node_count", node_count},
+-            {"handoff_triggered", cb_ctx.handoff_triggered},
+-            {"hard_deadline_triggered", cb_ctx.hard_triggered}
+-        };
+-
+-        // =====================================================================
+-        // Stage 3: FFT + Exact CDF 概率评估与认证 (完全复用上传代码评估管线)
+-        // =====================================================================
+-        for (auto& cand : dro_candidates) {
+-            check_budget();
+-            cand.p_fft = fft.probability(cand.selection);
+-        }
+-
+-        // 按精确成本升序、FFT 概率降序排序
+-        std::sort(dro_candidates.begin(), dro_candidates.end(), [&](const DroCand& a, const DroCand& b_item) {
+-            const mpq_class ca = b1_exact_cost(instance, a.selection);
+-            const mpq_class cb = b1_exact_cost(instance, b_item.selection);
+-            if (ca != cb) return ca < cb;
+-            if (a.p_fft != b_item.p_fft) return a.p_fft > b_item.p_fft;
+-            return a.selection < b_item.selection;
+-        });
+-
+-        for (const auto& cand : dro_candidates) {
+-            paper_dro_log["dro_candidates"].push_back({
+-                {"selection", cand.selection},
+-                {"cost", cand.cost},
+-                {"cost_exact", b1_exact_cost(instance, cand.selection).get_str()},
+-                {"milp_obj", cand.milp_obj},
+-                {"milp_budget_violation", cand.milp_lhs_violation},
+-                {"pool_rank", cand.pool_rank},
+-                {"private_probability", cand.p_fft}
+-            });
+-        }
+-
++Json Search::paper_dro_run(){
++ const auto&cfg=options.paper_dro;const PaperJIBudget budget(options.seconds);const auto out=options.output.parent_path();deadline=started+budget.evaluation_end;phase_deadline=deadline;last_save=now()+1e9;
++ paper_dro_log={{"model","Paper_Wasserstein_DRO_MILP"},{"revision",PAPER_JI_VERSION},{"algorithm_version",PAPER_JI_VERSION},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},{"params",{{"radius_theta",cfg.radius},{"epsilon",cfg.epsilon},{"delta",cfg.delta},{"tau",cfg.tau},{"u_mode","ji_exact"},{"pool_solutions",1},{"upper_bound_policy","global_epsilon_over_theta_only"}}},{"instance_dims",{{"m",instance.m()},{"n",instance.n()},{"L",instance.sample_count}}},{"budget_policy",budget.json()},{"stage1_u_eta",Json::object()},{"stage2_milp",Json::object()},{"dro_candidates",Json::array()},{"dual_witnesses",Json::array()},{"native_calls",Json::array()},{"certified_pool",Json::array()},{"auxiliary_milp_count",0},{"scientific_failure_reason",nullptr},{"timing",{{"load_and_model",now()-started}}}};
++ paper_persist(out/"DRO_STAGE_PROGRESS.json",{{"stage","initialized"},{"elapsed",now()-started},{"algorithm_version",PAPER_JI_VERSION}});save("running");
++ double native_seconds=0.;
++ struct DroCand{Selection selection;double cost,p_fft;};
++ try{
++  const double ub_begin=now(),U=std::nextafter(cfg.epsilon/cfg.radius,std::numeric_limits<double>::infinity());Vector bounds(instance.sample_count,U);
++  paper_dro_log["stage1_u_eta"]={{"completed",true},{"method","global_epsilon_over_theta_only"},{"u_eta",bounds},{"u_global",U},{"auxiliary_milp_count",0},{"seconds",now()-ub_begin}};paper_dro_log["timing"]["global_bound_seconds"]=now()-ub_begin;
++  const auto request=out/"DRO_MODEL_REQUEST.json";paper_persist(request,{{"algorithm_version",PAPER_JI_VERSION},{"instance",instance.path.string()},{"output",out.string()},{"capacity",options.capacity},{"theta",cfg.radius},{"epsilon",cfg.epsilon},{"delta",cfg.delta},{"seed",options.seed},{"started",started},{"soft_deadline",started+budget.model_soft},{"hard_deadline",started+budget.model_hard},{"external_MIP_starts",0}});
++  paper_persist(out/"DRO_STAGE_PROGRESS.json",{{"stage","isolated_main_model"},{"elapsed",now()-started}});save("running");
++  const auto executable=fs::canonical("/proc/self/exe").parent_path()/"ccmckp_paper_dro_solver";const auto proc=paper_exec_solver(executable,request,out/"DRO_SOLVER.log",started+budget.model_hard);
++  paper_dro_log["solver_process"]={{"pid",proc.pid},{"rc",proc.rc},{"hard_timeout",proc.hard_timeout},{"start",proc.start-started},{"finish",proc.finish-started},{"reaped",true}};paper_dro_log["timing"]["isolated_model_total"]=proc.finish-proc.start;
++  Json terminal=fs::exists(out/"DRO_MODEL_TERMINAL.json")?read_json(out/"DRO_MODEL_TERMINAL.json"):Json({{"dro_status","model_process_deadline_no_solution"}});
++  if(!proc.hard_timeout&&proc.rc!=0)throw std::runtime_error("DRO isolated solver technical failure: "+terminal.dump());
++  paper_dro_log["stage2_milp"]=terminal;paper_dro_log["stage2_milp"]["auxiliary_milp_count"]=0;
++  if(!fs::exists(out/"DRO_MODEL_CHECKPOINT.json")){paper_dro_log["scientific_failure_reason"]=terminal.value("dro_status",std::string())=="infeasible"?"dro_milp_infeasible":"dro_milp_budget_no_solution";}
++  else{
++   const auto w=read_json(out/"DRO_MODEL_CHECKPOINT.json");if(w.at("model_request_sha256")!=sha256(request)||w.at("origin")!="current_run_empty_DRO_model")throw std::runtime_error("DRO checkpoint provenance");Selection selection=w.at("selection");instance.validate(selection);const double lam=w.at("lambda");Vector ss=w.at("s"),eta=w.at("eta");if(ss.size()!=bounds.size()||eta.size()!=bounds.size())throw std::runtime_error("DRO witness dimensions");
++   double residual=std::max({0.,-lam,lam-U,cfg.radius*lam+sum(ss)/ss.size()-cfg.epsilon});for(int l=0;l<instance.sample_count;++l){double margin=options.capacity+cfg.delta;for(int j:selection)margin-=instance.samples[j][l];residual=std::max({residual,-eta[l],eta[l]-U,eta[l]-lam,-ss[l],1.-margin*eta[l]-ss[l]});}if(residual>1e-7||w.at("cost")!=instance.cost_of(selection))throw std::runtime_error("DRO checkpoint mathematical witness");
++   paper_dro_log["dual_witnesses"].push_back(w);paper_dro_log["stage2_milp"]["dro_status"]=terminal.value("dro_status",std::string())=="optimal"?"optimal":"budget_incumbent";
++   paper_persist(out/"DRO_STAGE_PROGRESS.json",{{"stage","FFT_scoring"},{"elapsed",now()-started}});save("running");check_budget();const double fft_begin=now();PolishFFT fft(instance.samples,instance.groups,options.capacity,8192,12);const double setup=now()-fft_begin;DroCand cand{selection,instance.cost_of(selection),fft.probability(selection)};paper_dro_log["timing"]["fft_setup"]=setup;paper_dro_log["timing"]["fft_score"]=now()-fft_begin-setup;
++   paper_dro_log["dro_candidates"].push_back({{"selection",selection},{"cost",cand.cost},{"cost_exact",b1_exact_cost(instance,selection).get_str()},{"private_probability",cand.p_fft},{"milp_obj",w.at("milp_obj")}});
++   paper_persist(out/"DRO_STAGE_PROGRESS.json",{{"stage","exact_CDF_certification"},{"elapsed",now()-started}});save("running");
+         auto certify_dro = [&](const DroCand& cand, const std::string& tier) {
+             check_budget();
+             const double begin = now();
+-            const double cap = B1FinalBudget::cdf_cap(options.seconds, begin - started);
++            const double cap = std::min(B1FinalBudget::cdf_cap(options.seconds, begin - started),started+budget.evaluation_end-begin);
+             if (cap <= 0.0) throw BudgetExpired();
+             const double end = begin + cap;
+             const int old_calls = oracle.calls;
+@@ -656,74 +105,14 @@
+             paper_dro_log["native_calls"].push_back(rec);
+         };
+ 
+-        if (dro_candidates.size() == 1) {
+-            // 论文标准单解模式: 无论 p_fft 高低均调用精确整数 CDF 给出严格 (P_lo, P_hi) 认证或证伪
+-            certify_dro(dro_candidates.front(), "dro_single");
+-        } else if (dro_candidates.size() > 1) {
+-            // 可选多解池模式 (K > 1): 与 B1_v2_4_Eval_FFT_CDF_NoSubCap 完全同口径的 Tier1/Tier2 认证
+-            double eps = B1_INIT_EPS;
+-            std::set<Selection> attempted;
+-            for (const std::string& tier : {std::string("tier1_ge_099"), std::string("tier2_band")}) {
+-                for (const auto& cand : dro_candidates) {
+-                    check_budget();
+-                    if (attempted.count(cand.selection) || pool.count(cand.selection)) continue;
+-                    const bool in_tier = (tier == "tier1_ge_099")
+-                                         ? (cand.p_fft >= 0.99)
+-                                         : (cand.p_fft < 0.99 && cand.p_fft >= 0.99 - eps);
+-                    if (!in_tier) continue;
+-                    if (best && b1_exact_cost(instance, cand.selection) >
+-                                b1_exact_cost(instance, best->selection) - mpq_class(1, 1000000)) {
+-                        break;
+-                    }
+-                    attempted.insert(cand.selection);
+-                    certify_dro(cand, tier);
+-                    if (pool.count(cand.selection)) {
+-                        eps = std::max({eps, B1_MIN_EPS, 0.99 - cand.p_fft});
+-                        break;
+-                    }
+-                }
+-            }
+-        }
+ 
+-        // 记录结构化的科学失败原因 (当未产生 Exact CDF >= 0.99 的解时)
+-        if (pool.empty()) {
+-            if (dro_status == "infeasible") {
+-                paper_dro_log["scientific_failure_reason"] = "dro_milp_infeasible";
+-            } else if (dro_status == "time_limit_no_solution") {
+-                paper_dro_log["scientific_failure_reason"] = "dro_milp_timeout_no_solution";
+-            } else if (!infeasible_proofs.empty()) {
+-                paper_dro_log["scientific_failure_reason"] = "dro_solution_exact_cdf_infeasible";
+-            } else {
+-                paper_dro_log["scientific_failure_reason"] = "dro_solution_exact_cdf_unknown_or_timeout";
+-            }
+-        }
+-    } catch (const BudgetExpired&) {
+-        paper_dro_log["partial"] = "global_new_call_deadline";
+-        paper_dro_log["stage1_u_eta"]["partial_rows"]=stage1_rows;
+-        if (pool.empty() && paper_dro_log["scientific_failure_reason"].is_null()) {
+-            paper_dro_log["scientific_failure_reason"] = "global_wall_deadline_reached";
+-        }
+-    }
+-
+-    phase_records.push_back({
+-        {"phase", "paper_dro_fft_cdf"},
+-        {"own_raw_sample_initialization", true},
+-        {"best_before", nullptr},
+-        {"best_after", best ? Json(best->cost) : Json(nullptr)},
+-        {"elapsed", now() - started},
+-        {"candidates_added", pool.size()}
+-    });
+-    paper_dro_log["timing"]["dro_stage1_u_eta"] = stage1_seconds;
+-    paper_dro_log["timing"]["dro_stage2_build"] = stage2_build_seconds;
+-    paper_dro_log["timing"]["dro_stage2_solve"] = stage2_solve_seconds;
+-    paper_dro_log["timing"]["dro_private_fft"] = fft.seconds - fft_setup_seconds;
+-    paper_dro_log["timing"]["dro_native_cdf"] = native_seconds;
+-    paper_dro_log["private_fft_seconds"] = fft.seconds;
+-    paper_dro_log["stop_seconds"] = now() - started;
+-    model_seconds = stage1_seconds + stage2_solve_seconds;
+-    return save("completed");
++   certify_dro(cand,"dro_single");
++   if(pool.empty())paper_dro_log["scientific_failure_reason"]=!infeasible_proofs.empty()?"dro_solution_exact_cdf_infeasible":"dro_solution_exact_cdf_unknown_or_timeout";
++  }
++ }catch(const BudgetExpired&){paper_dro_log["partial"]="evaluation_or_setup_deadline";if(pool.empty())paper_dro_log["scientific_failure_reason"]="global_wall_deadline_reached";}
++ paper_dro_log["timing"]["native_CDF"]=native_seconds;paper_dro_log["stop_seconds"]=now()-started;
++ paper_persist(out/"DRO_STAGE_PROGRESS.json",{{"stage","saving_final_records"},{"elapsed",now()-started},{"has_CDF_accepted_solution",!pool.empty()}});phase_records.push_back({{"phase","paper_dro_global_bound_v2"},{"own_raw_sample_initialization",true},{"elapsed",now()-started},{"candidates_added",pool.size()}});return save("completed");
+ }
+-
+ Json Search::paper_dro_final_shortlist() {
+     Json view = Json::array();
+     Groups keys;
+@@ -745,15 +134,16 @@
+     paper_dro_log["certified_pool"] = Json::array();
+     for (const auto& q : pool) paper_dro_log["certified_pool"].push_back(q.second.json());
+     data["Paper_DRO_model"] = paper_dro_log;
+-    data["algorithm_version"] = "Paper_DRO_Eval_FFT_CDF";
++    data["algorithm_version"] = PAPER_JI_VERSION;
+     data["subproblem_wall_cap_policy"] = "global_remaining_only";
+     data["eval_mode"] = "fft_plus_exact_cdf_only";
+     data["lss_called"] = false;
+-    data["io_tail_reserve_sec"] = B1FinalBudget::tail(options.seconds);
++    data["io_tail_reserve_sec"] = PaperJIBudget(options.seconds).io_reserve;
+     data["config"]["LSS_reserve_seconds"] = 0.0;
+-    data["config"]["search_launch_deadline_seconds"] = B1FinalBudget::search_end(options.seconds);
+-    data["config"]["maximum_started_native_finish_seconds"] = B1FinalBudget::search_end(options.seconds);
++    data["config"]["search_launch_deadline_seconds"] = PaperJIBudget(options.seconds).evaluation_end;
++    data["config"]["maximum_started_native_finish_seconds"] = PaperJIBudget(options.seconds).evaluation_end;
+     data["config"]["native_single_call_seconds"] = 90.0;
+ }
+ 
+ } // namespace s10
++
+--- parent/paper_dro_output.hpp
++++ source/paper_dro_output.hpp
+@@ -0,0 +1,17 @@
++#pragma once
++#include "paper_dro_runtime.hpp"
++#include <gmpxx.h>
++#include <iostream>
++namespace s10 {
++inline int paper_finalize(const fs::path& out,const Json& raw,double started,double total,const std::string& name,double capacity,std::uint32_t seed,int rep,double search_elapsed){
++ const auto&m=raw.at("Paper_DRO_model");const bool accepted=!raw.at("selected").is_null();
++ if(accepted){const auto&z=raw.at("candidate_shortlist").at(0);const auto&c=z.at("certificate");if(mpz_class(c.at("lower_numerator").get<std::string>())*100<mpz_class(c.at("denominator").get<std::string>())*99)throw std::logic_error("DRO final exact CDF invariant");
++  Json r={{"schema","Paper_JI_GlobalUB_FFT_CDF_v2"},{"status","completed"},{"valid",true},{"algorithm_version",PAPER_JI_VERSION},{"eval_mode","fft_plus_exact_cdf_only"},{"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"certificate_scope","nominal_empirical_product_probability"},{"lss_called",false},{"lss_evaluation_calls",0},{"final_lss_enforced",false},{"real_probability_reporting",false},{"dro_params",m.at("params")},{"dro_status",m.at("stage2_milp").value("dro_status",std::string("not_started"))},{"selection",z.at("selection")},{"cost",z.at("cost")},{"certificate",c},{"exact_cdf_lo",c.at("lower")},{"exact_cdf_hi",c.at("upper")},{"found_seconds",z.at("found_seconds")},{"instance",name},{"capacity",capacity},{"search_seed",seed},{"rep",rep},{"search_flow","paper_dro"},{"total_budget_seconds",total},{"clock_policy","launch_to_exit_total_wall"},{"S10_worker_search_seconds",search_elapsed},{"budget_policy",m.at("budget_policy")},{"auxiliary_milp_count",0},{"initial_solution_source","this_run_empty_DRO_model"}};
++  if(!m.at("dro_candidates").empty())r["p_fft"]=m.at("dro_candidates").at(0).at("private_probability");paper_persist(out/"RESULT.json",r);
++ }else{const auto reason=m.at("scientific_failure_reason");paper_persist(out/"FAILED.json",{{"status","scientific_failure"},{"reason",reason.is_string()?reason:Json("no_exact_CDF_accepted_solution")},{"algorithm_version",PAPER_JI_VERSION},{"no_external_fallback",true}});}
++ auto t=m.at("timing");t["final_lss"]=0.;paper_persist(out/"DRO_TIMING.json",{{"timing",t},{"elapsed_before_timing_save",now()-started},{"elapsed_includes_launch",true}});paper_fsync_all(out);
++ if(now()-started>=total-1.)throw std::runtime_error("DRO finalization exceeded guarded full-wall allowance");
++ paper_persist(out/"COMPLETION.json",{{"algorithm_version",PAPER_JI_VERSION},{"elapsed_before_completion_save",now()-started},{"budget",total},{"all_output_files_fsynced",true},{"start_includes_process_launch",true},{"clock_policy","launch_to_exit_total_wall"},{"scientific_failure",!accepted},{"solver_process_isolated",true}});
++ std::cout<<Json({{"status",accepted?"completed":"scientific_failure"},{"elapsed",now()-started},{"lss_called",false}}).dump()<<'\n';return accepted?0:1;
++}
++}
+--- parent/paper_dro_runtime.hpp
++++ source/paper_dro_runtime.hpp
+@@ -0,0 +1,35 @@
++#pragma once
++#include "model.hpp"
++#include <algorithm>
++#include <cmath>
++#include <fcntl.h>
++#include <unistd.h>
++#include <sys/prctl.h>
++#include <sys/wait.h>
++#include <signal.h>
++#include <cerrno>
++#include <vector>
++namespace s10 {
++inline constexpr const char* PAPER_JI_VERSION="Paper_DRO_Eval_FFT_CDF_JI_GlobalUB_v2";
++struct PaperJIBudget {
++ double io_reserve,cdf_reserve,fft_reserve,solver_cleanup,model_hard,model_soft,evaluation_end;
++ explicit PaperJIBudget(double total):io_reserve(std::min(10.,total*.1)),cdf_reserve(std::min(90.,(total-io_reserve)*.5)),fft_reserve(std::min(2.,total*.02)),solver_cleanup(std::min(5.,total*.1)),model_hard(total-io_reserve-cdf_reserve-fft_reserve),model_soft(model_hard-solver_cleanup),evaluation_end(total-io_reserve){}
++ Json json()const{return {{"io_reserve",io_reserve},{"cdf_reserve",cdf_reserve},{"fft_reserve",fft_reserve},{"solver_cleanup_reserve",solver_cleanup},{"model_soft_deadline",model_soft},{"model_hard_deadline",model_hard},{"evaluation_deadline",evaluation_end}};}
++};
++inline void paper_fsync_directory(const fs::path& dir){int fd=::open(dir.c_str(),O_RDONLY|O_DIRECTORY);if(fd<0)throw std::runtime_error("DRO directory open failed");int rc=::fsync(fd);::close(fd);if(rc)throw std::runtime_error("DRO directory fsync failed");}
++inline void paper_persist(const fs::path& path,const Json& value){write_json(path,value);int fd=::open(path.c_str(),O_RDONLY);if(fd<0)throw std::runtime_error("DRO checkpoint open failed");int rc=::fsync(fd);::close(fd);if(rc)throw std::runtime_error("DRO checkpoint fsync failed");paper_fsync_directory(path.parent_path());}
++inline void paper_fsync_all(const fs::path& dir){for(const auto&e:fs::recursive_directory_iterator(dir))if(e.is_regular_file()){int fd=::open(e.path().c_str(),O_RDONLY);if(fd<0)throw std::runtime_error("DRO output open failed");int rc=::fsync(fd);::close(fd);if(rc)throw std::runtime_error("DRO output fsync failed");}paper_fsync_directory(dir);}
++struct PaperProcessResult {int pid=0,rc=0;bool hard_timeout=false;double start=0,finish=0;};
++// Child immediately execs: no Gurobi API is called in a forked copy of a live
++// parent environment. The parent owns the deadline, result validation and fsync.
++inline PaperProcessResult paper_exec_solver(const fs::path& exe,const fs::path& request,const fs::path& log,double end){
++ PaperProcessResult r;r.start=now();if(r.start>=end){r.hard_timeout=true;r.finish=now();return r;}
++ const int logfd=::open(log.c_str(),O_CREAT|O_EXCL|O_WRONLY,0600);if(logfd<0)throw std::runtime_error("DRO solver log create failed");
++ const std::string executable=exe.string(),argument=request.string();const pid_t parent=getpid(),pid=fork();
++ if(pid<0){::close(logfd);throw std::runtime_error("DRO solver fork failed");}
++ if(pid==0){prctl(PR_SET_PDEATHSIG,SIGKILL);if(getppid()!=parent)_exit(91);dup2(logfd,STDOUT_FILENO);dup2(logfd,STDERR_FILENO);::close(logfd);execl(executable.c_str(),executable.c_str(),argument.c_str(),static_cast<char*>(nullptr));_exit(127);}
++ ::close(logfd);r.pid=pid;int status=0;
++ for(;;){const auto w=waitpid(pid,&status,WNOHANG);if(w==pid)break;if(w<0&&errno!=EINTR)throw std::runtime_error("DRO solver waitpid failed");if(now()>=end){r.hard_timeout=true;kill(pid,SIGKILL);while(waitpid(pid,&status,0)<0&&errno==EINTR){};break;}timespec pause{0,2000000};nanosleep(&pause,nullptr);}
++ r.rc=WIFEXITED(status)?WEXITSTATUS(status):128+(WIFSIGNALED(status)?WTERMSIG(status):0);r.finish=now();return r;
++}
++}
+--- parent/paper_dro_solver.cpp
++++ source/paper_dro_solver.cpp
+@@ -0,0 +1,189 @@
++#include "paper_dro.hpp"
++#include "paper_dro_runtime.hpp"
++#include <gurobi_c.h>
++#include <memory>
++#include <numeric>
++#include <iostream>
++namespace s10 {
++struct EnvDeleter{void operator()(GRBenv*p)const{if(p)GRBfreeenv(p);}};
++struct ModelDeleter{void operator()(GRBmodel*p)const{if(p)GRBfreemodel(p);}};
++void grb_check(int rc,GRBenv*e,const char*w){if(rc)throw std::runtime_error(std::string(w)+":"+(e?GRBgeterrormsg(e):"no_env"));}
++struct Context{const Instance* data;PaperDROOptions cfg;fs::path output;std::string request_sha;int n,L,vars,lambda,sbase,ebase;double started,end,best=std::numeric_limits<double>::infinity();std::size_t checkpoints=0,rejected=0;std::string callback_error;Vector buffer;};
++void capture(Context&c,const Vector&v,double objective,bool force=false){
++ Selection selection;for(const auto&g:c.data->groups){int j=*std::max_element(g.begin(),g.end(),[&](int a,int b){return v[a]<v[b];});selection.push_back(j);}
++ for(int j=0;j<c.n;++j)if(std::min(std::abs(v[j]),std::abs(v[j]-1.))>1e-7){++c.rejected;return;}
++ c.data->validate(selection);double cost=c.data->cost_of(selection);if(cost>c.best+1e-10||(!force&&cost>=c.best-1e-10))return;
++ const double lam=v[c.lambda],U=std::nextafter(c.cfg.epsilon/c.cfg.radius,std::numeric_limits<double>::infinity());Vector ss(c.L),eta(c.L);Selection active(c.L);std::iota(active.begin(),active.end(),0);
++ for(int l=0;l<c.L;++l){ss[l]=v[c.sbase+l];eta[l]=v[c.ebase+l];}
++ double residual=std::max({0.,-lam,lam-U,c.cfg.radius*lam+sum(ss)/c.L-c.cfg.epsilon});
++ // The capacity is in the request-bound contextual record below.
++ const auto request=read_json(c.output/"DRO_MODEL_REQUEST.json");const double cap=request.at("capacity");
++ for(int l=0;l<c.L;++l){double margin=cap+c.cfg.delta;for(int j:selection)margin-=c.data->samples[j][l];residual=std::max({residual,-eta[l],eta[l]-U,eta[l]-lam,-ss[l],1.-margin*eta[l]-ss[l]});}
++ if(residual>1e-7){++c.rejected;return;}
++ Json z={{"algorithm_version",PAPER_JI_VERSION},{"model_request_sha256",c.request_sha},{"origin","current_run_empty_DRO_model"},{"selection",selection},{"cost",cost},{"milp_obj",objective},{"lambda",lam},{"s",ss},{"eta",eta},{"active_scenarios",active},{"max_reconstructed_residual",residual},{"found_seconds",now()-c.started},{"auxiliary_milp_count",0}};
++ paper_persist(c.output/"DRO_MODEL_CHECKPOINT.json",z);c.best=cost;++c.checkpoints;
++}
++int callback(GRBmodel*m,void*cb,int where,void*user){auto&c=*static_cast<Context*>(user);try{if(where==GRB_CB_MIPSOL){double objective=0.;if(GRBcbget(cb,where,GRB_CB_MIPSOL_SOL,c.buffer.data())==0&&GRBcbget(cb,where,GRB_CB_MIPSOL_OBJ,&objective)==0)capture(c,c.buffer,objective);}if(now()>=c.end)GRBterminate(m);}catch(const std::exception&e){c.callback_error=e.what();GRBterminate(m);}return 0;}
++Json solve(const Json&r,const fs::path&request){
++ const auto out=fs::path(r.at("output").get<std::string>());const double start=r.at("started");phase_deadline=r.at("soft_deadline");
++ paper_persist(out/"DRO_SOLVER_PROGRESS.json",{{"stage","loading_model_inputs"},{"elapsed",now()-start}});check_budget();Instance instance(r.at("instance").get<std::string>());const int n=instance.n(),m_cls=instance.m(),L=instance.sample_count;
++ PaperDROOptions cfg;cfg.radius=r.at("theta");cfg.epsilon=r.at("epsilon");cfg.delta=r.at("delta");cfg.u_mode="ji_exact";
++ const double safe_U=std::nextafter(cfg.epsilon/cfg.radius,std::numeric_limits<double>::infinity());const double Tmax=r.at("capacity"),b_prime=-Tmax-cfg.delta;
++ Vector u_eta(L,safe_U);Selection active_scenarios(L);std::iota(active_scenarios.begin(),active_scenarios.end(),0);const int A=L;double stage2_build_seconds=0.;const double s2_build_begin=now();
++ paper_persist(out/"DRO_SOLVER_PROGRESS.json",{{"stage","building_main_MILP"},{"elapsed",now()-start},{"auxiliary_milp_count",0},{"u_global",safe_U}});check_budget();
++ GRBenv*raw_env=nullptr;grb_check(GRBemptyenv(&raw_env),raw_env,"emptyenv");std::unique_ptr<GRBenv,EnvDeleter>env(raw_env);grb_check(GRBsetintparam(env.get(),"OutputFlag",0),env.get(),"OutputFlag");grb_check(GRBstartenv(env.get()),env.get(),"startenv");
++        const int idx_lambda = n;
++        const int idx_s_base = n + 1;
++        const int idx_eta_base = idx_s_base + L;
++        const int idx_phi_base = idx_eta_base + A;
++        const int num_vars = idx_phi_base + A * n;
++
++        Vector v_obj(num_vars, 0.0), v_lb(num_vars, 0.0), v_ub(num_vars, GRB_INFINITY);
++        std::vector<char> v_type(num_vars, GRB_CONTINUOUS);
++
++        for (int q = 0; q < n; ++q) {
++            v_obj[q] = instance.costs[q];
++            v_lb[q] = 0.0;
++            v_ub[q] = 1.0;
++            v_type[q] = GRB_BINARY;
++        }
++        v_lb[idx_lambda] = 0.0;
++        v_ub[idx_lambda] = safe_U;
++
++        for (int l = 0; l < L; ++l) {
++            // 当 U_eta[l]==0 时 eta_l=0, phi_{q,l}=0, 约束 1 + 0 - 0 <= s_l 精确等价于 s_l >= 1
++            v_lb[idx_s_base + l] = (u_eta[l] > 0.0) ? 0.0 : 1.0;
++            v_ub[idx_s_base + l] = GRB_INFINITY;
++        }
++        for (int a = 0; a < A; ++a) {
++            const double U = u_eta[active_scenarios[a]];
++            v_lb[idx_eta_base + a] = 0.0;
++            v_ub[idx_eta_base + a] = U;
++            for (int q = 0; q < n; ++q) {
++                v_lb[idx_phi_base + a * n + q] = 0.0;
++                v_ub[idx_phi_base + a * n + q] = U;
++            }
++        }
++
++        GRBmodel* raw_milp = nullptr;
++        grb_check(GRBnewmodel(env.get(), &raw_milp, "Paper_DRO_MILP",
++                              num_vars, v_obj.data(), v_lb.data(), v_ub.data(), v_type.data(), nullptr),
++                  env.get(), "newmodel_milp");
++        std::unique_ptr<GRBmodel, ModelDeleter> milp(raw_milp);
++        GRBenv* milp_env = GRBgetenv(milp.get());
++        auto ck = [&](int rc, const char* w) { grb_check(rc, milp_env, w); };
++
++        // 批量 CSR 组装全部线性约束
++        const std::size_t est_constrs = 1u + static_cast<std::size_t>(m_cls) +
++                                        static_cast<std::size_t>(A) +
++                                        4u * static_cast<std::size_t>(A) * static_cast<std::size_t>(n);
++        std::vector<int> cbeg;
++        std::vector<int> cind;
++        std::vector<double> cval;
++        std::vector<char> csense;
++        std::vector<double> crhs;
++        cbeg.reserve(est_constrs);
++        csense.reserve(est_constrs);
++        crhs.reserve(est_constrs);
++        // 非零元估测: (1+L) + n + A*(n+2) + A*n*(2+2+2+3)
++        const std::size_t est_nnz = static_cast<std::size_t>(1 + L + n) +
++                                    static_cast<std::size_t>(A) * static_cast<std::size_t>(10 * n + 2);
++        cind.reserve(est_nnz);
++        cval.reserve(est_nnz);
++
++        auto push_row_begin = [&](char sense, double rhs) {
++            cbeg.push_back(static_cast<int>(cind.size()));
++            csense.push_back(sense);
++            crhs.push_back(rhs);
++        };
++        auto push_term = [&](int col, double val) {
++            cind.push_back(col);
++            cval.push_back(val);
++        };
++
++        // (1) 机会约束预算: theta * lambda + (1/L) * sum_l s_l <= epsilon
++        push_row_begin(GRB_LESS_EQUAL, cfg.epsilon);
++        if (cfg.radius != 0.0) push_term(idx_lambda, cfg.radius);
++        const double inv_L = 1.0 / static_cast<double>(L);
++        for (int l = 0; l < L; ++l) push_term(idx_s_base + l, inv_L);
++
++        // (2) 多选约束: sum_{j in N_g} x_j == 1
++        for (const auto& g : instance.groups) {
++            push_row_begin(GRB_EQUAL, 1.0);
++            for (int j : g) push_term(j, 1.0);
++        }
++
++        // (3) 场景上镜约束: b' * eta_a + sum_q d_{q,l} * phi_{a,q} - s_l <= -1
++        for (int a = 0; a < A; ++a) {
++            if ((a & 31) == 0) check_budget();
++            const int l = active_scenarios[a];
++            push_row_begin(GRB_LESS_EQUAL, -1.0);
++            push_term(idx_eta_base + a, b_prime);
++            for (int q = 0; q < n; ++q) {
++                const double d_ql = instance.samples[q][l]; // -xi^0_{q,l} = d_{q,l}
++                if (d_ql != 0.0) push_term(idx_phi_base + a * n + q, d_ql);
++            }
++            push_term(idx_s_base + l, -1.0);
++        }
++
++        // (4) 对偶范数与 McCormick 精确线性化约束 (纯 MILP, 严格对齐 Eq.9)
++        for (int a = 0; a < A; ++a) {
++            if ((a & 15) == 0) check_budget();
++            const int l = active_scenarios[a];
++            const double U = u_eta[l];
++            const int col_eta = idx_eta_base + a;
++            for (int q = 0; q < n; ++q) {
++                const int col_phi = idx_phi_base + a * n + q;
++                // phi_{a,q} - lambda <= 0
++                push_row_begin(GRB_LESS_EQUAL, 0.0);
++                push_term(col_phi, 1.0);
++                push_term(idx_lambda, -1.0);
++                // phi_{a,q} - eta_a <= 0
++                push_row_begin(GRB_LESS_EQUAL, 0.0);
++                push_term(col_phi, 1.0);
++                push_term(col_eta, -1.0);
++                // phi_{a,q} - U * x_q <= 0
++                push_row_begin(GRB_LESS_EQUAL, 0.0);
++                push_term(col_phi, 1.0);
++                push_term(q, -U);
++                // eta_a + U * x_q - phi_{a,q} <= U
++                push_row_begin(GRB_LESS_EQUAL, U);
++                push_term(col_eta, 1.0);
++                push_term(q, U);
++                push_term(col_phi, -1.0);
++            }
++        }
++
++        check_budget();
++        // 分块提交 GRBaddconstrs, 避免单次超大调用阻塞预算检查
++        const std::size_t total_rows = cbeg.size();
++        constexpr std::size_t chunk_rows = 50000;
++        for (std::size_t r0 = 0; r0 < total_rows; r0 += chunk_rows) {
++            check_budget();
++            const std::size_t r1 = std::min(total_rows, r0 + chunk_rows);
++            const int n_chunk = static_cast<int>(r1 - r0);
++            const int nz_start = cbeg[r0];
++            const int nz_end = (r1 < total_rows) ? cbeg[r1] : static_cast<int>(cind.size());
++            std::vector<int> rel_beg(n_chunk);
++            for (int k = 0; k < n_chunk; ++k) rel_beg[k] = cbeg[r0 + k] - nz_start;
++            ck(GRBaddconstrs(milp.get(), n_chunk, nz_end - nz_start,
++                             rel_beg.data(), cind.data() + nz_start, cval.data() + nz_start,
++                             csense.data() + r0, crhs.data() + r0, nullptr),
++               "addconstrs_chunk");
++        }
++        ck(GRBupdatemodel(milp.get()), "updatemodel");
++        stage2_build_seconds = now() - s2_build_begin;
++
++
++ Context ctx{&instance,cfg,out,sha256(request),n,L,num_vars,idx_lambda,idx_s_base,idx_eta_base,start,phase_deadline};ctx.buffer.resize(num_vars);
++ ck(GRBsetcallbackfunc(milp.get(),callback,&ctx),"callback");ck(GRBsetintparam(milp_env,"Threads",1),"Threads");ck(GRBsetintparam(milp_env,"Seed",r.at("seed").get<int>()),"Seed");ck(GRBsetdblparam(milp_env,"MIPGap",0.),"MIPGap");ck(GRBsetdblparam(milp_env,"MIPGapAbs",0.),"MIPGapAbs");ck(GRBsetdblparam(milp_env,"FeasibilityTol",1e-9),"FeasibilityTol");ck(GRBsetdblparam(milp_env,"IntFeasTol",1e-9),"IntFeasTol");ck(GRBsetintparam(milp_env,"PoolSolutions",1),"PoolSolutions");check_budget();const double solve_begin=now(),left=budget_left();ck(GRBsetdblparam(milp_env,"TimeLimit",left),"TimeLimit");
++ paper_persist(out/"DRO_SOLVER_PROGRESS.json",{{"stage","optimizing_main_MILP"},{"elapsed",now()-start},{"num_vars",num_vars},{"num_constrs",total_rows},{"main_model_optimizations",1},{"auxiliary_milp_count",0},{"time_limit",left}});
++ ck(GRBoptimize(milp.get()),"optimize");if(!ctx.callback_error.empty())throw std::runtime_error("checkpoint callback:"+ctx.callback_error);
++ int status=0,count=0;ck(GRBgetintattr(milp.get(),"Status",&status),"Status");ck(GRBgetintattr(milp.get(),"SolCount",&count),"SolCount");
++ if(count){Vector v(num_vars);double objective=0.;ck(GRBgetdblattrarray(milp.get(),"X",0,num_vars,v.data()),"X");ck(GRBgetdblattr(milp.get(),"ObjVal",&objective),"ObjVal");capture(ctx,v,objective,true);}
++ double bound=0.;const bool has_bound=GRBgetdblattr(milp.get(),"ObjBound",&bound)==0&&std::isfinite(bound);const bool has_checkpoint=fs::exists(out/"DRO_MODEL_CHECKPOINT.json");
++ Json result={{"algorithm_version",PAPER_JI_VERSION},{"dro_status",has_checkpoint?(status==GRB_OPTIMAL?"optimal":"time_limit_incumbent"):(status==GRB_INFEASIBLE?"infeasible":"time_limit_no_solution")},{"solver_status",status},{"sol_count",count},{"num_vars",num_vars},{"num_constrs",total_rows},{"num_nnz",cind.size()},{"build_seconds",stage2_build_seconds},{"solve_seconds",now()-solve_begin},{"objective_bound",has_bound?Json(bound):Json(nullptr)},{"checkpoint_writes",ctx.checkpoints},{"rejected_numeric_incumbents",ctx.rejected},{"main_model_optimizations",1},{"auxiliary_milp_count",0},{"external_MIP_starts",0},{"model_request_sha256",sha256(request)}};
++ paper_persist(out/"DRO_MODEL_TERMINAL.json",result);paper_persist(out/"DRO_SOLVER_PROGRESS.json",{{"stage","solver_cleanup"},{"elapsed",now()-start}});return result;
++}
++}
++int main(int argc,char**argv){using namespace s10;if(argc!=2)return 64;const fs::path request(argv[1]);const auto r=read_json(request);const fs::path out=r.at("output").get<std::string>();try{solve(r,request);return 0;}catch(const BudgetExpired&){paper_persist(out/"DRO_MODEL_TERMINAL.json",{{"algorithm_version",PAPER_JI_VERSION},{"dro_status","budget_before_solver_return"},{"auxiliary_milp_count",0},{"model_request_sha256",sha256(request)}});return 0;}catch(const std::exception&e){try{paper_persist(out/"DRO_MODEL_TERMINAL.json",{{"algorithm_version",PAPER_JI_VERSION},{"dro_status","technical_failure"},{"error",e.what()},{"model_request_sha256",sha256(request)}});}catch(...){}return 2;}}
