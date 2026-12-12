@@ -1,0 +1,135 @@
+{
+  "train_pool_rows": 15132117,
+  "future_pool_rows": 6298985,
+  "train_pool_count": 1200,
+  "future_pool_count": 1200,
+  "future_count_summary": {
+    "min": 683,
+    "p05": 900.95,
+    "median": 2151.0,
+    "max": 177771
+  },
+  "coarse_candidates": 123,
+  "qualified_candidates": 63,
+  "large_L": 1800,
+  "services": 60,
+  "tiers": 20,
+  "training_duplicates_removed": 25,
+  "future_duplicates_removed": 1,
+  "raw_row_count": 127645027,
+  "example_item": {
+    "factor_id": 0,
+    "class_i": 0,
+    "tier_j": 0,
+    "dm": "MS_37691",
+    "train_n": 1000,
+    "training_pool_n": 192126,
+    "sample_mean": 1.008,
+    "sample_std_ddof0": 0.14810806865258896,
+    "sample_p95": 1.0,
+    "sample_p99": 1.0,
+    "sample_max": 5,
+    "sample_skewness": 22.614748313942734,
+    "cost": 10.383584551577023,
+    "price_noise": 0.921047493079596,
+    "source_rows_location": "sample_provenance.npz source_row[0]",
+    "num_pods": 247
+  },
+  "example_samples": [
+    "3.000000000000000000e+00",
+    "1.000000000000000000e+00",
+    "1.000000000000000000e+00",
+    "1.000000000000000000e+00",
+    "1.000000000000000000e+00"
+  ],
+  "sla": {
+    "ALI3D_15_20_1000_": {
+      "L_safe": 41,
+      "U_cheap": 111,
+      "T_tight": 59,
+      "T_loose": 80
+    },
+    "ALI3D_30_20_1500_": {
+      "L_safe": 72,
+      "U_cheap": 321,
+      "T_tight": 135,
+      "T_loose": 209
+    },
+    "ALI3D_60_20_1800_": {
+      "L_safe": 251,
+      "U_cheap": 665,
+      "T_tight": 355,
+      "T_loose": 479
+    }
+  },
+  "archives": [
+    {
+      "name": "Alibaba_Plan2_3D_Benchmarks_Only_20261211.tar.gz",
+      "bytes": 26150644,
+      "sha256": "f4a9cb1f0a783874e03e429a309488cb6d56053d7a123d8bf4061560cb7de3f6",
+      "member_count": 4214,
+      "first_members": [
+        "benchmarks/ALI3D_15_20_1000_/0_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/0_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/100_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/100_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/101_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/101_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/102_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/102_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/103_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/103_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/104_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/104_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/105_dist.txt",
+        "benchmarks/ALI3D_15_20_1000_/105_sample.txt",
+        "benchmarks/ALI3D_15_20_1000_/106_dist.txt"
+      ],
+      "top_counts": {
+        "benchmarks/ALI3D_15_20_1000_": 604,
+        "benchmarks/ALI3D_30_20_1500_": 1204,
+        "benchmarks/ALI3D_60_20_1800_": 2404,
+        "benchmarks/BENCHMARK_MANIFEST.json": 1,
+        "benchmarks/CASES_ALI3D.json": 1
+      }
+    },
+    {
+      "name": "Alibaba_Plan2_3D_Processed_20261211.tar.gz",
+      "bytes": 532173352,
+      "sha256": "77775e21d5fcd07db859dcda33649a564bec2e21a7936ab073d0d184213c3598",
+      "member_count": 10013,
+      "first_members": [
+        "Alibaba_Plan2_3D_20261211/DATASET_METADATA.json",
+        "Alibaba_Plan2_3D_20261211/metadata/COARSE_TRAINING_CANDIDATES.json",
+        "Alibaba_Plan2_3D_20261211/metadata/FUTURE_GATE_PASSED.json",
+        "Alibaba_Plan2_3D_20261211/metadata/IMPLEMENTATION_NOTES.json",
+        "Alibaba_Plan2_3D_20261211/metadata/mapping_1200.tsv",
+        "Alibaba_Plan2_3D_20261211/metadata/NATIVE_SMOKE.json",
+        "Alibaba_Plan2_3D_20261211/metadata/SCANNER_UNIT_VALIDATION.json",
+        "Alibaba_Plan2_3D_20261211/metadata/SELECTION_FROZEN_3D.json",
+        "Alibaba_Plan2_3D_20261211/metadata/SLA_GUARD_VALIDATION.json",
+        "Alibaba_Plan2_3D_20261211/metadata/SOURCE_BASELINE_POST_VERIFIED.json",
+        "Alibaba_Plan2_3D_20261211/metadata/SOURCE_README_v2022.md",
+        "Alibaba_Plan2_3D_20261211/metadata/STEP0_ENVIRONMENT.json",
+        "Alibaba_Plan2_3D_20261211/metadata/STEP1_SCAN_TRAIN_7SHARDS.json",
+        "Alibaba_Plan2_3D_20261211/metadata/STEP2_POOLS_AND_HOLDOUT.json",
+        "Alibaba_Plan2_3D_20261211/metadata/STEP3_BUILD_AND_SLA.json"
+      ],
+      "top_counts": {
+        "Alibaba_Plan2_3D_20261211/DATASET_METADATA.json": 1,
+        "Alibaba_Plan2_3D_20261211/metadata": 17,
+        "Alibaba_Plan2_3D_20261211/processed": 7873,
+        "Alibaba_Plan2_3D_20261211/README.md": 1,
+        "Alibaba_Plan2_3D_20261211/README_OOS_USAGE.md": 1,
+        "Alibaba_Plan2_3D_20261211/README_数据说明.md": 1,
+        "Alibaba_Plan2_3D_20261211/requirements.txt": 1,
+        "Alibaba_Plan2_3D_20261211/scripts": 13,
+        "Alibaba_Plan2_3D_20261211/SHA256SUMS.json": 1,
+        "Alibaba_Plan2_3D_20261211/交付校验结果.json": 1,
+        "Alibaba_Plan2_3D_20261211/六例规模与容量.csv": 1,
+        "Alibaba_Plan2_3D_20261211/数据索引.csv": 1,
+        "Alibaba_Plan2_3D_20261211/验证本地数据.py": 1
+      }
+    }
+  ]
+}

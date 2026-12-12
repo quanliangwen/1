@@ -1,0 +1,31 @@
+{
+  "status": "PASS_DOCUMENT_DATA_PROVENANCE_AND_VISUAL_QA",
+  "created_utc": "2026-12-12T04:25:55.009633+00:00",
+  "pages": 3,
+  "renderer": "Microsoft Word native PDF export; bundled render_docx.py unavailable because LibreOffice is absent",
+  "all_three_pages_visually_reviewed": true,
+  "document_sha256": "4b4278be27cec5c84b39f4f8527b085719e898f71d5a7340ecd9af13073426b8",
+  "training_archive_files_identical_to_B1_campaign": 2106,
+  "complete_archive_registry_identical_to_B1_evaluation": true,
+  "dataset_registry_sha256": "0f06e8564930b852820338b80d1682cdebb886f2fec97d98e2191bde1f5a400c",
+  "existing_data_assets_verified": {
+    "status": "PASS_EXISTING_FROZEN_DATA_DOWNLOADS",
+    "data_commit": "fee633a7a2a5658251458a596a3741c7a8fec974",
+    "assets": [
+      {
+        "name": "Alibaba_Plan2_3D_Benchmarks_Only_20261211.tar.gz",
+        "bytes": 26150644,
+        "sha256": "f4a9cb1f0a783874e03e429a309488cb6d56053d7a123d8bf4061560cb7de3f6",
+        "download_url": "https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-plan2-3d-20261211/Alibaba_Plan2_3D_Benchmarks_Only_20261211.tar.gz",
+        "verification": "public_full_download_SHA256"
+      },
+      {
+        "name": "Alibaba_Plan2_3D_Processed_20261211.tar.gz",
+        "bytes": 532173352,
+        "sha256": "77775e21d5fcd07db859dcda33649a564bec2e21a7936ab073d0d184213c3598",
+        "download_url": "https://github.com/quanliangwen/1/releases/download/ccmckp-alibaba-plan2-3d-20261211/Alibaba_Plan2_3D_Processed_20261211.tar.gz",
+        "verification": "GitHub_SHA256_digest_size_and_public_three_range_probes"
+      }
+    ]
+  }
+}
