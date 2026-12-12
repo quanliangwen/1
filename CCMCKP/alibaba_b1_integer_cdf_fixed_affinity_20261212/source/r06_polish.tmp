@@ -1,0 +1,87 @@
+void Search::r06_polish(){
+ if(!best){r06["polish_stop_reason"]="no_own_certified_incumbent";return;}
+ const double outer=deadline,outer_phase=phase_deadline;std::unique_ptr<PolishFFT> fft;
+ int callsA=0,callsB=0,rounds=0;std::set<Selection> private_seen;std::vector<Selection> seeds{best->selection};
+ auto prop=[&](){return r06["timing"]["polish_private_proposal"].get<double>();};
+ auto cert=[&](){return r06["timing"]["polish_channelA_native_cdf"].get<double>()+r06["timing"]["polish_channelB_native_cdf"].get<double>();};
+ auto stop=[&](){return remaining()<7||cert()>=150||callsA+callsB>=100;};
+ auto owncost=[&](const Selection&s){return calibrated->exact_cost(s);};
+ auto addhist=[&](const Selection&s,const Selection&anchor,double p,const char* stage){r06_private.push_back({{"selection",s},{"anchor",anchor},{"probability",p},{"stage",stage},{"distance",distance5(s,anchor)}});};
+ auto timed_private=[&](auto work,double cap){const double b=now();phase_deadline=std::min(outer_phase,now()+std::max(.001,std::min(cap,45-prop())));try{work();}catch(const BudgetExpired&){r06["private_partial"]=true;}phase_deadline=outer_phase;r06["timing"]["polish_private_proposal"]=prop()+now()-b;};
+ timed_private([&](){fft=std::make_unique<PolishFFT>(instance.samples,instance.groups,options.capacity);},45);
+ if(!fft){r06["polish_stop_reason"]="private_setup_budget";return;}
+ auto countfb=[&](){int count=0;double level=std::min(fft->probability(best->selection),.99);for(const auto&q:pool)if(q.first!=best->selection&&owncost(q.first)>=owncost(best->selection)&&owncost(q.first)<=owncost(best->selection)*mpq_class(503,500)&&fft->probability(q.first)>=level)++count;return count;};
+ auto certify=[&](const Groups& candidates,bool B,int limit){
+  std::set<Selection> unique(candidates.begin(),candidates.end());auto ordered=cost_order(unique);int used=0;
+  for(const auto&s:ordered){if(stop()||used>=limit||(B&&callsB>=15))break;if(pool.count(s)||decisions.count(s))continue;
+   double probability=0;timed_private([&](){probability=fft->probability(s);},45);
+   if(B){if(s==best->selection||owncost(s)<owncost(best->selection)||owncost(s)>owncost(best->selection)*mpq_class(503,500)||probability<.9898)continue;}
+   else if(owncost(s)>owncost(best->selection)-mpq_class(1,1000000)||probability<.9885)continue;
+   const auto center=best->selection;const double p=best->cost;
+   phase_deadline=std::min(outer_phase,now()+std::max(.001,150-cert()));deadline=std::min(outer,phase_deadline);
+   r06_native(s,B?"R06_polish_B":"R06_polish_A",B?"polish_channelB_native_cdf":"polish_channelA_native_cdf");
+   r06_calls.back()["private_probability"]=probability;r06_calls.back()["incumbent_before_selection"]=center;
+   deadline=outer;phase_deadline=outer_phase;++used;if(B)++callsB;else ++callsA;
+   if(B){int n=0;timed_private([&](){n=countfb();},45);if(n>=4)break;}
+   if(best->cost<p-1e-6)r06["polish_improvements"]=r06.value("polish_improvements",0)+1;
+  }
+ };
+ // One bounded neighborhood scan only. Reserve at least two local MIP rounds.
+ Groups round0;
+ timed_private([&](){
+  std::set<Selection> all=calibrated->generated;all.insert(entropic->generated.begin(),entropic->generated.end());
+  struct Rated{Selection s;double p,c;};std::vector<Rated> ranked;
+  for(const auto&s:all){check_budget();ranked.push_back({s,fft->probability(s),instance.cost_of(s)});}
+  std::stable_sort(ranked.begin(),ranked.end(),[](const Rated&a,const Rated&b){return std::make_tuple(std::abs(a.p-.99),a.c,a.s)<std::make_tuple(std::abs(b.p-.99),b.c,b.s);});
+  for(const auto&q:ranked)if(seeds.size()<4&&std::find(seeds.begin(),seeds.end(),q.s)==seeds.end())seeds.push_back(q.s);
+  for(const auto&x:seeds){auto table=fft->marginals(x);struct Move{int g,j;double dc,dp;};std::vector<Move> cheap,safe;
+   for(int g=0;g<instance.m();++g)for(int j:instance.groups[g])if(j!=x[g]){auto y=x;y[g]=j;
+    double py=table.second[j];addhist(y,x,py,"A_one");private_seen.insert(y);
+    if(owncost(y)<=owncost(best->selection)-mpq_class(1,1000000)&&py>=.9885)round0.push_back(y);
+    Move mv{g,j,instance.costs[j]-instance.costs[x[g]],py-table.first};if(mv.dc<0)cheap.push_back(mv);if(mv.dp>0)safe.push_back(mv);
+   }
+   std::stable_sort(cheap.begin(),cheap.end(),[](const Move&a,const Move&b){return std::tie(a.dc,a.g,a.j)<std::tie(b.dc,b.g,b.j);});
+   std::stable_sort(safe.begin(),safe.end(),[](const Move&a,const Move&b){return std::make_tuple(-a.dp,a.dc,a.g,a.j)<std::make_tuple(-b.dp,b.dc,b.g,b.j);});
+   if(cheap.size()>20)cheap.resize(20);if(safe.size()>25)safe.resize(25);int pairs=0;
+   for(const auto&a:cheap)for(const auto&b:safe)if(a.g!=b.g&&pairs<40){auto y=x;y[a.g]=a.j;y[b.g]=b.j;if(!private_seen.insert(y).second)continue;++pairs;check_budget();double py=fft->probability(y);addhist(y,x,py,"A_two");if(py>=.9885&&owncost(y)<=owncost(best->selection)-mpq_class(1,1000000))round0.push_back(y);}
+  }
+ },std::max(.001,15-prop()));
+ r06["seeds"]=seeds;int beforeA=callsA;certify(round0,false,15);r06["round0_native_calls"]=callsA-beforeA;
+ // Mandatory first two rounds even if round0 or round1 had no admitted vector.
+ for(int k=0;k<3&&!stop()&&prop()<43;++k){
+  Groups found;bool productive=false;Json task;Selection anchor=best->selection;
+  timed_private([&](){
+   auto p=fft->marginals(anchor);Vector risk(instance.n()),trust(instance.n());for(int j=0;j<instance.n();++j)risk[j]=p.first-p.second[j];for(int j:anchor)trust[j]=1;
+   auto cap=owncost(anchor)-mpq_class(1,1000000);
+   std::vector<LinearRow> rows{{risk,-std::numeric_limits<double>::infinity(),p.first-.9890},{trust,double(instance.m()-5),double(instance.m()-1)},{instance.costs,-std::numeric_limits<double>::infinity(),BudgetRO::outward(cap,false)}};
+   for(const auto&q:r06_calls)if(q["stage"].get<std::string>().find("polish_")==0){auto s=q["selection"].get<Selection>();Vector ng(instance.n());for(int j:s)ng[j]=1;rows.push_back({ng,-std::numeric_limits<double>::infinity(),double(instance.m()-1)});}
+   Json log;auto raw=calibration_solver->solve(instance.costs,rows,std::min(2.,budget_left()),15,.02,log);++rounds;
+   task={{"kind","A"},{"anchor",anchor},{"anchor_probability",p.first},{"risk",risk},{"rhs",p.first-.9890},{"cost_lower",nullptr},{"cost_upper_exact",cap.get_str()},{"radius_min",1},{"radius_max",5},{"solver",log},{"returned",Json::array()}};
+   for(const auto&s:raw){check_budget();double lhs=0;for(int j:s)lhs+=risk[j];int d=distance5(s,anchor);if(d<1||d>5||owncost(s)>cap||lhs>p.first-.9890+1e-8)continue;
+    double py=fft->probability(s);addhist(s,anchor,py,"A_local_MCKP");task["returned"].push_back(s);if(py>=.9885){found.push_back(s);productive=true;}}
+  },45);if(!task.is_null())r06_mips.push_back(task);certify(found,false,10);
+  if(k>=1&&!productive)break;
+ }
+ r06["local_mckp_rounds_executed"]=rounds;
+ // Fallback-only local MIP enumerates a bounded pool, never claims complete enumeration.
+ int nfb=0;timed_private([&](){nfb=countfb();},45);
+ if(nfb<4&&!stop()&&prop()<43){
+  Groups candidates;Json task;Selection anchor=best->selection;int generated=0;
+  timed_private([&](){
+   auto p=fft->marginals(anchor);Vector risk(instance.n()),trust(instance.n());for(int j=0;j<instance.n();++j)risk[j]=p.first-p.second[j];for(int j:anchor)trust[j]=1;
+   auto lo=owncost(anchor),hi=mpq_class(lo*mpq_class(503,500));
+   for(int g=0;g<instance.m();++g)for(int j:instance.groups[g])if(j!=anchor[g]){auto s=anchor;s[g]=j;double py=p.second[j];addhist(s,anchor,py,"B_one");if(owncost(s)>=lo&&owncost(s)<=hi&&py>=.9895)candidates.push_back(s);}
+   std::vector<LinearRow> rows{{risk,-std::numeric_limits<double>::infinity(),p.first-.9900},{trust,double(instance.m()-3),double(instance.m()-1)},{instance.costs,BudgetRO::outward(lo,true),BudgetRO::outward(hi,false)}};
+   for(const auto&q:pool){Vector ng(instance.n());for(int j:q.first)ng[j]=1;rows.push_back({ng,-std::numeric_limits<double>::infinity(),double(instance.m()-1)});}
+   Json log;auto raw=calibration_solver->solve(instance.costs,rows,std::min(2.,budget_left()),25,.02,log);
+   task={{"kind","B"},{"anchor",anchor},{"anchor_probability",p.first},{"risk",risk},{"rhs",p.first-.9900},{"cost_lower",lo.get_str()},{"cost_upper_exact",hi.get_str()},{"radius_min",1},{"radius_max",3},{"solver",log},{"returned",Json::array()}};
+   for(const auto&s:raw){check_budget();double lhs=0;for(int j:s)lhs+=risk[j];int d=distance5(s,anchor);if(d<1||d>3||owncost(s)<lo||owncost(s)>hi||lhs>p.first-.99+1e-8)continue;
+    double py=fft->probability(s);addhist(s,anchor,py,"B_local_MCKP");task["returned"].push_back(s);++generated;if(py>=.9898)candidates.push_back(s);}
+  },45);if(!task.is_null())r06_mips.push_back(task);r06["channelB_mip_candidates_generated"]=generated;certify(candidates,true,15);
+ }
+ timed_private([&](){nfb=countfb();r06["private_best_probability"]=fft->probability(best->selection);},45);
+ r06["channelB_certified_in_band_count"]=nfb;r06["channelA_cdf_calls"]=callsA;r06["channelB_cdf_calls"]=callsB;
+ r06["private_FFT_seconds"]=fft->seconds;r06["polish_stop_reason"]=stop()?"certification_or_shared_budget":prop()>=45?"private_budget":"operators_completed_or_converged";
+ Json ladder=Json::array();for(const auto&s:cost_order([&](){std::set<Selection>x;for(const auto&q:pool)x.insert(q.first);return x;}())){if(ladder.size()>=5)break;auto&q=pool.at(s);double py=0;timed_private([&](){py=fft->probability(s);},45);ladder.push_back({{"selection",s},{"cost",q.cost},{"private_fft_prob",py},{"native_cdf_lb",q.certificate.probability()},{"source",q.source}});}r06["ladder_private_snapshot"]=ladder;
+ deadline=outer;phase_deadline=outer_phase;
+}

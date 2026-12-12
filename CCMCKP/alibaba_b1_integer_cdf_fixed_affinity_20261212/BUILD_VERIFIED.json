@@ -1,0 +1,24 @@
+{
+  "status": "PASS_BUILD_AND_INTEGER_LATTICE_UNITS",
+  "version": "B1_v2_4_Eval_FFT_CDF_NoSubCap_IntLattice_FeasFirst",
+  "binary_sha256": "2eafaec77d9aa2374e10efbd9e20097693d970f0ce3df23a961ee0eea5f87f1f",
+  "parent_binary_sha256": "a176903559611a552d6a2e60dad33800ac4e5c2b9f0d51942faf43be496eba19",
+  "all_parent_source_hashes_match": true,
+  "source_files": 99,
+  "changed": [
+    "be_ro_search.cpp",
+    "evaluation.cpp",
+    "evaluation.hpp",
+    "main.cpp",
+    "search.cpp"
+  ],
+  "unit": {
+    "status": "PASS",
+    "cases": 8,
+    "strict_endpoint": true,
+    "fractional_capacity": true,
+    "exact_099_equality": true,
+    "unsupported_fallback": true,
+    "budget_interrupt": true
+  }
+}

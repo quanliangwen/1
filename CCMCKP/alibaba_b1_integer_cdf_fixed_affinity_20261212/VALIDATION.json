@@ -1,0 +1,68 @@
+{
+  "status": "PASS_FIXED_AFFINITY_AB_ACCOUNTING_AND_EXACT_PROBABILITIES",
+  "registered": 60,
+  "valid": {
+    "original": 3,
+    "repaired": 30
+  },
+  "over_600_count": 0,
+  "binary_sha256": {
+    "original": "a176903559611a552d6a2e60dad33800ac4e5c2b9f0d51942faf43be496eba19",
+    "repaired": "2eafaec77d9aa2374e10efbd9e20097693d970f0ce3df23a961ee0eea5f87f1f"
+  },
+  "threshold": "99/100 unchanged",
+  "wall_limit_seconds": 600,
+  "event": "sum<T unchanged",
+  "all_solutions_frozen_before_future": true,
+  "all_source_pins_verified": 134,
+  "all_input_pins_verified": 1204,
+  "representative_independent_DP": [
+    {
+      "identity": "historical_i06_r01",
+      "window": "training",
+      "independent_exact_DP": true
+    },
+    {
+      "identity": "historical_i06_r01",
+      "window": "future",
+      "independent_exact_DP": true
+    },
+    {
+      "identity": "original_r10",
+      "window": "training",
+      "independent_exact_DP": true
+    },
+    {
+      "identity": "original_r10",
+      "window": "future",
+      "independent_exact_DP": true
+    },
+    {
+      "identity": "repaired_r01",
+      "window": "training",
+      "independent_exact_DP": true
+    },
+    {
+      "identity": "repaired_r01",
+      "window": "future",
+      "independent_exact_DP": true
+    }
+  ],
+  "resources": {
+    "isolation": "NON_EXCLUSIVE_FIXED_CPU_AFFINITY",
+    "workers": 30,
+    "threads": 1,
+    "distinct_physical_cores": 30,
+    "affinity_violations": 0,
+    "paired_order_balanced": true,
+    "telemetry_samples": 331,
+    "minimum_available_GiB": 72.2148666381836,
+    "maximum_own_tree_RSS_GiB": 63.10390853881836,
+    "maximum_active": 30,
+    "mean_selected_logical_CPU_busy": 0.9982460332152535,
+    "audit_overlaps_search": false,
+    "exclusive_physical_CPU_reservation": false
+  },
+  "failed_runs_retained": true,
+  "no_retries": true
+}

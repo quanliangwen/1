@@ -1,0 +1,10 @@
+void Search::r06_save_fields(Json& data){
+ if(options.search_flow!="quality_dual_gated")return;
+ Json cert=Json::array();for(const auto&q:pool)cert.push_back(q.second.json());
+ r06["certified_pool"]=cert;Json ladder=Json::array();for(const auto&s:cost_order([&]{std::set<Selection>x;for(const auto&q:pool)x.insert(q.first);return x;}())){
+  if(ladder.size()==5)break;const auto&q=pool.at(s);ladder.push_back({{"selection",s},{"cost",q.cost},{"native_cdf_prob",q.certificate.probability()},{"source",q.source}});}
+ r06["low_cost_certified_ladder_top5"]=ladder;r06["final_best_internal_cost"]=best?Json(best->cost):Json(nullptr);
+ data["config"]["LSS_reserve_seconds"]=std::min(120.,options.seconds*.3);data["r06_stage_milestones"]=r06;
+ data["R06_model"]=r06;data["r06_cert_funnel"]=r06;data["r06_native_calls"]=r06_calls;data["r06_private_history"]=r06_private;data["r06_local_MIP"]=r06_mips;data["r06_timing_breakdown_sec"]=r06["timing"];
+}
+}

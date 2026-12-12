@@ -1,0 +1,184 @@
+--- a/be_ro_search.cpp
++++ b/be_ro_search.cpp
+@@ -22,9 +22,9 @@
+  std::set<Selection>tried;
+  struct Entry{Selection s;mpq_class omega,lambda;std::string kind,metric;Json proof;double score;Json origins;};
+  std::map<Selection,Entry>archive;
+- be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"subproblem_wall_cap_policy","global_remaining_only"},{"revision","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-Eval-FFT-CDF-only"},
++ be_ro_log={{"model","BE_RO_Pure_B1_v2"},{"subproblem_wall_cap_policy","global_remaining_only"},{"revision","B1_v2_4_Eval_FFT_CDF_NoSubCap_IntLattice_FeasFirst"},{"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap_IntLattice_FeasFirst"},{"dispersion_mode","dual_sym_sumfwd"},{"theta_sum",forward.theta_sum},{"forward_dispersion",forward.metadata},{"ro_sweeps",Json::array()},{"adaptive_lambda_config",lam_cfg.json()},{"lambda_batches",Json::array()},{"certification_frames",Json::array()},{"stage2_enabled",false},{"implementation_revision","B1-v2.4-IntLattice-FeasibilityFirst"},
+   {"global_time_limit_sec",options.seconds},{"lss_tail_reserve_sec",0.},{"io_tail_reserve_sec",B1FinalBudget::tail(options.seconds)},{"eval_mode","fft_plus_exact_cdf_only"},{"lss_called",false},
+-  {"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
++  {"feasibility_first_calls",0},{"certification_schedule","own_archive_fft_desc_then_original_cost_tiers"},{"integer_lattice_exact_CDF",true},{"stage1_anchor_calls",0},{"stage1_tier1_calls",0},{"stage1_tier2_calls",0},
+   {"stage1_safe_anchor_certified",false},{"stage1_safe_anchor_cost",nullptr},
+   {"shortlist_safe_anchor_protected",false},{"global_coarse_retained",true},
+   {"top1_choice_only",true},{"local_bisection_monotonicity_guarantee",false},
+@@ -98,7 +98,7 @@
+   if(!a.proof["robust_feasible"].get<bool>())throw std::logic_error("Missing RO witness");
+   tried.insert(s);const auto end=begin+cap;const int oldcalls=oracle.calls;const double oldseconds=oracle.seconds;
+   const double before_eps=epsilon;
+-  const char*counter=tier=="anchor"?"stage1_anchor_calls":tier=="tier1_ge_099"?"stage1_tier1_calls":"stage1_tier2_calls";
++  const char*counter=tier=="feasibility_first"?"feasibility_first_calls":tier=="anchor"?"stage1_anchor_calls":tier=="tier1_ge_099"?"stage1_tier1_calls":"stage1_tier2_calls";
+   be_ro_log[counter]=be_ro_log[counter].get<int>()+1;
+   auto child=isolated_native(end,[&](){
+    // Refinement uses remaining GLOBAL budget. The unchanged native body is
+@@ -120,7 +120,7 @@
+   if(!child.timeout){auto&z=child.payload;c["state"]=z["state"];c["expired"]=z["expired"];
+    oracle.calls+=z["calls_delta"].get<int>();oracle.seconds+=z["seconds_delta"].get<double>();
+    if(z.contains("certificate")){auto q=z["certificate"];c["certificate"]=q;
+-    Certificate proof{mpz_class(q["lower_numerator"].get<std::string>()),mpz_class(q["upper_numerator"].get<std::string>()),mpz_class(q["denominator"].get<std::string>()),q["bins"].get<int>(),q["certificate_seconds"].get<double>()};
++    Certificate proof{mpz_class(q["lower_numerator"].get<std::string>()),mpz_class(q["upper_numerator"].get<std::string>()),mpz_class(q["denominator"].get<std::string>()),q["bins"].get<int>(),q["certificate_seconds"].get<double>(),q.value("method",std::string("exact_integer_upward_grid_count")),q.value("integer_cutoff_exclusive",std::string())};
+     if(z["state"]=="accepted"){accept(s,"BE_RO_Pure",proof);epsilon=std::max({epsilon,B1_MIN_EPS,.99-a.score});}
+     else if(z["state"]=="infeasible"){infeasible_proofs.insert_or_assign(s,proof);decisions[s]=proof.probability();}
+    }
+@@ -133,6 +133,22 @@
+   const auto fi=be_ro_log["certification_frames"].size();
+   be_ro_log["certification_frames"].push_back({{"round",round},{"query_count",be_ro_log["queries"].size()},
+    {"archive",all},{"anchor_trials",Json::array()},{"native_begin",be_ro_log["native_calls"].size()},{"complete",false}});
++  // Own-archive feasibility initialization. The FFT score orders proposals;
++  // only an exact CDF certificate can enter the incumbent pool.
++  be_ro_log["certification_frames"][fi]["feasibility_first_attempts"]=Json::array();
++  if(pool.empty()){
++   Groups seed_order=all;
++   std::sort(seed_order.begin(),seed_order.end(),[&](const Selection&a,const Selection&b){
++    if(p.at(a)!=p.at(b))return p.at(a)>p.at(b);
++    const auto ca=b1_exact_cost(instance,a),cb=b1_exact_cost(instance,b);
++    if(ca!=cb)return ca<cb;return a<b;
++   });
++   for(const auto&s:seed_order){
++    check_budget();if(tried.count(s))continue;
++    be_ro_log["certification_frames"][fi]["feasibility_first_attempts"].push_back(s);
++    certify(s,"feasibility_first",fi);if(pool.count(s))break;
++   }
++  }
+   for(const auto&tier:{std::string("tier1_ge_099"),std::string("tier2_band")}){
+    for(const auto&s:all){check_budget();if(tried.count(s)||pool.count(s))continue;const auto&a=archive.at(s);
+     if(tier=="tier1_ge_099"?a.score<.99:!(a.score<.99&&a.score>=.99-epsilon))continue;
+@@ -261,7 +277,7 @@
+ void Search::be_ro_save_fields(Json&data){
+  if(options.search_flow!="be_ro_pure")return;
+  be_ro_log["certified_pool"]=Json::array();for(const auto&q:pool)be_ro_log["certified_pool"].push_back(q.second.json());
+- data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF_NoSubCap";
++ data["BE_RO_model"]=be_ro_log;data["subproblem_wall_cap_policy"]="global_remaining_only";data["algorithm_version"]="B1_v2_4_Eval_FFT_CDF_NoSubCap_IntLattice_FeasFirst";
+  for(const char*n:{"dispersion_mode","theta_sum","ro_sweeps","forward_dispersion"})data[n]=be_ro_log.at(n);
+  const auto cfg=be_ro_log.at("adaptive_lambda_config");
+  for(const char*n:{"lambda_rel_tol","sigma_min","sigma_max","adaptive_n_lambda_raw","adaptive_n_lambda"})data[n]=cfg.at(n);data["eval_mode"]="fft_plus_exact_cdf_only";data["lss_called"]=false;data["io_tail_reserve_sec"]=B1FinalBudget::tail(options.seconds);data["config"]["LSS_reserve_seconds"]=0.;data["config"]["search_launch_deadline_seconds"]=B1FinalBudget::search_end(options.seconds);
+--- a/evaluation.cpp
++++ b/evaluation.cpp
+@@ -53,8 +53,13 @@
+         {"upper_numerator", upper.get_str()}, {"denominator", denominator.get_str()},
+         {"lower", probability()}, {"upper", ratio(upper, denominator)}, {"accepted", accepted()},
+         {"infeasible", infeasible()}, {"search_threshold", "99/100"}, {"all_original_samples", true},
+-        {"strict_event", "sum<T"}, {"method", "exact_integer_upward_grid_count"},
++        {"strict_event", "sum<T"}, {"method", method},
+         {"bins", bins}, {"certificate_seconds", seconds}};
++    if (method == "exact_integer_lattice_dp") {
++        result["lattice_unit"] = "1";
++        result["integer_cutoff_exclusive"] = lattice_cutoff_exclusive;
++        result["point_certificate"] = true;
++    }
+     return result;
+ }
+ 
+@@ -136,6 +141,48 @@
+     }
+     if (numerator > denominator) throw std::logic_error("Invalid exact count");
+     return {numerator, denominator};
++}
++
++// Exact unit-lattice convolution. The event for integer sums and rational T
++// is S < ceil(T). No quantization, resampling, tolerance, or threshold change.
++std::optional<Certificate> ExactOracle::certify_integer_lattice(const Selection& s) {
++    check_budget(); const double begin = now();
++    mpz_class cutoff;
++    mpz_cdiv_q(cutoff.get_mpz_t(), capacity.get_num_mpz_t(), capacity.get_den_mpz_t());
++    // A deterministic allocation guard; unsupported geometry uses the original
++    // safe quantization path. It never converts unknown into infeasible.
++    if (cutoff <= 0 || cutoff > 1048576) return std::nullopt;
++    const int limit = static_cast<int>(cutoff.get_ui());
++    mpz_class denominator = 1;
++    std::vector<std::map<int, unsigned long>> histograms;
++    for (int j : s) {
++        check_budget(); std::map<int, unsigned long> histogram;
++        for (const auto& token : instance.decimals.at(j)) {
++            const auto value = decimal(token);
++            if (value.get_den() != 1 || value < 0) return std::nullopt;
++            if (value < cutoff) ++histogram[static_cast<int>(value.get_num().get_ui())];
++        }
++        denominator *= static_cast<unsigned long>(instance.decimals.at(j).size());
++        histograms.push_back(std::move(histogram));
++    }
++    std::vector<mpz_class> dp(limit); dp[0] = 1;
++    for (const auto& histogram : histograms) {
++        check_budget(); std::vector<mpz_class> next(limit);
++        for (const auto& atom : histogram) {
++            check_budget();
++            for (int k = 0; k < limit - atom.first; ++k) {
++                if ((k & 4095) == 0) check_budget();
++                if (dp[k] != 0) mpz_addmul_ui(next[k+atom.first].get_mpz_t(), dp[k].get_mpz_t(), atom.second);
++            }
++        }
++        dp.swap(next);
++    }
++    mpz_class numerator = 0;
++    for (const auto& count : dp) numerator += count;
++    if (numerator < 0 || numerator > denominator) throw std::logic_error("Invalid lattice count");
++    const double elapsed = now() - begin; ++calls; seconds += elapsed;
++    return Certificate{numerator, numerator, denominator, 0, elapsed,
++        "exact_integer_lattice_dp", cutoff.get_str()};
+ }
+ 
+ Certificate ExactOracle::certify(const Selection& s, int bins) {
+--- a/evaluation.hpp
++++ b/evaluation.hpp
+@@ -3,6 +3,7 @@
+ #include "rng.hpp"
+ #include <gmpxx.h>
+ #include <map>
++#include <optional>
+ 
+ namespace s10 {
+ mpq_class rational_decimal(std::string value);
+@@ -11,6 +12,8 @@
+     mpz_class lower, upper, denominator;
+     int bins = 0;
+     double seconds = 0;
++    std::string method = "exact_integer_upward_grid_count";
++    std::string lattice_cutoff_exclusive;
+     bool accepted() const { return lower * 100 >= denominator * 99; }
+     bool infeasible() const { return upper * 100 < denominator * 99; }
+     double probability() const;
+@@ -23,6 +26,7 @@
+     const Selection& quantized(int item, int bins, bool up);
+     std::pair<mpz_class, mpz_class> count(const Selection& selection, int bins, bool up);
+     Certificate certify(const Selection& selection, int bins);
++    std::optional<Certificate> certify_integer_lattice(const Selection& selection);
+     int calls = 0;
+     double seconds = 0;
+ private:
+--- a/main.cpp
++++ b/main.cpp
+@@ -196,7 +196,7 @@
+             if(mpz_class(cert.at("lower_numerator").get<std::string>())*100 < mpz_class(cert.at("denominator").get<std::string>())*99)
+                 throw std::logic_error("Exact CDF final invariant violated");
+             Json result={{"schema","B1_FFT_CDF_only_v1"},{"status","completed"},{"valid",true},
+-                {"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap"},{"subproblem_wall_cap_policy","global_remaining_only"},{"eval_mode","fft_plus_exact_cdf_only"},
++                {"algorithm_version","B1_v2_4_Eval_FFT_CDF_NoSubCap_IntLattice_FeasFirst"},{"subproblem_wall_cap_policy","global_remaining_only"},{"eval_mode","fft_plus_exact_cdf_only"},
+                 {"lss_called",false},{"lss_evaluation_calls",0},{"LSS_finalization_seconds",0.},
+                 {"acceptance_evaluator","exact_integer_CDF"},{"acceptance_threshold",.99},{"final_lss_enforced",false},
+                 {"certificate_scope","nominal_empirical_product_probability"},{"real_probability_reporting",false},
+--- a/search.cpp
++++ b/search.cpp
+@@ -178,6 +178,13 @@
+     if (remaining() < 5) return 0;
+     if (auto it = decisions.find(s); it != decisions.end()) return it->second;
+     if(transport&&transport->excludes(s,source))return decisions[s]=0; // exclusion sentinel, never a probability estimate
++    if (const auto c = search_oracle().certify_integer_lattice(s)) {
++        if (c->accepted()) return accept(s, source, *c);
++        if (!c->infeasible()) throw std::logic_error("Lattice point certificate must decide");
++        infeasible_proofs.insert_or_assign(s, *c);
++        if (transport) transport->add_native(s, *c);
++        return decisions[s] = c->probability();
++    }
+     for (int bins : {1024, 4096, 16384, 65536, 262144, 1048576}) {
+         if (remaining() < 5 || (bins >= 262144 && remaining() < 45)) break;
+         const auto [lo, hi] = float_bounds(s, bins);
