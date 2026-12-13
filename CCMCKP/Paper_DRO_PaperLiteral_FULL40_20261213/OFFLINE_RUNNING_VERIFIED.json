@@ -1,0 +1,163 @@
+{
+  "status": "OFFLINE_RUNNING_VERIFIED",
+  "checked_utc": "2026-12-13T03:34:53.646919+00:00",
+  "root": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_paper_literal_full40_20261213",
+  "campaign": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_paper_literal_full40_20261213/full40_20261213",
+  "protocol_sha256": "11dceb567551bca711a26f8eba308b9b474dc29f7a169d910178e7e383cf8ad1",
+  "launch": {
+    "utc": "2026-12-13T03:34:24.357990+00:00",
+    "pid": 654970,
+    "protocol_sha256": "11dceb567551bca711a26f8eba308b9b474dc29f7a169d910178e7e383cf8ad1",
+    "offline": true,
+    "total_runs": 1200
+  },
+  "state": {
+    "utc": "2026-12-13T03:34:44.674699+00:00",
+    "pid": 654970,
+    "completed": 15,
+    "active": 18,
+    "auditing": 0,
+    "pending": 1167,
+    "valid": 1,
+    "scientific_failures": 14,
+    "technical_errors": 0,
+    "budget_guard_failures": 0,
+    "peak_active": 18,
+    "available_GiB": 111.38638687133789,
+    "disk_free_GiB": 67.4876823425293,
+    "all_cases_authorized_no_quality_gate": true,
+    "stop_requested": false,
+    "active_identities": [
+      "paper_literal/i09_r01",
+      "paper_literal/i10_r01",
+      "paper_literal/i11_r01",
+      "paper_literal/i12_r01",
+      "paper_literal/i13_r01",
+      "paper_literal/i14_r01",
+      "paper_literal/i15_r01",
+      "paper_literal/i16_r01",
+      "paper_literal/i17_r01",
+      "paper_literal/i18_r01",
+      "paper_literal/i19_r01",
+      "paper_literal/i20_r01",
+      "paper_literal/i28_r01",
+      "paper_literal/i29_r01",
+      "paper_literal/i30_r01",
+      "paper_literal/i31_r01",
+      "paper_literal/i32_r01",
+      "paper_literal/i33_r01"
+    ]
+  },
+  "controller": {
+    "pid": 654970,
+    "ppid": 1,
+    "session": 654970,
+    "tty": 0,
+    "stdin": "/dev/null",
+    "stdout": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_paper_literal_full40_20261213/full40_20261213/controller.log",
+    "stderr": "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_paper_literal_full40_20261213/full40_20261213/controller.log",
+    "cmdline": [
+      "python3",
+      "-u",
+      "/home/junhao/quan/parallel_test_solver/CCMKCP/work/paper_dro_paper_literal_full40_20261213/controller.py"
+    ]
+  },
+  "unique_controller": true,
+  "live_original_paper_literal_workers": 18,
+  "completed_audited_at_check": 16,
+  "first_completed": [
+    {
+      "identity": "i01_r01",
+      "rc": 1,
+      "whole_seconds": 0.2184038379928097,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i02_r01",
+      "rc": 1,
+      "whole_seconds": 0.17230158299207687,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i03_r01",
+      "rc": 1,
+      "whole_seconds": 0.5245171869755723,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i04_r01",
+      "rc": 1,
+      "whole_seconds": 0.3111029190476984,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i05_r01",
+      "rc": 1,
+      "whole_seconds": 0.652154904033523,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i06_r01",
+      "rc": 1,
+      "whole_seconds": 1.2312567809713073,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i07_r01",
+      "rc": 1,
+      "whole_seconds": 4.552896459994372,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i08_r01",
+      "rc": 1,
+      "whole_seconds": 19.87370842898963,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i21_r01",
+      "rc": 1,
+      "whole_seconds": 0.12261032604146749,
+      "valid": false,
+      "scientific_failure": "dro_milp_infeasible",
+      "audit_errors": [],
+      "clock_hard_killed": false
+    },
+    {
+      "identity": "i22_r01",
+      "rc": 0,
+      "whole_seconds": 0.13304320501629263,
+      "valid": true,
+      "scientific_failure": null,
+      "audit_errors": [],
+      "clock_hard_killed": false
+    }
+  ],
+  "all1200_authorized_no_quality_gate": true,
+  "existing_successful_validation_reused_same_source_and_binary": true,
+  "controller_log_tail": ""
+}
