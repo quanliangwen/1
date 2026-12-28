@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pin Bar 研究台 · A 股五日收益</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142c3c;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--ink:#142c3c;--muted:#506778;--line:#dfe7ea;--teal:#007768;--purple:#6555a2;--up:#c64e37;--down:#087967}
+main,header>div{width:min(1180px,94%);margin:auto}header{background:#112e40;color:white}header>div,.row,.tabs,.key,nav,.controls{display:flex;align-items:center;gap:12px}header>div,.row{justify-content:space-between;flex-wrap:wrap}header>div{min-height:75px;padding:12px 0}header b{font-size:21px;letter-spacing:.4px}header span{font-size:13px;color:#c1d3dc}nav{gap:25px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cfdbdf;border-radius:7px;padding:7px 13px;cursor:pointer}button:hover,select:hover,input:hover{border-color:var(--teal)}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #62bbc4}header button{color:white;border-color:#597281;background:transparent;font-size:14px}header button:hover{background:#264b61}main{padding:22px 0 34px}.tabs{gap:25px}.tabs button{font-size:17px;padding:10px 0;border:0;border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent}.tabs .on{color:var(--teal);border-color:var(--teal);font-weight:700}.top{border-bottom:1px solid #d6e0e4;margin-bottom:24px}.controls{flex-wrap:wrap;gap:8px}.tabs,.controls{max-width:100%}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4}h1 small{font-size:15px;color:var(--muted);font-weight:500;margin-left:9px}h2{font-size:18px}h3{font-size:16px;margin:17px 0 5px}p,.sub,footer{color:var(--muted);font-size:14px}.sub{margin-top:4px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0}.grid{display:grid;grid-template-columns: .94fr 1.35fr;gap:17px;margin:17px 0}.key{gap:7px}.tag{border-radius:5px;background:#e4f4ef;color:var(--teal);padding:3px 8px;font-size:13px;white-space:nowrap}.purple{color:var(--purple);background:#f1eefa}.segments{display:flex;background:#e5ebed;padding:4px;border-radius:9px;gap:3px}.segments button{background:none;border:0;padding:6px 14px;font-size:14px;color:var(--muted)}.segments .on{background:white;color:var(--teal);font-weight:700;box-shadow:0 1px 4px #17394020}.strong{color:var(--teal)}.big{font-size:43px;font-weight:650;letter-spacing:-1px;line-height:1.3}.mainval{display:flex;align-items:baseline;gap:13px;margin:9px 0 14px;flex-wrap:wrap}.bar{height:10px;border-radius:4px;background:#ecf1f3;position:relative;margin:5px 0 11px}.bar i{display:block;height:100%;border-radius:4px;background:var(--teal)}.bar:after{content:"";position:absolute;left:50%;height:16px;top:-3px;border-left:1px dashed #254656}.measure{display:flex;justify-content:space-between;font-size:14px;gap:5px}.note{font-size:14px;line-height:1.75;padding-top:10px}.metrics{display:flex;margin:14px 0;gap:17px;flex-wrap:wrap}.metrics div{flex:1;min-width:97px}.metrics div+div{border-left:1px solid var(--line);padding-left:17px}.metrics span{color:var(--muted);display:block;font-size:13px}.metrics b{font-size:23px}.positive{color:var(--up)}.negative{color:var(--down)}.chart{width:100%;display:block;overflow:visible}.legend{font-size:13px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 6px 0 12px}.hint{background:#f1f6f7;padding:8px 12px;font-size:13px;border-radius:6px;color:#385669;margin-top:8px;min-height:36px}.band{padding:15px 22px;background:#e2f1ef;color:#174e4d;margin:0 0 17px;border-left:4px solid var(--teal);border-radius:5px;font-size:15px}.band b{margin-right:8px}.tablewrap{overflow:auto;margin-top:13px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}th{background:#f1f5f6;font-weight:500;color:var(--muted)}th,td{padding:9px 13px;border-bottom:1px solid #e7edef}td:first-child,th:first-child{text-align:left}tr:hover td{background:#f6f9f9}td svg{vertical-align:middle;margin-right:7px}.plain{border:0;padding:0;background:none;color:#096c70;font-weight:600}.plain:hover{text-decoration:underline}.pagination{margin-top:14px;font-size:14px;color:var(--muted)}.pagination button{padding:5px 11px}.hidden,[hidden]{display:none!important}footer{margin:20px 0;line-height:1.9}input{cursor:text;min-width:0;width:225px}#searchbox{position:relative;margin-bottom:6px}#hits{position:absolute;top:100%;right:0;background:white;z-index:4;box-shadow:0 8px 22px #152c4324;width:100%;border-radius:6px;max-height:330px;overflow:auto}#hits button{width:100%;border:0;text-align:left;font-size:14px}.date{min-width:156px}.feature{margin:17px 0}.statline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}dialog{border:none;border-radius:15px;max-width:min(660px,94%);color:var(--ink);padding:26px}dialog::backdrop{background:#10263577}dialog p{margin:6px 0}a{color:var(--teal)}.chart g{cursor:pointer}.chart g:hover .hover{fill:#164b6610}.chart text{fill:#526b7d;font:13px "Segoe UI","Microsoft YaHei",sans-serif}.chart .bold{font-weight:700;fill:var(--ink)}.chart .axis{stroke:#dce5e8;stroke-dasharray:3 4}.chart .zero{stroke:#8c9da7}.small{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.top{align-items:start}.top .tabs{flex-shrink:0}.panel{padding:16px}header nav span{display:none}.key b{font-size:18px}main{padding-top:10px}.metrics b{font-size:21px}.chart text{font-size:15px}.metrics{gap:6px}.metrics div{min-width:83px}.metrics div+div{padding-left:9px}h1{font-size:25px}.big{font-size:37px}.segments button{padding:6px 12px}header>div{min-height:60px}.controls{gap:6px}#searchbox,#searchbox input{width:100%}.top{margin-bottom:17px}.band{padding:12px}.date{min-width:135px}td,th{padding:8px}.panel h2{font-size:17px}.grid{gap:12px}.tabs button{font-size:16px}}
+@media print{header{background:white;color:#153245}header button,#searchbox,.pagination,.plain+button,#export,.tabs button:not(.on){display:none}.panel,.band{break-inside:avoid}main{width:100%}.grid{grid-template-columns:1fr 1.3fr}.tablewrap{overflow:visible}*{print-color-adjust:exact}body{font-size:13px}}
+</style>
+<header><div><div class="key"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path stroke="#77ded0" stroke-width="2" d="M6 7v20M16 2v26M26 8v22"/><path stroke="#77ded0" stroke-width="7" d="M6 12v7M16 5v6M26 17v9"/></svg><b>Pin Bar 研究台</b></div><nav><span id="span"></span><button onclick="$('rules').showModal()">识别与计算规则</button></nav></div></header>
+<main>
+<div class="row top"><div class="tabs"><button id="single" onclick="switchTo(false)">个股五日收益</button><button id="market" onclick="switchTo(true)">每日股票清单</button></div><div id="searchbox"><input id="query" autocomplete="off" placeholder="查股票代码或简称" aria-label="查股票代码或简称"><div id="hits"></div></div><div class="controls" id="dates"><button id="prev" onclick="chooseDay(day-1)" aria-label="上个交易日">‹</button><select class="date" id="date" aria-label="选择交易日"></select><button id="next" onclick="chooseDay(day+1)" aria-label="下个交易日">›</button></div></div>
+<div class="row"><div><h1 id="headline"></h1><p id="deck" class="sub"></p></div><div class="segments" id="modes"><button data-k="2">全部信号</button><button data-k="1">长下影</button><button data-k="-1">长上影</button></div></div>
+<section id="stockview"><div class="grid">
+<div class="panel"><h2>五日上涨概率</h2><div id="rates"></div></div>
+<div class="panel"><div class="row"><h2>每次信号的五日收益</h2><span class="legend"><i class="dot" style="background:var(--up)"></i>上涨<i class="dot" style="background:var(--down)"></i>下跌</span></div><div id="values" class="metrics"></div><div id="bars"></div><div class="hint" id="tip"></div></div>
+</div><div class="band" id="insight"></div></section>
+<section id="marketview" class="panel feature"><div class="row"><h2>每日信号数量</h2><span class="legend"><i class="dot" style="background:var(--teal)"></i>长下影<i class="dot" style="background:var(--purple)"></i>长上影</span></div><div class="statline" id="counts"></div><div id="timeline"></div><div id="timeTip" class="hint"></div></section>
+<section class="panel"><div class="row"><h2 id="listtitle"></h2><div class="controls"><input id="filter" placeholder="在当日清单中搜索" aria-label="在当日清单中搜索"><button id="export">导出当前清单 CSV</button></div></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="row pagination"><span id="num"></span><div class="controls"><button id="back">上一页</button><span id="pg"></span><button id="more">下一页</button></div></div></section>
+<footer id="footer"></footer>
+</main>
+<dialog id="rules"><div class="row"><h2>如何阅读这份统计</h2><button onclick="$('rules').close()">关闭</button></div>
+<h3>Pin Bar 的几何规则</h3><p>当日最高价减最低价为全长。实体不超过全长的 25%，一侧影线至少占 2/3，另一侧影线不超过 10%。排除无振幅的 K 线，允许十字星，不要求前期趋势或阴阳线方向。长下影与长上影均按股价上涨计胜，未模拟做空。</p>
+<h3>从收盘到第五个交易日收盘</h3><p>将后续五个市场交易日的收盘价与各自除权昨收价之比连乘，再减 1。排除后续交易不连续、基准价缺失或样本期末不足五日的窗口。收益严格大于零才计为上涨，平盘仍在分母中。表内影线占比和收益均四舍五入。</p>
+<h3>怎样判断概率是否更高</h3><p>对照组为同一股票未出现任一形态的有效日。宁德时代的概率差区间采用循环分块自助法，将形态与收益配对，每块 20 个交易日，重复 10,000 次，取 2.5% 和 97.5% 分位。区间跨零意味着证据不足。其他个股只给描述统计。</p>
+<h3>数据与局限</h3><p>样本按各日可用的沪深北 A 股代码统计，排除 B 股和存托凭证。简称取自巨潮资讯名录，可能不同于当日名称。历史样本包含相互重叠的五日窗口，未扣交易费用，信号收盘价不保证可成交。历史表现不能预测未来。</p>
+<p><a href="https://tushare.pro/document/2?doc_id=27" target="_blank" rel="noopener">Tushare 日线说明</a>　<a href="https://huggingface.co/datasets/feilongfl/stock_tushare_daily" target="_blank" rel="noopener">历史存档</a>　<a href="https://www.cninfo.com.cn/new/data/szse_stock.json" target="_blank" rel="noopener">简称名录</a></p></dialog>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('payload').textContent),{dates,events,info,groups,valid}=D;
+const date=i=>dates[i]?dates[i].replace(/(....)(..)(..)/,'$1-$2-$3'):'—',fmt=n=>n.toLocaleString('zh-CN'),pct=n=>n==null?'—':(n>0?'+':'')+n.toFixed(2)+'%',num=n=>n==null?'—':n.toFixed(2)+'%',gap=n=>(n>0?'+':'')+n.toFixed(2),kind=k=>k==2?'全部信号':k==1?'长下影':'长上影',color=v=>v>0?'positive':v<0?'negative':'',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const byDay=dates.map(()=>[]),byStock=info.map(()=>[]),stats=info.map(()=>({}));
+for(const e of events){if(e[3]!==null)e[3]/=1e6;byDay[e[0]].push(e);byStock[e[1]].push(e)}
+for(const [id,k,n,w,mean,med,total] of groups) stats[id][k]={n,w,mean,med,total,p:n?100*w/n:null};
+const counts=byDay.map(a=>[a.filter(e=>e[2]===1).length,a.filter(e=>e[2]===-1).length]);
+const target=info.findIndex(x=>x[0]==='300750.SZ'),last=dates.length-1;
+let id=Math.max(0,target),day=last,market=false,k=2,page=0,rows=[],size=12;
+$('span').textContent='沪深北 A 股　'+date(0)+' — '+date(last);
+$('footer').textContent=D.source+' · '+date(0)+' 至 '+date(last)+' · '+fmt(dates.length)+' 个交易日 · '+fmt(info.length)+' 个股票代码 · '+fmt(events.length)+' 次信号。简称来自巨潮资讯。仅供历史研究。';
+$('date').innerHTML=dates.map((d,i)=>'<option value="'+i+'">'+date(i)+'</option>').reverse().join('');
+$('date').onchange=e=>chooseDay(+e.target.value);
+function chooseDay(i){day=Math.max(0,Math.min(last,i));$('filter').value='';draw()}
+function chooseStock(i){id=i;$('query').value='';$('hits').replaceChildren();switchTo(false)}
+function switchTo(m){window.scrollTo(0,0);market=m;k=2;$('filter').value='';draw()}
+for(let b of $('modes').children)b.onclick=()=>{k=+b.dataset.k;draw()};
+const matches=(i,s)=>info[i].join(' ').toLowerCase().includes(s.trim().toLowerCase());
+function search(){
+ const s=$('query').value;
+ const list=info.map((x,i)=>i).filter(i=>matches(i,s)).slice(0,10);
+ $('hits').innerHTML=list.map(i=>'<button onclick="chooseStock('+i+')">'+esc(info[i][1])+'　'+info[i][0]+'</button>').join('')||'<p>未找到该股票</p>';
+}
+$('query').oninput=search;$('query').onfocus=search;
+$('query').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').replaceChildren()};
+document.addEventListener('click',e=>{if(!$('searchbox').contains(e.target))$('hits').replaceChildren()});
+$('filter').oninput=()=>{page=0;fill()};
+function draw(){
+ page=0;
+ for(const x of ['stockview','searchbox'])$(x).hidden=market;
+ for(const x of ['marketview','dates','filter'])$(x).hidden=!market;
+ $('market').className=market?'on':'';$('single').className=market?'':'on';
+ for(let b of $('modes').children)b.className=+b.dataset.k===k?'on':'';
+ if(market)drawMarket();else drawStock();
+ fill();
+}
+const empty={n:0,w:0,mean:null,med:null,p:null,total:0};
+function meter(label,x,tint){
+ return '<div class="measure"><span>'+label+'　'+x.w+' / '+x.n+' 次上涨</span><b>'+num(x.p)+'</b></div><div class="bar"><i style="width:'+(x.p||0)+'%;background:'+tint+'"></i></div>'
+}
+function drawStock(){
+ const a=stats[id][k]||empty,b=stats[id][0]||empty,ci=id===target?D.ci[k]:null;
+ const ok=a.n&&b.n,delta=a.p-b.p;
+ $('headline').innerHTML=esc(info[id][1])+'<small>'+info[id][0]+'</small>';
+ $('deck').textContent=kind(k)+'共 '+a.total+' 次，能够计算五日收益的有 '+a.n+' 次。';
+ $('rates').innerHTML='<div class="mainval"><b class="big strong">'+num(a.p)+'</b><span class="small">'+(ok?'较非信号日 '+gap(delta)+' 个百分点':'样本不足')+'</span></div>'+meter(kind(k),a,k===-1?'var(--purple)':'var(--teal)')+meter('非信号日',b,'#8094a5')+'<p class="note">'+(ci?'概率差的 95% 区间为 '+gap(ci[0])+' 至 '+gap(ci[1])+' 个百分点。<br>竖虚线标记 50%。':'虚线标记 50%。非信号日指同一股票没有出现任一形态的交易日。')+'</p>';
+ $('values').innerHTML=[['平均收益',a.mean],['收益中位数',a.med],['非信号日均值',b.mean]].map(([t,v])=>'<div><span>'+t+'</span><b class="'+color(v)+'">'+pct(v)+'</b></div>').join('');
+ const all=byStock[id].filter(e=>(k===2||e[2]===k)&&e[3]!=null);
+ drawReturns(all);
+ let msg=ok?'信号后的五日上涨率'+(delta>0?'高于':delta<0?'低于':'等于')+'非信号日。':'完整样本不足，无法比较。';
+ if(ci&&ci[0]<=0&&ci[1]>=0)msg+='概率差区间包含零，尚不能确认差异稳定。';
+ else if(ok)msg+='这是历史频率，未验证预测能力。';
+ if(a.mean<0&&a.p>50)msg+='尽管上涨次数过半，平均收益仍为负。';
+ $('insight').innerHTML='<b>如何解读</b>'+msg;
+}
+function svg(w,h,title,body){return '<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'">'+body+'</svg>'}
+function label(x,y,t,anchor='middle',cl=''){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>'}
+function drawReturns(all){
+ if(!all.length){$('bars').innerHTML='';$('tip').textContent='没有完整收益记录';return}
+ const w=innerWidth<560?390:600,h=innerWidth<560?195:155,L=46,R=w-6,top=10,bot=h-27;
+ const vs=all.map(e=>e[3]),step=Math.max(1,Math.ceil((Math.max(0,...vs)-Math.min(0,...vs))/4/2)*2);
+ const hi=Math.max(0,Math.ceil(Math.max(...vs)/step)*step),lo=Math.min(0,Math.floor(Math.min(...vs)/step)*step);
+ const y=v=>top+(hi-v)/(hi-lo||1)*(bot-top),dx=(R-L)/all.length;
+ let s='';
+ for(let v=lo;v<=hi;v+=step)s+='<line class="'+(v?'axis':'zero')+'" x1="'+L+'" x2="'+R+'" y1="'+y(v)+'" y2="'+y(v)+'"/>'+label(L-5,y(v)+5,v+'%','end');
+ const show=i=>{const e=all[i];$('tip').textContent=date(e[0])+' · '+kind(e[2])+'　→　'+date(e[0]+5)+'　'+pct(e[3])};
+ for(const [i,e] of all.entries()){
+  const x=L+dx*(i+.5),v=e[3],width=Math.min(32,dx*.69);
+  s+='<g data-index="'+i+'"><rect class="hover" x="'+(x-dx/2)+'" y="0" width="'+dx+'" height="'+bot+'" fill="transparent"/><rect x="'+(x-width/2)+'" width="'+width+'" y="'+Math.min(y(0),y(v))+'" height="'+Math.max(1,Math.abs(y(v)-y(0)))+'" rx="1.6" fill="'+(v>0?'var(--up)':v<0?'var(--down)':'#aaa')+'"/></g>';
+  if(i===0||i===all.length-1||i%Math.ceil(100/dx)===0&&dx*(all.length-i-1)>100)s+=label(x,h-5,date(e[0]).slice(0,7),all.length===1?'middle':i===0?'start':i===all.length-1?'end':'middle');
+ }
+ $('bars').innerHTML=svg(w,h,'按信号日期先后排列的五日收益，横轴为各次信号',s);
+ for(const g of $('bars').querySelectorAll('g'))g.onpointerenter=g.onclick=()=>show(+g.dataset.index);
+ show(vs.map(Math.abs).indexOf(Math.max(...vs.map(Math.abs))));
+}
+function drawMarket(){
+ $('date').value=day;$('prev').disabled=day===0;$('next').disabled=day===last;
+ const n=byDay[day].length,[lo,hi]=counts[day];
+ $('headline').textContent=date(day)+' 股票清单';
+ $('deck').textContent='当日 '+fmt(valid[day])+' 只股票有有效日线，其中 '+fmt(n)+' 只出现 Pin Bar，占 '+num(n*100/valid[day])+'。';
+ $('counts').innerHTML='<b class="strong">长下影 '+lo+' 只</b>　<b style="color:var(--purple)">长上影 '+hi+' 只</b><span class="small">选择柱形切换交易日</span>';
+ const mobile=innerWidth<560,N=Math.min(dates.length,mobile?18:50),w=mobile?390:1060,h=mobile?170:147,L=44,R=w-10,bot=h-28;
+ const start=Math.max(0,Math.min(day-Math.floor(N*.6),dates.length-N)),scale=Math.max(2,Math.ceil(Math.max(...byDay.slice(start,start+N).map(e=>e.length))/20)*20),dx=(R-L)/N;
+ const y=v=>bot-v/scale*(bot-12);
+ let s='';
+ for(const v of [0,scale/2,scale])s+='<line class="axis" x1="'+L+'" x2="'+R+'" y1="'+y(v)+'" y2="'+y(v)+'"/>'+label(L-5,y(v)+4,v,'end');
+ for(let j=0;j<N;j++){
+  const i=start+j,[a,b]=counts[i],x=L+dx*j;
+  s+='<g data-i="'+i+'"><rect x="'+x+'" y="2" width="'+dx+'" height="'+bot+'" fill="'+(i===day?'#d6e6eb':'transparent')+'"/>';
+  for(const [v,t,c] of [[a,a,'var(--teal)'],[b,a+b,'var(--purple)']])s+='<rect x="'+(x+dx*.16)+'" y="'+y(t)+'" width="'+dx*.68+'" height="'+(bot-y(v))+'" fill="'+c+'" opacity="'+(i===day?1:.72)+'"/>';
+  s+='</g>';
+  if(j%5===0)s+=label(x+dx/2,h-6,date(i).slice(5));
+ }
+ $('timeline').innerHTML=svg(w,h,'附近交易日的上下影信号数量，点击柱形选择日期',s);
+ const show=i=>$('timeTip').textContent=date(i)+'　共 '+byDay[i].length+' 只　·　长下影 '+counts[i][0]+'　·　长上影 '+counts[i][1];
+ for(const g of $('timeline').querySelectorAll('g')){
+   const i=+g.dataset.i;g.onpointerenter=()=>show(i);g.onclick=()=>chooseDay(i)
+ }
+ $('timeline').onpointerleave=()=>show(day);show(day)
+}
+const why=e=>e[3]!=null?'完整':e[0]+5>last?'期末不足五日':'缺交易或基准价';
+function candle(e){
+ const y=2+e[4]*.0028,h=Math.max(1,(10000-e[4]-e[5])*.0028);
+ return '<svg width="16" height="32" viewBox="0 0 16 32" aria-hidden="true"><path d="M8 2V30" stroke="#496174" stroke-width="1.6"/><rect x="3" width="10" y="'+y+'" height="'+h+'" fill="'+(e[6]>0?'white':'#496174')+'" stroke="#496174"/></svg>';
+}
+function fill(){
+ rows=(market?byDay[day]:byStock[id]).filter(e=>(k===2||e[2]===k)&&(!market||matches(e[1],$('filter').value)));
+ if(!market)rows.reverse();
+ $('listtitle').textContent=(market?'当日入选股票':'信号明细')+' · '+rows.length+' 条';
+ $('export').disabled=!rows.length;
+ const labels=[market?'股票 / 代码':'信号日','形态','上影占比','下影占比','第五交易日','五日收益'];
+ $('thead').innerHTML='<tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=rows.slice(page*size,page*size+size).map(e=>{
+  let [i,j,t,v,u,l]=e;
+  return '<tr><td><button class="plain" onclick="'+(market?'chooseStock('+j+')':'day='+i+';switchTo(true)')+'">'+(market?esc(info[j][1])+'　'+info[j][0]:date(i))+'</button></td><td>'+candle(e)+'<span class="tag '+(t<0?'purple':'')+'">'+kind(t)+'</span></td><td>'+num(u/100)+'</td><td>'+num(l/100)+'</td><td>'+date(i+5)+'</td><td class="'+color(v)+'">'+(v==null?why(e):pct(v))+'</td></tr>'
+ }).join('')||'<tr><td colspan="6">当前条件下没有信号</td></tr>';
+ if(innerWidth<650){
+  for(const tr of document.querySelectorAll('table tr')){
+   if(tr.children.length===6)tr.insertBefore(tr.lastElementChild,tr.children[2]);
+  }
+ }
+ $('num').textContent=(innerWidth<650?'左右滑动查看所有列。':'')+(market?'点击股票查看个股五日收益':'点击日期查看当日股票清单 · 空心为阳线，实心为阴线或十字星');
+ $('pg').textContent=(page+1)+' / '+Math.max(1,Math.ceil(rows.length/size));
+ $('back').disabled=page===0;$('more').disabled=(page+1)*size>=rows.length;
+}
+$('back').onclick=()=>{page--;fill()};$('more').onclick=()=>{page++;fill()};
+$('export').onclick=()=>{
+ const lines=[['信号日','股票代码','简称','形态','上影占比(%)','下影占比(%)','第五日','五日收益(%)','状态'],...rows.map(e=>[date(e[0]),...info[e[1]],kind(e[2]),e[4]/100,e[5]/100,date(e[0]+5),e[3]??'',why(e)])];
+ const csv=lines.map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'}));
+ link.download='PinBar_'+(market?dates[day]:info[id][0])+'_'+kind(k)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+};
+let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{market?drawMarket():drawStock();fill()},150)});
+draw();
+</script>
+</html>
